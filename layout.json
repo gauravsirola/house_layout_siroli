@@ -627,13 +627,13 @@
    "kind": "partition",
    "rect": [
     151.5,
-    250.5,
+    226.5,
     156,
     301.5
    ],
    "axis": "y",
    "height": 132,
-   "runs": "O2 to Wall A: kitchen | dining"
+   "runs": "O2 to Wall A: kitchen | dining (extended 2'-0\" to screen the kitchen work area)"
   },
   {
    "id": "P7",
@@ -1080,13 +1080,13 @@
    "wall": "P6",
    "face": [
     151.5,
-    250.5,
+    226.5,
     151.5,
     301.5
    ],
    "label": {
     "mode": "band",
-    "at": 276
+    "at": 264.0
    },
    "sides": [
     [
@@ -1597,7 +1597,7 @@
    "type": "opening",
    "wall": null,
    "walls": "P4 / P6",
-   "width": 93,
+   "width": 69.0,
    "height": 84,
    "room": "Kitchen ↔ dining",
    "position": "against P4"
@@ -2373,7 +2373,7 @@
      "rect": [
       103.5,
       157.5,
-      133.5,
+      142.5,
       187.5
      ]
     }
@@ -2382,16 +2382,16 @@
     {
      "t": "FRIDGE",
      "at": [
-      118.5,
+      123.0,
       170
      ],
      "size": 3,
      "weight": "bold"
     },
     {
-     "t": "2'-6\" × 2'-6\"",
+     "t": "3'-3\" × 2'-6\"",
      "at": [
-      118.5,
+      123.0,
       174.5
      ],
      "size": 2.6
@@ -3275,9 +3275,9 @@
    {
     "o": "v",
     "a": 157.5,
-    "b": 250.5,
+    "b": 226.5,
     "at": 164,
-    "label": "O2 7'-9\" opening",
+    "label": "O2 5'-9\" opening",
     "style": "room",
     "size": 3
    },
@@ -3608,6 +3608,16 @@
     "style": "overall",
     "size": 4.2,
     "ext": 357.0
+   },
+   {
+    "o": "v",
+    "a": 187.5,
+    "b": 226.5,
+    "at": 153,
+    "ext": 142.5,
+    "label": "3'-3\"",
+    "style": "clear",
+    "size": 2.6
    }
   ],
   "texts": [
@@ -3821,7 +3831,7 @@
     "t": "O2",
     "at": [
      169,
-     205
+     192.0
     ],
     "size": 2.6,
     "color": "#a9533f",
@@ -3974,7 +3984,7 @@
    ],
    [
     "Kitchen",
-    "L, 100 sq ft · K1 sink on Wall D, K2 hob under W1 · fridge in the P4 / P5 corner · O2 7'-9\" to dining"
+    "L, 100 sq ft · K1 sink on Wall D, K2 hob under W1 · fridge 3'-3\" wide in the P4 / P5 corner, back on MB-S · O2 5'-9\" to dining, P6 6'-3\" screens the hob"
    ],
    [
     "Master",
@@ -4034,7 +4044,8 @@
    "King beds 6'-0\" × 6'-9\" incl. a 6\" headboard (the image showed 6'-6\" × 5'-0\").",
    "Terrace access: walkway + canopy slabs 5\" at +11'-0\" on S2, S3, S4 and Wall A, with one 9\" × 9\" column C1 at the entry corner; 8'-6\" headroom over L1.",
    "Sheds: the 5\" roof slab carried out as a cantilever, top level with the terrace, with the terrace parapet on its edge; slab and edge beam to be sized by the structural engineer.",
-   "SE shed starts at the entry canopy (no railing between them); SW shed stops at the stair block, where the parapet steps in to Wall D."
+   "SE shed starts at the entry canopy (no railing between them); SW shed stops at the stair block, where the parapet steps in to Wall D.",
+   "Fridge 3'-3\" (39\") wide × 2'-6\" deep, back against P4 (wall MB-S), side against P5."
   ],
   "room_wall_notes": [
    "One name per wall. A wall shared by two rooms keeps one name (bedroom first, then bath, kitchen, dining, stair block);",

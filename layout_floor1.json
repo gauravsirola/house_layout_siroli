@@ -740,13 +740,13 @@
    "kind": "partition",
    "rect": [
     151.5,
-    250.5,
+    226.5,
     156,
     301.5
    ],
    "axis": "y",
    "height": 132,
-   "runs": "O2 to Wall A: kitchen | dining"
+   "runs": "O2 to Wall A: kitchen | dining (extended 2'-0\" to screen the kitchen work area)"
   },
   {
    "id": "P7",
@@ -1201,13 +1201,13 @@
    "wall": "P6",
    "face": [
     151.5,
-    250.5,
+    226.5,
     151.5,
     301.5
    ],
    "label": {
     "mode": "band",
-    "at": 276
+    "at": 264.0
    },
    "sides": [
     [
@@ -1640,7 +1640,7 @@
    "type": "opening",
    "wall": null,
    "walls": "P4 / P6",
-   "width": 93,
+   "width": 69.0,
    "height": 84,
    "room": "Kitchen ↔ dining",
    "position": "against P4"
@@ -2444,7 +2444,7 @@
      "rect": [
       103.5,
       157.5,
-      133.5,
+      142.5,
       187.5
      ]
     }
@@ -2453,16 +2453,16 @@
     {
      "t": "FRIDGE",
      "at": [
-      118.5,
+      123.0,
       170
      ],
      "size": 3,
      "weight": "bold"
     },
     {
-     "t": "2'-6\" × 2'-6\"",
+     "t": "3'-3\" × 2'-6\"",
      "at": [
-      118.5,
+      123.0,
       174.5
      ],
      "size": 2.6
@@ -3812,9 +3812,9 @@
    {
     "o": "v",
     "a": 157.5,
-    "b": 250.5,
+    "b": 226.5,
     "at": 164,
-    "label": "O2 7'-9\" opening",
+    "label": "O2 5'-9\" opening",
     "style": "room",
     "size": 3
    },
@@ -3952,6 +3952,16 @@
     "label": "3'-0\"",
     "style": "furn",
     "size": 2.8
+   },
+   {
+    "o": "v",
+    "a": 187.5,
+    "b": 226.5,
+    "at": 153,
+    "ext": 142.5,
+    "label": "3'-3\"",
+    "style": "clear",
+    "size": 2.6
    },
    {
     "o": "h",
@@ -4281,7 +4291,7 @@
     "t": "O2",
     "at": [
      169,
-     205
+     192.0
     ],
     "size": 2.6,
     "color": "#a9533f",

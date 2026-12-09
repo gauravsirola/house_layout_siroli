@@ -56,7 +56,7 @@
 <rect x="33" y="277.5" width="118.5" height="24.0" fill="#ece4cf" stroke="#8a826f" stroke-width="0.35" />
 <circle cx="113.5" cy="290" r="6.5" fill="none" stroke="#555" stroke-width="0.35"/>
 <circle cx="129.5" cy="290" r="6.5" fill="none" stroke="#555" stroke-width="0.35"/>
-<rect x="103.5" y="157.5" width="30.0" height="30.0" fill="#ece4cf" stroke="#8a826f" stroke-width="0.35" />
+<rect x="103.5" y="157.5" width="39.0" height="30.0" fill="#ece4cf" stroke="#8a826f" stroke-width="0.35" />
 <rect x="156" y="289.5" width="36" height="12.0" fill="#f0d98a" stroke="#a89050" stroke-width="0.35" />
 <circle cx="222" cy="223.5" r="30" fill="#ece5d2" stroke="#6b6350" stroke-width="0.4"/>
 <polygon points="288,157.5 408,157.5 408,241.5 372,241.5 372,193.5 288,193.5" fill="#ddd3b8" stroke="#8a826f" stroke-width="0.4"/>
@@ -119,7 +119,7 @@
 <rect x="9" y="153" width="3" height="4.5" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
 <rect x="42" y="153" width="139.5" height="4.5" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
 <rect x="99" y="157.5" width="4.5" height="60.0" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
-<rect x="151.5" y="250.5" width="4.5" height="51.0" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
+<rect x="151.5" y="226.5" width="4.5" height="75.0" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
 <rect x="235.5" y="153" width="172.5" height="4.5" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
 <rect x="9" y="217.5" width="94.5" height="4.5" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
 <rect x="-88.5" y="124.5" width="88.5" height="4.5" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
@@ -181,8 +181,8 @@
 <text x="72" y="288" font-size="2.8" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">K2 · HOB COUNTER</text>
 <text x="72" y="292.5" font-size="2.6" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle">9'-10½" × 2'-0"</text>
 <text x="121.5" y="281.5" font-size="2.7" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle">hob</text>
-<text x="118.5" y="170" font-size="3" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">FRIDGE</text>
-<text x="118.5" y="174.5" font-size="2.6" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle">2'-6" × 2'-6"</text>
+<text x="123.0" y="170" font-size="3" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">FRIDGE</text>
+<text x="123.0" y="174.5" font-size="2.6" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle">3'-3" × 2'-6"</text>
 <text x="174" y="295.5" font-size="2.6" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle">POOJA 3'-0" × 1'-0"</text>
 <text x="222" y="221.5" font-size="3" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">TABLE ø5'-0"</text>
 <text x="222" y="226" font-size="2.7" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle">round, 6 seats</text>
@@ -246,7 +246,7 @@
 <text x="101.25" y="175" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 101.25 175)">1AB-E · 4½" × 5'-0"</text>
 <text x="33" y="219.75" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1AB-S · 4½" × 7'-6"</text>
 <text x="4.5" y="202.5" font-size="2.8" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 4.5 202.5)">1AB-W · 9" × 5'-0"</text>
-<text x="153.75" y="276" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 153.75 276)">1KT-E · 4½" × 4'-3"</text>
+<text x="153.75" y="264.0" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 153.75 264.0)">1KT-E · 4½" × 6'-3"</text>
 <text x="56" y="306.0" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1KT-S · 9" × 11'-7½"</text>
 <text x="4.5" y="262" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 4.5 262)">1KT-W · 9" × 6'-7½"</text>
 <text x="412.5" y="178.5" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 412.5 178.5)">1DL-E · 9" × 12'-0"</text>
@@ -414,10 +414,10 @@
 <line x1="144" y1="159.5" x2="148" y2="155.5" stroke="#a9533f" stroke-width="0.4" />
 <line x1="144" y1="303.5" x2="148" y2="299.5" stroke="#a9533f" stroke-width="0.4" />
 <text x="143.4" y="229.5" font-size="3.6" font-weight="bold" fill="#a9533f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 143.4 229.5)">12'-0"</text>
-<line x1="164" y1="157.5" x2="164" y2="250.5" stroke="#a9533f" stroke-width="0.3" />
+<line x1="164" y1="157.5" x2="164" y2="226.5" stroke="#a9533f" stroke-width="0.3" />
 <line x1="162" y1="159.5" x2="166" y2="155.5" stroke="#a9533f" stroke-width="0.4" />
-<line x1="162" y1="252.5" x2="166" y2="248.5" stroke="#a9533f" stroke-width="0.4" />
-<text x="161.4" y="204.0" font-size="3" font-weight="bold" fill="#a9533f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 161.4 204.0)">O2 7'-9" opening</text>
+<line x1="162" y1="228.5" x2="166" y2="224.5" stroke="#a9533f" stroke-width="0.4" />
+<text x="161.4" y="192.0" font-size="3" font-weight="bold" fill="#a9533f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 161.4 192.0)">O2 5'-9" opening</text>
 <line x1="9" y1="256" x2="151.5" y2="256" stroke="#a9533f" stroke-width="0.3" />
 <line x1="7" y1="258" x2="11" y2="254" stroke="#a9533f" stroke-width="0.4" />
 <line x1="149.5" y1="258" x2="153.5" y2="254" stroke="#a9533f" stroke-width="0.4" />
@@ -478,6 +478,12 @@
 <line x1="370" y1="240" x2="374" y2="236" stroke="#333" stroke-width="0.4" />
 <line x1="400" y1="240" x2="404" y2="236" stroke="#333" stroke-width="0.4" />
 <text x="387.0" y="235.4" font-size="2.8" font-weight="bold" fill="#333" text-anchor="middle" dominant-baseline="middle">3'-0"</text>
+<line x1="153" y1="187.5" x2="153" y2="226.5" stroke="#3c7d77" stroke-width="0.3" stroke-dasharray="1.5,1"/>
+<line x1="151" y1="189.5" x2="155" y2="185.5" stroke="#3c7d77" stroke-width="0.4" />
+<line x1="151" y1="228.5" x2="155" y2="224.5" stroke="#3c7d77" stroke-width="0.4" />
+<line x1="142.5" y1="187.5" x2="155" y2="187.5" stroke="#3c7d77" stroke-width="0.2" />
+<line x1="142.5" y1="226.5" x2="155" y2="226.5" stroke="#3c7d77" stroke-width="0.2" />
+<text x="150.4" y="207.0" font-size="2.6" font-weight="bold" fill="#3c7d77" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 150.4 207.0)">3'-3"</text>
 <line x1="9" y1="-32" x2="177" y2="-32" stroke="#555" stroke-width="0.3" />
 <line x1="7" y1="-30" x2="11" y2="-34" stroke="#555" stroke-width="0.4" />
 <line x1="175" y1="-30" x2="179" y2="-34" stroke="#555" stroke-width="0.4" />
@@ -593,7 +599,7 @@
 <text x="27" y="160.5" font-size="2.6" font-weight="normal" fill="#a9533f" text-anchor="middle" dominant-baseline="middle">D3</text>
 <text x="213" y="90" font-size="2.6" font-weight="normal" fill="#a9533f" text-anchor="middle" dominant-baseline="middle">D4</text>
 <text x="208.5" y="160" font-size="2.6" font-weight="normal" fill="#a9533f" text-anchor="middle" dominant-baseline="middle">O1</text>
-<text x="169" y="205" font-size="2.6" font-weight="normal" fill="#a9533f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 169 205)">O2</text>
+<text x="169" y="192.0" font-size="2.6" font-weight="normal" fill="#a9533f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 169 192.0)">O2</text>
 <text x="378" y="306" font-size="3" font-weight="bold" fill="#a9533f" text-anchor="middle" dominant-baseline="middle">MD</text>
 <text x="378" y="282" font-size="3" font-weight="bold" fill="#a9533f" text-anchor="middle" dominant-baseline="middle">ENTRY</text>
 <text x="-13.0" y="243" font-size="2.4" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -13.0 243)">FLIGHT B2 · 12 treads · 3'-6" wide · UP to the roof</text>

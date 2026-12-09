@@ -86,11 +86,11 @@
 <text x="338" y="733" font-size="11.5" font-weight="normal" fill="#555">no openings</text>
 <text x="338" y="747" font-size="11.5" font-weight="normal" fill="#555">pieces: P5 5'-0"</text>
 <text x="28" y="766" font-size="13" font-weight="bold" fill="#222">P6</text>
-<text x="90" y="766" font-size="13" font-weight="normal" fill="#222">4½" × 4'-3"</text>
-<text x="228" y="766" font-size="13" font-weight="normal" fill="#222">4'-3"</text>
-<text x="338" y="766" font-size="13" font-weight="normal" fill="#222">O2 to Wall A: kitchen | dining</text>
+<text x="90" y="766" font-size="13" font-weight="normal" fill="#222">4½" × 6'-3"</text>
+<text x="228" y="766" font-size="13" font-weight="normal" fill="#222">6'-3"</text>
+<text x="338" y="766" font-size="13" font-weight="normal" fill="#222">O2 to Wall A: kitchen | dining (extended 2'-0" to screen the kitchen work area)</text>
 <text x="338" y="781" font-size="11.5" font-weight="normal" fill="#555">no openings</text>
-<text x="338" y="795" font-size="11.5" font-weight="normal" fill="#555">pieces: P6 4'-3"</text>
+<text x="338" y="795" font-size="11.5" font-weight="normal" fill="#555">pieces: P6 6'-3"</text>
 <rect x="22" y="798" width="956" height="48" fill="#f3f1ec"/>
 <text x="28" y="814" font-size="13" font-weight="bold" fill="#222">P7</text>
 <text x="90" y="814" font-size="13" font-weight="normal" fill="#222">4½" × 14'-4½"</text>
@@ -235,7 +235,7 @@
 <text x="628" y="1649" font-size="12.5" font-weight="normal" fill="#222">E1 2'-0" × 1'-6"</text>
 <text x="28" y="1670" font-size="12.5" font-weight="bold" fill="#6b4fa0">1KT-E</text>
 <text x="90" y="1670" font-size="12.5" font-weight="normal" fill="#222">P6</text>
-<text x="156" y="1670" font-size="12.5" font-weight="normal" fill="#222">4½" × 4'-3"</text>
+<text x="156" y="1670" font-size="12.5" font-weight="normal" fill="#222">4½" × 6'-3"</text>
 <text x="276" y="1670" font-size="12.5" font-weight="normal" fill="#222">Kitchen  |  Dining + living</text>
 <text x="628" y="1670" font-size="12.5" font-weight="normal" fill="#222">—</text>
 <rect x="22" y="1676" width="956" height="21" fill="#f3f1ec"/>
@@ -489,7 +489,7 @@
 <text x="28" y="2960" font-size="12.5" font-weight="bold" fill="#222">O2</text>
 <text x="74" y="2960" font-size="12.5" font-weight="normal" fill="#222">P4 / P6</text>
 <text x="140" y="2960" font-size="12.5" font-weight="normal" fill="#222">Kitchen ↔ dining</text>
-<text x="400" y="2960" font-size="12.5" font-weight="normal" fill="#222">7'-9" opening</text>
+<text x="400" y="2960" font-size="12.5" font-weight="normal" fill="#222">5'-9" opening</text>
 <text x="518" y="2960" font-size="12.5" font-weight="normal" fill="#222">—</text>
 <text x="576" y="2960" font-size="12.5" font-weight="normal" fill="#222">against P4</text>
 <text x="28" y="2981" font-size="12.5" font-weight="bold" fill="#222">W1</text>
