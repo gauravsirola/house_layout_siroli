@@ -23,7 +23,14 @@
     "Wall C": "NW",
     "Wall D": "SW"
    }
-  }
+  },
+  "upper_floors": [
+   {
+    "file": "layout_floor1.json",
+    "suffix": "_floor1",
+    "name": "1st floor"
+   }
+  ]
  },
  "styles": {
   "bg": "#fafaf8",
@@ -4007,7 +4014,11 @@
    ],
    [
     "Terrace",
-    "house roof slab 5\" at +11'-0\" (top +11'-5\") carried out over the sheds, about 1244 sq ft · 4½\" parapet 3'-0\" high on the shed edges, stepping in to Wall D over the stair well · entry canopy opens onto it · stair railings 3'-0\""
+    "roof slab 5\" at +11'-0\" (top +11'-5\") carried out over the sheds · until the 1st floor is built, a 4½\" × 3'-0\" parapet on the shed edges · stair railings 3'-0\""
+   ],
+   [
+    "1st floor",
+    "independent 2BHK on these walls (2bhk_plan_layout_floor1.svg): the sheds become its balconies (SE, NE) and a back terrace (NW, SW), walled on the shed edges; the stair continues to the roof"
    ]
   ],
   "wall_notes": [
@@ -4451,7 +4462,8 @@
     126.75,
     107.217
    ],
-   "height": 36
+   "height": 36,
+   "clip_under_upper": true
   },
   {
    "id": "R4",
@@ -4466,7 +4478,8 @@
     166.5,
     107.217
    ],
-   "height": 36
+   "height": 36,
+   "clip_under_upper": true
   },
   {
    "id": "R5",
@@ -4481,7 +4494,8 @@
     214.5,
     137.0
    ],
-   "height": 36
+   "height": 36,
+   "clip_under_upper": true
   },
   {
    "id": "R6",
@@ -4496,7 +4510,8 @@
     214.5,
     137.0
    ],
-   "height": 36
+   "height": 36,
+   "clip_under_upper": true
   },
   {
    "id": "R7",
@@ -4511,7 +4526,24 @@
     352.5,
     137.0
    ],
-   "height": 36
+   "height": 36,
+   "only_if_top": true
+  },
+  {
+   "id": "R7b",
+   "name": "walkway west edge past the 1st-floor stair tower (S2 walls the rest)",
+   "from": [
+    -90.75,
+    321.0,
+    137.0
+   ],
+   "to": [
+    -90.75,
+    352.5,
+    137.0
+   ],
+   "height": 36,
+   "only_if_upper": true
   },
   {
    "id": "R9",
@@ -4526,7 +4558,8 @@
     310.5,
     137.0
    ],
-   "height": 36
+   "height": 36,
+   "only_if_top": true
   },
   {
    "id": "R10",
@@ -4545,7 +4578,7 @@
   },
   {
    "id": "R12",
-   "name": "canopy, north edge over the flight B lane",
+   "name": "canopy, north edge over the flight B lane (left out once flight B2 to the roof is built)",
    "from": [
     -42,
     312.75,
@@ -4556,7 +4589,8 @@
     312.75,
     137.0
    ],
-   "height": 36
+   "height": 36,
+   "only_if_top": true
   }
  ],
  "columns": [
@@ -4601,7 +4635,8 @@
     "z": [
      137,
      173
-    ]
+    ],
+    "only_if_top": true
    },
    {
     "id": "PT-NE",
@@ -4615,7 +4650,8 @@
     "z": [
      137,
      173
-    ]
+    ],
+    "only_if_top": true
    },
    {
     "id": "PT-SE",
@@ -4629,7 +4665,8 @@
     "z": [
      137,
      173
-    ]
+    ],
+    "only_if_top": true
    },
    {
     "id": "PT-SW",
@@ -4643,7 +4680,8 @@
     "z": [
      137,
      173
-    ]
+    ],
+    "only_if_top": true
    },
    {
     "id": "PT-ST1",
@@ -4657,7 +4695,8 @@
     "z": [
      137,
      173
-    ]
+    ],
+    "only_if_top": true
    },
    {
     "id": "PT-ST2",
@@ -4671,7 +4710,8 @@
     "z": [
      137,
      173
-    ]
+    ],
+    "only_if_top": true
    }
   ],
   "sheds": [
@@ -4723,6 +4763,7 @@
     ],
     "note": "house corner to the stair block"
    }
-  ]
+  ],
+  "parapet_note": "It steps in to Wall D over the stair well. Once the 1st floor is built these are left out: its balcony and back-terrace walls stand on the same shed edges instead."
  }
 }

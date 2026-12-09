@@ -36,15 +36,17 @@
 <body>
 <div id="panel">
   <h1 id="title">2BHK · 3D model</h1>
-  <div class="sub">Built from /*__LAYOUT_NAME__*/</div>
-  <label><input type="checkbox" id="tPlan" checked> Plan drawing on the floor</label>
+  <div class="sub" id="sub">Built from /*__LAYOUT_NAME__*/</div>
+  <label id="lUpper" style="display:none"><input type="checkbox" id="tUpper" checked> <span id="upperName">Floors above</span></label>
+  <label><input type="checkbox" id="tPlan" checked> Plan drawing on the ground floor</label>
   <label><input type="checkbox" id="tFurn" checked> Furniture &amp; fixtures</label>
   <label><input type="checkbox" id="tStair" checked> Staircase</label>
-  <label><input type="checkbox" id="tRoof" checked> Terrace (roof slab, sheds, parapet)</label>
+  <label><input type="checkbox" id="tRoof" checked> Roof (slab, sheds, parapet)</label>
   <label><input type="checkbox" id="tRooms" checked> Room names</label>
   <label><input type="checkbox" id="tWalls" checked> Room wall names</label>
-  <div style="margin-top:8px">Wall height <span id="cutval"></span></div>
+  <div style="margin-top:8px">Cut height <span id="cutval"></span></div>
   <input type="range" id="cut" min="12" max="137" step="1" value="132">
+  <div class="row" id="floorBtns"></div>
   <div class="row">
     <button id="v3d">3D</button><button id="vTop">Top</button><button id="vSouth">South</button><button id="vWest">West</button>
   </div>
@@ -58,8 +60,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 // Data embedded by scripts/gen_3d.py. When the page is served over http (e.g. Live Server),
-// the live layout.json and plan SVG next to this file are used instead.
+// the live layout files next to this page are used instead.
 const EMBED_LAYOUT = /*__LAYOUT__*/null;
+const EMBED_UPPER = /*__UPPER__*/[];
 const EMBED_SVG = /*__SVG__*/"";
 
 async function fetchOr(url, fallback, asJson) {
@@ -82,7 +85,14 @@ function fi(v) {
 const L = await fetchOr('/*__LAYOUT_NAME__*/', EMBED_LAYOUT, true);
 const SVG = await fetchOr('/*__PLAN_NAME__*/', EMBED_SVG, false);
 if (!L) { document.getElementById('err').textContent = 'layout.json not found — run python scripts/gen_3d.py'; throw new Error('no layout'); }
+const UPPER = [];
+for (const u of L.meta.upper_floors || []) {
+  const emb = EMBED_UPPER.find(e => e.file === u.file);
+  const D = await fetchOr(u.file, emb ? emb.layout : null, true);
+  if (D) UPPER.push({ D, name: u.name || u.file, file: u.file });
+}
 document.getElementById('title').textContent = '2BHK · 3D model';
+document.getElementById('sub').textContent = 'Built from ' + ['/*__LAYOUT_NAME__*/', ...UPPER.map(u => u.file)].join(' + ');
 
 // ------------------------------------------------------------------ renderer / scene
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -100,30 +110,44 @@ document.body.appendChild(labelRenderer.domElement);
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xe9ecef);
-const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 2000);
+// near plane 1 ft (not 0.1): keeps depth precision, so parts buried inside a wall (railing bars) do not show through it
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 1, 2000);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
+controls.minDistance = 4;
 
 scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9099, 1.1));
 const sun = new THREE.DirectionalLight(0xffffff, 1.6);
-sun.position.set(40, 70, 55);
 sun.castShadow = true;
 sun.shadow.mapSize.set(4096, 4096);
-Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 220 });
+Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 260 });
 sun.shadow.bias = -0.0004;
 scene.add(sun);
 
-// bounds of everything drawn (house + stair block + sheds)
-const allRects = [...L.walls.map(w => w.rect), ...((L.terrace && L.terrace.sheds) || []).map(s => s.rect)];
+// ------------------------------------------------------------------ floors: the ground floor, then each floor above,
+// stacked one floor_to_floor apart. Every floor builds into its own group, so its heights stay floor-relative.
+const FF = L.levels.floor_to_floor;
+const floors = [{ D: L, name: 'Ground floor' }, ...UPPER].map((f, i) => ({ ...f, i, z0: i * FF }));
+const GROUP_KEYS = ['floors', 'walls', 'rails', 'furn', 'stair', 'roof', 'top', 'roofLbl', 'rooms', 'rwalls'];
+for (const F of floors) {
+  F.root = new THREE.Group(); F.root.position.y = F.z0 * IN; scene.add(F.root);
+  F.g = {};
+  for (const k of GROUP_KEYS) F.root.add(F.g[k] = new THREE.Group());
+  F.wallsById = Object.fromEntries(F.D.walls.map(w => [w.id, w]));
+  F.openingsByWall = {};
+  for (const op of F.D.openings) if (op.wall) (F.openingsByWall[op.wall] ||= []).push(op);
+}
+
+// bounds of everything drawn (walls + sheds, all floors)
+const allRects = floors.flatMap(F => [...F.D.walls.map(w => w.rect), ...((F.D.terrace && F.D.terrace.sheds) || []).map(s => s.rect)]);
 const minX = Math.min(...allRects.map(r => r[0])), maxX = Math.max(...allRects.map(r => r[2]));
 const minY = Math.min(...allRects.map(r => r[1])), maxY = Math.max(...allRects.map(r => r[3]));
 const centre = v3((minX + maxX) / 2, (minY + maxY) / 2, 0);
 sun.target.position.copy(centre); scene.add(sun.target);
-sun.position.copy(centre).add(new THREE.Vector3(30, 60, 40));
+sun.position.copy(centre).add(new THREE.Vector3(30, 60 + UPPER.length * 12, 40));
 
-const groups = {};
-for (const k of ['ground', 'plan', 'floors', 'walls', 'rails', 'furn', 'stair', 'roof', 'rooms', 'rwalls'])
-  scene.add(groups[k] = new THREE.Group());
+const groundGroups = { ground: new THREE.Group(), plan: new THREE.Group() };
+scene.add(groundGroups.ground, groundGroups.plan);
 
 const matCache = {};
 function mat(color, opts = {}) {
@@ -146,11 +170,11 @@ function box(x1, y1, x2, y2, z1, z2, material, group, edges = false) {
   return m;
 }
 
-// ------------------------------------------------------------------ ground + plan underlay
+// ------------------------------------------------------------------ ground + plan underlay (ground floor only)
 {
   const g = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), mat('#d9dfd2'));
   g.rotation.x = -Math.PI / 2; g.position.set(centre.x, -0.03, centre.z); g.receiveShadow = true;
-  groups.ground.add(g);
+  groundGroups.ground.add(g);
 }
 const [vx, vy, vw, vh] = L.meta.svg.viewBox;
 if (SVG) {
@@ -167,19 +191,19 @@ if (SVG) {
     p.rotation.x = -Math.PI / 2;
     p.position.copy(v3(vx + vw / 2, vy + vh / 2, 0.15));
     p.receiveShadow = true;
-    groups.plan.add(p);
+    groundGroups.plan.add(p);
     URL.revokeObjectURL(url);
   };
   img.src = url;
 }
-// plain coloured floors (shown when the plan drawing is switched off)
-for (const rm of L.rooms) for (const [x1, y1, x2, y2] of rm.rects) box(x1, y1, x2, y2, 0, 0.3, mat(rm.color), groups.floors);
-groups.floors.visible = false;
+
+// coloured floors: on the ground floor they show when the plan drawing is off; floors above always show them.
+// Rooms marked plan_only (e.g. the space over a stair well) are drawn on the plan but get no floor here.
+for (const F of floors)
+  for (const rm of F.D.rooms) if (!rm.plan_only)
+    for (const [x1, y1, x2, y2] of rm.rects) box(x1, y1, x2, y2, 0, 0.3, mat(rm.color), F.g.floors);
 
 // ------------------------------------------------------------------ walls with openings
-const wallsById = Object.fromEntries(L.walls.map(w => [w.id, w]));
-const openingsByWall = {};
-for (const op of L.openings) if (op.wall) (openingsByWall[op.wall] ||= []).push(op);
 const glass = new THREE.MeshStandardMaterial({ color: 0x9cc7e0, transparent: true, opacity: 0.35, roughness: 0.1 });
 const doorMat = mat('#a47a52');
 const poche = mat('#2b2b2b');
@@ -190,7 +214,7 @@ function wallMaterials(kind, cutting) {
 }
 
 // Stair railings: 3'-0" balustrade following the nosing line / landing edge (vertical bars ~4" apart,
-// a handrail on top and a bottom rail), built from layout.json "railings".
+// a handrail on top and a bottom rail), built from each layout's "railings".
 const metal = mat('#2f3a40', { metalness: 0.55, roughness: 0.45 });
 function beam(ax, ay, az, bx, by, bz, t, group) {       // a bar between two plan points (inches)
   const A = v3(ax, ay, az), B = v3(bx, by, bz);
@@ -199,23 +223,31 @@ function beam(ax, ay, az, bx, by, bz, t, group) {       // a bar between two pla
   m.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), B.clone().sub(A).normalize());
   m.castShadow = true; group.add(m);
 }
-function railing(r, group) {
+// zmax: a beam or wall above (the floor over this one) - bars stop under it and the handrail is left out
+function railing(r, group, zmax = Infinity) {
   const [ax, ay, az] = r.from, [bx, by, bz] = r.to, h = r.height || 36;
   const n = Math.max(1, Math.round(Math.hypot(bx - ax, by - ay) / 4));
   for (let i = 0; i <= n; i++) {
     const t = i / n, x = ax + (bx - ax) * t, y = ay + (by - ay) * t, z = az + (bz - az) * t;
-    beam(x, y, z, x, y, z + h, 0.6, group);
+    if (z < zmax) beam(x, y, z, x, y, Math.min(z + h, zmax), 0.6, group);
   }
-  beam(ax, ay, az + h, bx, by, bz + h, 1.75, group);    // handrail
+  if (Math.max(az, bz) + h <= zmax + 0.01) beam(ax, ay, az + h, bx, by, bz + h, 1.75, group);    // handrail
   beam(ax, ay, az + 3, bx, by, bz + 3, 1.0, group);     // bottom rail
 }
 
-function buildWalls(cut) {
-  groups.walls.clear();
-  groups.rails.clear();
-  for (const r of L.railings || [])                      // a railing shows when it is below the cut height
-    if (Math.max(r.from[2], r.to[2]) + (r.height || 36) <= cut + 0.01) railing(r, groups.rails);
-  for (const w of L.walls) {
+// cut: height above this floor's level; isTop: no floor stands on this one (its only_if_top railings exist)
+function buildWalls(F, cut, isTop) {
+  const D = F.D, g = F.g;
+  g.walls.clear();
+  g.rails.clear();
+  // a railing shows when it is below the cut height. With a floor above: only_if_top ones are walled in,
+  // only_if_upper ones appear, and clip_under_upper ones stop under that floor's beams (at this floor's ceiling).
+  for (const r of D.railings || []) {
+    if ((r.only_if_top && !isTop) || (r.only_if_upper && isTop)) continue;
+    const zmax = r.clip_under_upper && !isTop ? D.levels.ceiling : Infinity;
+    if (Math.min(Math.max(r.from[2], r.to[2]) + (r.height || 36), zmax) <= cut + 0.01) railing(r, g.rails, zmax);
+  }
+  for (const w of D.walls) {
     const hs = w.heights || [];
     const H = Math.min(Math.max(w.height, ...hs.map(h => h[2])), cut);
     const hAt = p => { for (const [s, e, h] of hs) if (p >= s && p <= e) return h; return w.height; };
@@ -227,12 +259,12 @@ function buildWalls(cut) {
         const u = cuts[i], v = cuts[i + 1], hl = hAt((u + v) / 2);
         const zt = Math.min(z2, hl, cut); if (zt <= z1 || v - u < 0.01) continue;
         const m = wallMaterials(w.kind, cut < hl);
-        if (w.axis === 'x') box(u, y1, v, y2, z1, zt, m, groups.walls, true);
-        else box(x1, u, x2, v, z1, zt, m, groups.walls, true);
+        if (w.axis === 'x') box(u, y1, v, y2, z1, zt, m, g.walls, true);
+        else box(x1, u, x2, v, z1, zt, m, g.walls, true);
       }
     };
     const railSpans = (w.railing_spans || []).map(span => ({ span, type: 'railing' }));
-    const ops = [...(openingsByWall[w.id] || []), ...railSpans].sort((p, q) => p.span[0] - q.span[0]);
+    const ops = [...(F.openingsByWall[w.id] || []), ...railSpans].sort((p, q) => p.span[0] - q.span[0]);
     let pos = a;
     for (const op of ops) {
       const [s, e] = op.span;
@@ -244,8 +276,8 @@ function buildWalls(cut) {
       if (op.type === 'window' || op.type === 'exhaust') {        // glass pane in the middle of the wall
         const zt = Math.min(head, H);
         if (zt > op.sill) {
-          if (w.axis === 'x') { const m = (y1 + y2) / 2; box(s, m - 0.3, e, m + 0.3, op.sill, zt, glass, groups.walls); }
-          else { const m = (x1 + x2) / 2; box(m - 0.3, s, m + 0.3, e, op.sill, zt, glass, groups.walls); }
+          if (w.axis === 'x') { const m = (y1 + y2) / 2; box(s, m - 0.3, e, m + 0.3, op.sill, zt, glass, g.walls); }
+          else { const m = (x1 + x2) / 2; box(m - 0.3, s, m + 0.3, e, op.sill, zt, glass, g.walls); }
         }
       }
       pos = e;
@@ -253,97 +285,23 @@ function buildWalls(cut) {
     piece(pos, b, 0, H);
   }
   // door leaves, drawn open as on the plan
-  for (const op of L.openings) {
+  for (const op of D.openings) {
     if (!op.swing) continue;
     const [hx, hy] = op.swing.hinge, [lx, ly] = op.swing.leaf;
     const zt = Math.min(op.height, cut);
-    if (Math.abs(hy - ly) < 0.01) box(Math.min(hx, lx), hy - 0.75, Math.max(hx, lx), hy + 0.75, 0, zt, doorMat, groups.walls);
-    else box(hx - 0.75, Math.min(hy, ly), hx + 0.75, Math.max(hy, ly), 0, zt, doorMat, groups.walls);
+    if (Math.abs(hy - ly) < 0.01) box(Math.min(hx, lx), hy - 0.75, Math.max(hx, lx), hy + 0.75, 0, zt, doorMat, g.walls);
+    else box(hx - 0.75, Math.min(hy, ly), hx + 0.75, Math.max(hy, ly), 0, zt, doorMat, g.walls);
   }
 }
 
-// ------------------------------------------------------------------ furniture
-const FURN = L.styles.furn_fill;
-for (const f of L.furniture) {
-  for (const p of f.parts) {
-    if (!p.z) continue;
-    const [z1, z2] = p.z;
-    const color = p.fill || f.color3d || FURN;
-    if (p.shape === 'rect') {
-      const [x1, y1, x2, y2] = p.rect;
-      box(x1, y1, x2, y2, z1, z2, mat(color), groups.furn);
-    } else if (p.shape === 'circle') {
-      const g = new THREE.CylinderGeometry(p.r * IN, p.r * IN, (z2 - z1) * IN, 48);
-      const m = new THREE.Mesh(g, mat(color)); m.castShadow = m.receiveShadow = true;
-      m.position.copy(v3(p.c[0], p.c[1], (z1 + z2) / 2)); groups.furn.add(m);
-    } else if (p.shape === 'poly') {
-      const sh = new THREE.Shape(p.pts.map(([x, y]) => new THREE.Vector2(x * IN, -y * IN)));
-      const g = new THREE.ExtrudeGeometry(sh, { depth: (z2 - z1) * IN, bevelEnabled: false });
-      g.rotateX(-Math.PI / 2);
-      const m = new THREE.Mesh(g, mat(color)); m.castShadow = m.receiveShadow = true;
-      m.position.y = z1 * IN; groups.furn.add(m);
-    }
-  }
-}
-
-// ------------------------------------------------------------------ staircase
-const R = L.levels.riser, TR = L.levels.tread, SLAB = L.levels.slab;
-const stairMat = mat('#cfcac0'), landingMat = mat('#c6c0b4');
-for (const fl of L.stair.flights) {
-  const [x1, y1, x2, y2] = fl.rect;
-  for (let i = 1; i <= fl.treads; i++) {
-    const top = (fl.start + i) * R;
-    const bot = fl.start === 0 ? 0 : Math.max(0, top - R - 6);       // waist slab, open underneath
-    let r;
-    if (fl.up === 'W') r = [x2 - i * TR, y1, x2 - (i - 1) * TR, y2];
-    else if (fl.up === 'E') r = [x1 + (i - 1) * TR, y1, x1 + i * TR, y2];
-    else if (fl.up === 'N') r = [x1, y2 - i * TR, x2, y2 - (i - 1) * TR];
-    else r = [x1, y1 + (i - 1) * TR, x2, y1 + i * TR];
-    box(...r, bot, top, stairMat, groups.stair, true);
-  }
-}
-for (const ld of L.stair.landings) {
-  const top = ld.riser * R;
-  box(...ld.rect, ld.solid ? 0 : top - SLAB, top, landingMat, groups.stair, true);
-}
-for (const s of L.stair.slabs || []) box(...s.rect, s.z[0], s.z[1], landingMat, groups.stair, true);
-
-// ------------------------------------------------------------------ columns
-for (const c of L.columns || []) box(...c.rect, c.z[0], c.z[1], mat('#d9d4ca'), groups.stair, true);
-
-// ------------------------------------------------------------------ terrace: roof slab + sheds, parapet on the outer edge
-if (L.terrace) {
-  box(...L.terrace.slab.rect, L.terrace.slab.z[0], L.terrace.slab.z[1], mat('#d8d4cc'), groups.roof, true);
-  for (const p of L.terrace.parapets || []) box(...p.rect, p.z[0], p.z[1], mat('#ece8df'), groups.roof, true);
-  // sheds: the roof slab carried out past the outer walls, named at their outer edge
-  const [sz1, sz2] = L.terrace.slab.z;
-  for (const sh of L.terrace.sheds || []) {
-    const [x1, y1, x2, y2] = sh.rect;
-    box(x1, y1, x2, y2, sz1, sz2, mat('#d8d4cc'), groups.roof, true);
-    const alongX = wallsById[sh.wall].axis === 'x';
-    const depth = alongX ? y2 - y1 : x2 - x1;
-    const div = document.createElement('div'); div.className = 'slbl';
-    div.textContent = `${sh.id} · ${fi(depth)} shed (${sh.faces})`;
-    const o = new CSS2DObject(div); o.position.copy(v3((x1 + x2) / 2, (y1 + y2) / 2, sz2 + 2)); groups.roof.add(o);
-  }
-}
-
-// ------------------------------------------------------------------ labels
-// CSS2D labels ignore their parent's visibility, so toggle every label as well as the group.
-function setVis(g, v) { g.visible = v; g.traverse(o => { o.visible = v; }); }
-for (const rm of L.rooms) {
-  if (!rm.labels || !rm.labels.length) continue;
-  const [x, y] = rm.labels[0].at;
-  const div = document.createElement('div'); div.className = 'lbl'; div.textContent = rm.name;
-  const o = new CSS2DObject(div); o.position.copy(v3(x, y, 40)); groups.rooms.add(o);
-}
+// ------------------------------------------------------------------ per floor: furniture, stair, roof, labels
 const INWARD = { N: [0, 1], S: [0, -1], E: [-1, 0], W: [1, 0] };
 // a room wall's own length: its face, less any corner/junction block overlapping either end (as layoutlib.wall_length)
-function wallLength([x1, y1, x2, y2]) {
+function wallLength(D, [x1, y1, x2, y2]) {
   const horiz = y1 === y2;
   let [a, b] = horiz ? [Math.min(x1, x2), Math.max(x1, x2)] : [Math.min(y1, y2), Math.max(y1, y2)];
   const c = horiz ? y1 : x1;
-  for (const j of L.junctions || []) {
+  for (const j of D.junctions || []) {
     const [jx1, jy1, jx2, jy2] = j.rect;
     const [s, e, t1, t2] = horiz ? [jx1, jx2, jy1, jy2] : [jy1, jy2, jx1, jx2];
     if (c < t1 - 0.01 || c > t2 + 0.01) continue;
@@ -352,52 +310,193 @@ function wallLength([x1, y1, x2, y2]) {
   }
   return b - a;
 }
-for (const rw of L.room_walls || []) {
-  const [x1, y1, x2, y2] = rw.face, [dx, dy] = INWARD[rw.side];
-  const w = wallsById[rw.wall];
-  const t = w.axis === 'x' ? w.rect[3] - w.rect[1] : w.rect[2] - w.rect[0];
-  const len = wallLength(rw.face);
-  const div = document.createElement('div'); div.className = 'wlbl';
-  div.textContent = `${rw.id} · ${t === 4.5 ? '4½"' : t + '"'} × ${fi(len)}`;
-  const o = new CSS2DObject(div);
-  o.position.copy(v3((x1 + x2) / 2 + dx * 6, (y1 + y2) / 2 + dy * 6, 70)); groups.rwalls.add(o);
+const stairMat = mat('#cfcac0'), landingMat = mat('#c6c0b4'), roofMat = mat('#d8d4cc'), parapetMat = mat('#ece8df');
+
+for (const F of floors) {
+  const D = F.D, g = F.g;
+  // furniture
+  const FURN = D.styles.furn_fill;
+  for (const f of D.furniture) {
+    for (const p of f.parts) {
+      if (!p.z) continue;
+      const [z1, z2] = p.z;
+      const color = p.fill || f.color3d || FURN;
+      if (p.shape === 'rect') {
+        const [x1, y1, x2, y2] = p.rect;
+        box(x1, y1, x2, y2, z1, z2, mat(color), g.furn);
+      } else if (p.shape === 'circle') {
+        const geo = new THREE.CylinderGeometry(p.r * IN, p.r * IN, (z2 - z1) * IN, 48);
+        const m = new THREE.Mesh(geo, mat(color)); m.castShadow = m.receiveShadow = true;
+        m.position.copy(v3(p.c[0], p.c[1], (z1 + z2) / 2)); g.furn.add(m);
+      } else if (p.shape === 'poly') {
+        const sh = new THREE.Shape(p.pts.map(([x, y]) => new THREE.Vector2(x * IN, -y * IN)));
+        const geo = new THREE.ExtrudeGeometry(sh, { depth: (z2 - z1) * IN, bevelEnabled: false });
+        geo.rotateX(-Math.PI / 2);
+        const m = new THREE.Mesh(geo, mat(color)); m.castShadow = m.receiveShadow = true;
+        m.position.y = z1 * IN; g.furn.add(m);
+      }
+    }
+  }
+
+  // staircase (risers counted from this floor; plan_only parts belong to another floor's model)
+  const R = D.levels.riser, TR = D.levels.tread, SLAB = D.levels.slab;
+  for (const fl of D.stair.flights) {
+    if (fl.plan_only) continue;
+    const [x1, y1, x2, y2] = fl.rect;
+    for (let i = 1; i <= fl.treads; i++) {
+      const top = (fl.start + i) * R;
+      const bot = fl.start === 0 && F.i === 0 ? 0 : Math.max(0, top - R - 6);   // solid from the ground, else a waist slab
+      let r;
+      if (fl.up === 'W') r = [x2 - i * TR, y1, x2 - (i - 1) * TR, y2];
+      else if (fl.up === 'E') r = [x1 + (i - 1) * TR, y1, x1 + i * TR, y2];
+      else if (fl.up === 'N') r = [x1, y2 - i * TR, x2, y2 - (i - 1) * TR];
+      else r = [x1, y1 + (i - 1) * TR, x2, y1 + i * TR];
+      box(...r, bot, top, stairMat, g.stair, true);
+    }
+  }
+  for (const ld of D.stair.landings) {
+    if (ld.plan_only) continue;
+    const top = ld.riser * R;
+    box(...ld.rect, ld.solid ? 0 : top - SLAB, top, landingMat, g.stair, true);
+  }
+  for (const s of D.stair.slabs || []) box(...s.rect, s.z[0], s.z[1], landingMat, g.stair, true);
+  for (const c of D.columns || []) box(...c.rect, c.z[0], c.z[1], mat('#d9d4ca'), g.stair, true);
+
+  // roof: slab + sheds; parapets marked only_if_top go in their own group (left out once a floor stands on this one)
+  const T = D.terrace;
+  if (T) {
+    const [sz1, sz2] = T.slab.z;
+    box(...T.slab.rect, sz1, sz2, roofMat, g.roof, true);
+    for (const p of T.parapets || []) box(...p.rect, p.z[0], p.z[1], parapetMat, p.only_if_top ? g.top : g.roof, true);
+    for (const sh of T.sheds || []) {
+      const [x1, y1, x2, y2] = sh.rect;
+      box(x1, y1, x2, y2, sz1, sz2, roofMat, g.roof, true);
+      const depth = F.wallsById[sh.wall].axis === 'x' ? y2 - y1 : x2 - x1;
+      const div = document.createElement('div'); div.className = 'slbl';
+      div.textContent = `${sh.id} · ${fi(depth)} shed (${sh.faces})`;
+      const o = new CSS2DObject(div); o.position.copy(v3((x1 + x2) / 2, (y1 + y2) / 2, sz2 + 2)); g.roofLbl.add(o);
+    }
+    // mumty: stair headroom room on the roof; its door is an opening of this layout
+    const M = T.mumty;
+    if (M) {
+      const [mz1, mz2] = M.z;
+      const wm = wallMaterials('stair', false);
+      for (const w of M.walls) {
+        const [x1, y1, x2, y2] = w.rect;
+        const [a, b] = w.axis === 'x' ? [x1, x2] : [y1, y2];
+        const put = (s, e, z1, z2) => w.axis === 'x' ? box(s, y1, e, y2, z1, z2, wm, g.roof, true)
+                                                     : box(x1, s, x2, e, z1, z2, wm, g.roof, true);
+        const door = w.door && D.openings.find(op => op.id === w.door);
+        if (door) {
+          const [s, e] = door.span;
+          put(a, s, mz1, mz2); put(s, e, mz1 + door.height, mz2); put(e, b, mz1, mz2);
+        } else put(a, b, mz1, mz2);
+      }
+      box(...M.roof.rect, M.roof.z[0], M.roof.z[1], roofMat, g.roof, true);
+    }
+  }
+
+  // labels: room names, then each room wall's own thickness × length
+  for (const rm of D.rooms) {
+    if (rm.plan_only || !rm.labels || !rm.labels.length) continue;
+    const [x, y] = rm.labels[0].at;
+    const div = document.createElement('div'); div.className = 'lbl'; div.textContent = rm.name;
+    const o = new CSS2DObject(div); o.position.copy(v3(x, y, 40)); g.rooms.add(o);
+  }
+  for (const rw of D.room_walls || []) {
+    const [x1, y1, x2, y2] = rw.face, [dx, dy] = INWARD[rw.side];
+    const w = F.wallsById[rw.wall];
+    const t = w.axis === 'x' ? w.rect[3] - w.rect[1] : w.rect[2] - w.rect[0];
+    const div = document.createElement('div'); div.className = 'wlbl';
+    div.textContent = `${rw.id} · ${t === 4.5 ? '4½"' : t + '"'} × ${fi(wallLength(D, rw.face))}`;
+    const o = new CSS2DObject(div);
+    o.position.copy(v3((x1 + x2) / 2 + dx * 6, (y1 + y2) / 2 + dy * 6, 70)); g.rwalls.add(o);
+  }
 }
 
 // ------------------------------------------------------------------ UI
-const cut = document.getElementById('cut'), cutval = document.getElementById('cutval');
-// slider runs up to the tallest element (the top-landing railing rises above the house walls); starts at full height
-cut.max = Math.max(L.levels.floor_to_floor, ...L.walls.map(w => w.height),
-  ...(L.railings || []).map(r => Math.max(r.from[2], r.to[2]) + (r.height || 36)));
-cut.value = cut.max;                                     // set after max, or the browser clamps it
+// CSS2D labels ignore their parent's visibility, so toggle every label as well as the group.
+function setVis(g, v) { g.visible = v; g.traverse(o => { o.visible = v; }); }
+const $ = id => document.getElementById(id);
+const cut = $('cut'), cutval = $('cutval');
+if (UPPER.length) {
+  $('lUpper').style.display = '';
+  $('upperName').textContent = UPPER.map(u => u.name).join(', ') + ' + roof';
+}
+const stack = () => floors.filter(F => F.i === 0 || $('tUpper').checked);   // floors switched on
+// top of a floor's tallest part, above ground
+function floorTop(F) {
+  const D = F.D, T = D.terrace || {};
+  return F.z0 + Math.max(D.levels.floor_to_floor, ...D.walls.map(w => Math.max(w.height, ...(w.heights || []).map(h => h[2]))),
+    ...(D.railings || []).map(r => Math.max(r.from[2], r.to[2]) + (r.height || 36)),
+    ...(T.parapets || []).map(p => p.z[1]), ...(T.mumty ? [T.mumty.roof.z[1]] : []));
+}
+function setCutMax() {
+  cut.max = Math.ceil(Math.max(...stack().map(floorTop)));
+  cut.value = cut.max;                                   // set after max, or the browser clamps it
+}
 function applyCut() {
   const c = +cut.value; cutval.textContent = fi(c);
-  buildWalls(c);
-  setVis(groups.roof, document.getElementById('tRoof').checked && c >= L.levels.ceiling);   // also hides the shed labels
+  const on = stack(), top = on[on.length - 1];
+  const reached = on.filter(F => F.i === 0 || c > F.z0 + 0.01);
+  const here = reached[reached.length - 1];              // the floor the cut is in gets the labels
+  for (const F of floors) {
+    const show = reached.includes(F);
+    setVis(F.root, show);
+    if (!show) continue;
+    const rel = c - F.z0, isTop = F === top;
+    buildWalls(F, rel, isTop);
+    const roofOn = rel >= F.D.levels.ceiling && (!isTop || $('tRoof').checked);
+    setVis(F.g.roof, roofOn);
+    setVis(F.g.top, roofOn && isTop);
+    setVis(F.g.roofLbl, roofOn && isTop);
+    setVis(F.g.floors, F.i > 0 || !$('tPlan').checked);
+    setVis(F.g.furn, $('tFurn').checked);
+    setVis(F.g.stair, $('tStair').checked);
+    setVis(F.g.rails, $('tStair').checked);
+    setVis(F.g.rooms, $('tRooms').checked && F === here);
+    setVis(F.g.rwalls, $('tWalls').checked && F === here);
+  }
+  groundGroups.plan.visible = $('tPlan').checked;
 }
 cut.addEventListener('input', applyCut);
-const bind = (id, fn) => document.getElementById(id).addEventListener('change', e => fn(e.target.checked));
-bind('tPlan', v => { groups.plan.visible = v; groups.floors.visible = !v; });
-bind('tFurn', v => groups.furn.visible = v);
-bind('tStair', v => { groups.stair.visible = v; groups.rails.visible = v; });
-bind('tRoof', () => applyCut());
-bind('tRooms', v => setVis(groups.rooms, v));
-bind('tWalls', v => setVis(groups.rwalls, v));
+for (const id of ['tPlan', 'tFurn', 'tStair', 'tRoof', 'tRooms', 'tWalls']) $(id).addEventListener('change', applyCut);
+$('tUpper').addEventListener('change', () => { setCutMax(); applyCut(); });
+// quick cuts: 7'-0" above each floor (to look in), and the whole house
+for (const F of floors) {
+  const b = document.createElement('button'); b.textContent = F.i === 0 ? 'Ground' : F.name;
+  b.onclick = () => { if (F.i > 0) $('tUpper').checked = true; setCutMax(); cut.value = F.z0 + 84; applyCut(); };
+  $('floorBtns').appendChild(b);
+}
+{
+  const b = document.createElement('button'); b.textContent = 'Whole';
+  b.onclick = () => { setCutMax(); applyCut(); };
+  $('floorBtns').appendChild(b);
+}
+setCutMax();
 applyCut();
 
 function view(kind) {
+  const hTop = Math.max(...stack().map(floorTop));
   const c = centre.clone(), span = Math.max(maxX - minX, maxY - minY) * IN;
+  c.y = hTop * IN * 0.3;
   controls.target.copy(c);
-  if (kind === 'top') camera.position.set(c.x, span * 1.75, c.z + 0.01);
-  else if (kind === 'south') camera.position.set(c.x, span * 0.35, c.z + span * 1.45);
-  else if (kind === 'west') camera.position.set(c.x - span * 1.45, span * 0.35, c.z);
-  else camera.position.set(c.x + span * 0.45, span * 1.25, c.z + span * 0.95);
+  if (kind === 'top') camera.position.set(c.x, span * 1.75 + hTop * IN, c.z + 0.01);
+  else if (kind === 'south') camera.position.set(c.x, c.y + span * 0.25, c.z + span * 1.55);
+  else if (kind === 'west') camera.position.set(c.x - span * 1.55, c.y + span * 0.25, c.z);
+  else camera.position.set(c.x + span * 0.5, c.y + span * 1.2, c.z + span * 1.0);
   controls.update();
 }
-document.getElementById('v3d').onclick = () => view('iso');
-document.getElementById('vTop').onclick = () => view('top');
-document.getElementById('vSouth').onclick = () => view('south');
-document.getElementById('vWest').onclick = () => view('west');
-view(new URLSearchParams(location.search).get('view') || 'iso');
+$('v3d').onclick = () => view('iso');
+$('vTop').onclick = () => view('top');
+$('vSouth').onclick = () => view('south');
+$('vWest').onclick = () => view('west');
+// URL options, e.g. ?view=west&cut=221&off=tRooms,tWalls (panel checkboxes to switch off)
+const qs = new URLSearchParams(location.search);
+for (const id of (qs.get('off') || '').split(',')) if (id && $(id)) $(id).checked = false;
+if (qs.get('off')) { setCutMax(); applyCut(); }
+if (qs.get('cut')) { cut.value = qs.get('cut'); applyCut(); }
+view(qs.get('view') || 'iso');
 
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();

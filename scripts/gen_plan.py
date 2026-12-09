@@ -10,6 +10,7 @@ from layoutlib import (ROOT, load, fi, thick, walls_by_id, wall_thickness, wall_
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "2bhk_plan_layout.svg")
 L = load()
 S = L["styles"]
+UPPER_C = S["upper"]
 
 DIM_STYLES = {  # style -> (colour, dashed)
     "room": (S["dim"], False), "clear": (S["clear"], True), "furn": ("#333", False),
@@ -85,18 +86,24 @@ add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx} {vy} {vw} {vh}" '
 add(f'<title>{esc(L["meta"]["title"])}</title>')
 rect(vx, vy, vx + vw, vy + vh, S["bg"])
 
+# ------------------------------------------------------------------ sheds overhead (tint under the floors, so a balcony
+# below a shed keeps its own colour), then floors, then the sheds' dashed outer edge
+SHED = "#4a6378"
+TER = L.get("terrace", {})
+SHEDS = TER.get("sheds", [])
+for sh in SHEDS:
+    rect(*sh["rect"], "#e3e9ee")
+
 # ------------------------------------------------------------------ floors
 for rm in L["rooms"]:
     for r_ in rm["rects"]:
         rect(*r_, rm["color"])
 
-# ------------------------------------------------------------------ sheds (roof slab overhead: tint + dashed edge)
-SHED = "#4a6378"
-SHEDS = L.get("terrace", {}).get("sheds", [])
-for sh in SHEDS:
-    rect(*sh["rect"], "#e3e9ee")
 for x1, y1, x2, y2 in shed_outline(L):
     line(x1, y1, x2, y2, SHED, 0.35, 'stroke-dasharray="3,1.5"')
+# a mumty on the roof is overhead too: its own walls (those not standing on a wall of this floor) as dashed outlines
+for mw in TER.get("mumty", {}).get("walls", []):
+    rect(*mw["rect"], "none", UPPER_C, 0.3, 'stroke-dasharray="2,1.2"')
 
 # ------------------------------------------------------------------ furniture (2D parts)
 for f in L["furniture"]:

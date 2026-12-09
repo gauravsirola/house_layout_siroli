@@ -1,6 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-210 -56 700 530" width="2800" height="2120" font-family="Helvetica, Arial, sans-serif">
 <title>2BHK PLAN LAYOUT · option: front landing</title>
 <rect x="-210" y="-56" width="700" height="530" fill="#fafaf8" stroke="none" stroke-width="0.4" />
+<rect x="48.0" y="310.5" width="369.0" height="48.0" fill="#e3e9ee" stroke="none" stroke-width="0.4" />
+<rect x="417" y="-24" width="48" height="382.5" fill="#e3e9ee" stroke="none" stroke-width="0.4" />
+<rect x="-24" y="-24" width="441" height="24" fill="#e3e9ee" stroke="none" stroke-width="0.4" />
+<rect x="-24" y="0" width="24" height="124.5" fill="#e3e9ee" stroke="none" stroke-width="0.4" />
 <rect x="9" y="9" width="168" height="144" fill="#f6f5f1" stroke="none" stroke-width="0.4" />
 <rect x="240" y="9" width="168" height="144" fill="#f6f5f1" stroke="none" stroke-width="0.4" />
 <rect x="181.5" y="9" width="54.0" height="90" fill="#e2ebee" stroke="none" stroke-width="0.4" />
@@ -13,10 +17,6 @@
 <rect x="-88.5" y="177.0" width="42.0" height="175.5" fill="#ebebea" stroke="none" stroke-width="0.4" />
 <rect x="-42.0" y="124.5" width="42.0" height="228.0" fill="#efefee" stroke="none" stroke-width="0.4" />
 <rect x="0" y="310.5" width="48.0" height="42.0" fill="#efefee" stroke="none" stroke-width="0.4" />
-<rect x="48.0" y="310.5" width="369.0" height="48.0" fill="#e3e9ee" stroke="none" stroke-width="0.4" />
-<rect x="417" y="-24" width="48" height="382.5" fill="#e3e9ee" stroke="none" stroke-width="0.4" />
-<rect x="-24" y="-24" width="441" height="24" fill="#e3e9ee" stroke="none" stroke-width="0.4" />
-<rect x="-24" y="0" width="24" height="124.5" fill="#e3e9ee" stroke="none" stroke-width="0.4" />
 <line x1="48.0" y1="358.5" x2="465" y2="358.5" stroke="#4a6378" stroke-width="0.35" stroke-dasharray="3,1.5"/>
 <line x1="48.0" y1="357.0" x2="48.0" y2="358.5" stroke="#4a6378" stroke-width="0.35" stroke-dasharray="3,1.5"/>
 <line x1="-24" y1="-24" x2="465" y2="-24" stroke="#4a6378" stroke-width="0.35" stroke-dasharray="3,1.5"/>

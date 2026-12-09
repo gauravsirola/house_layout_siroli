@@ -1,6 +1,8 @@
-"""Build house3d.html (three.js 3D model) from layout.json and the plan SVG.
+"""Build house3d.html (three.js 3D model) from layout.json, the floors above it and the ground plan SVG.
 The JSON and SVG are embedded so the page also works when opened straight from disk;
-when served over http (e.g. VS Code Live Server) the page loads the live layout.json instead.
+when served over http (e.g. VS Code Live Server) the page loads the live layout files instead.
+Floors above come from layout.json meta.upper_floors (e.g. layout_floor1.json) and are stacked
+one floor_to_floor apart.
 Usage: python scripts/gen_3d.py [out.html]"""
 import json, os, sys
 
@@ -17,12 +19,15 @@ def js_literal(value):
 
 with open(os.path.join(HERE, "house3d_template.html"), encoding="utf-8") as f:
     html = f.read()
+L = load()
+upper = [{"file": u["file"], "layout": load(os.path.join(ROOT, u["file"]))}
+         for u in L["meta"].get("upper_floors", []) if os.path.exists(os.path.join(ROOT, u["file"]))]
 svg = open(SVG_PATH, encoding="utf-8").read() if os.path.exists(SVG_PATH) else ""
-for marker, value in (("/*__LAYOUT__*/null", load()), ('/*__SVG__*/""', svg)):
+for marker, value in (("/*__LAYOUT__*/null", L), ("/*__UPPER__*/[]", upper), ('/*__SVG__*/""', svg)):
     assert html.count(marker) == 1, marker
     html = html.replace(marker, js_literal(value))
 html = html.replace("/*__LAYOUT_NAME__*/", os.path.basename(LAYOUT)).replace(
     "/*__PLAN_NAME__*/", os.path.basename(SVG_PATH))
 with open(OUT, "w", encoding="utf-8") as f:
     f.write(html)
-print("wrote", OUT)
+print("wrote", OUT, "with", len(upper), "floor(s) above")

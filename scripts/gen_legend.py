@@ -5,7 +5,7 @@ import os, sys
 from xml.sax.saxutils import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from layoutlib import (ROOT, load, fi, thick, walls_by_id, wall_thickness, wall_extent, wall_openings,
+from layoutlib import (ROOT, LAYOUT, load, fi, thick, walls_by_id, wall_thickness, wall_extent, wall_openings,
                        face_length, face_openings, opening_size, wall_length, size_in, shed_size)
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "2bhk_plan_legend.svg")
@@ -143,8 +143,18 @@ if SHEDS:
     if pts:
         th = min(min(p["rect"][2] - p["rect"][0], p["rect"][3] - p["rect"][1]) for p in pts)
         hh = pts[0]["z"][1] - pts[0]["z"][0]
-        t(X0, y, f"Terrace parapet {thick(th)} × {fi(hh)} high on the shed edges: "
-                 + ", ".join(p["id"] for p in pts) + " (steps in to Wall D over the stair well).", 12, fill=G, italic=True)
+        t(X0, y, f"Terrace parapet {thick(th)} × {fi(hh)} high on the shed edges: " + ", ".join(p["id"] for p in pts) + ".",
+          12, fill=G, italic=True)
+        y += 18
+        if TR.get("parapet_note"):
+            t(X0, y, TR["parapet_note"], 12, fill=G, italic=True)
+            y += 18
+    mt = TR.get("mumty")
+    if mt:
+        rz = mt["roof"]["z"]
+        door = f"; door {mt['walls'][0]['door']} onto the roof" if mt["walls"] and mt["walls"][0].get("door") else ""
+        t(X0, y, f"Mumty ({mt['name']}): walls {', '.join(w['id'] for w in mt['walls'])} from +{fi(mt['z'][0])} to "
+                 f"+{fi(mt['z'][1])}, roof slab {thick(rz[1] - rz[0])}{door}. {mt.get('note', '')}.", 12, fill=G, italic=True)
         y += 18
     ori = L["meta"].get("orientation")
     if ori:
@@ -229,7 +239,8 @@ for s in L["legend"]["assumptions"]:
     t(X0, y, s, 12.5, fill=G, italic=True)
 
 y += 30
-t(X0, y, "Generated from layout.json · companion to 2bhk_plan_layout.svg and house3d.html", 11, fill="#888")
+t(X0, y, f"Generated from {os.path.basename(LAYOUT)} · companion to "
+         f"{os.environ.get('PLAN_SVG', '2bhk_plan_layout.svg')} and house3d.html", 11, fill="#888")
 H = y + 24
 
 svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
