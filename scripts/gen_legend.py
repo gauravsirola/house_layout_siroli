@@ -6,7 +6,7 @@ from xml.sax.saxutils import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from layoutlib import (ROOT, load, fi, thick, walls_by_id, wall_thickness, wall_extent, wall_openings,
-                       face_length, face_openings, opening_size, wall_length, size_in)
+                       face_length, face_openings, opening_size, wall_length, size_in, shed_size)
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "2bhk_plan_legend.svg")
 L = load()
@@ -114,6 +114,43 @@ t(X0, y, "Each block is counted once; room-wall lengths above are clear faces an
   12, fill=G, italic=True)
 y += 18
 
+# ------------------------------------------------------------------ sheds
+TR = L.get("terrace", {})
+SHEDS = TR.get("sheds", [])
+if SHEDS:
+    h2("Sheds (roof slab carried out past the outer walls)")
+    sc = [X0, X0 + 70, X0 + 124, X0 + 180, X0 + 340, X0 + 424]
+    header(sc, ["Shed", "Faces", "Along", "Projection × length", "Area", "Covers"])
+    total = 0
+    for i, sh in enumerate(SHEDS):
+        depth, length = shed_size(L, sh)
+        area = depth * length / 144
+        total += area
+        y += 21
+        zebra(i, y - 15, 21)
+        t(sc[0], y, sh["id"], 12.5, "bold", "#4a6378")
+        t(sc[1], y, sh["faces"], 12.5)
+        t(sc[2], y, short(sh["wall"]), 12.5)
+        t(sc[3], y, f"{fi(depth)} × {fi(length)}", 12.5)
+        t(sc[4], y, f"{area:.1f} sq ft", 12.5)
+        t(sc[5], y, sh.get("note", ""), 12.5)
+    z1, z2 = TR["slab"]["z"]
+    y += 22
+    t(X0, y, f"{thick(z2 - z1)} slab, underside +{fi(z1)}, top +{fi(z2)}, part of the terrace. Length includes the corners. "
+             f"Total {total:.1f} sq ft.", 12, fill=G, italic=True)
+    y += 18
+    pts = TR.get("parapets", [])
+    if pts:
+        th = min(min(p["rect"][2] - p["rect"][0], p["rect"][3] - p["rect"][1]) for p in pts)
+        hh = pts[0]["z"][1] - pts[0]["z"][0]
+        t(X0, y, f"Terrace parapet {thick(th)} × {fi(hh)} high on the shed edges: "
+                 + ", ".join(p["id"] for p in pts) + " (steps in to Wall D over the stair well).", 12, fill=G, italic=True)
+        y += 18
+    ori = L["meta"].get("orientation")
+    if ori:
+        t(X0, y, ori["note"], 12, fill=G, italic=True)
+        y += 18
+
 # ------------------------------------------------------------------ doors & windows
 h2("Doors and windows")
 dc = [X0, X0 + 46, X0 + 112, X0 + 372, X0 + 490, X0 + 548]
@@ -152,7 +189,8 @@ items = [("wall", "9\" outer / 4½\" inner wall"), ("win", "window (W)"), ("exh"
          ("door", "door swing (hinge at the pivot)"), ("dash", "upper level above (landings, flight C)"),
          ("rw", "room wall name · own thickness × own length (white, in the wall strip)"),
          ("jn", "corner / junction piece name and size (amber, in the block)"),
-         ("wl", "window / exhaust tag · width × height (blue, in the window)")]
+         ("wl", "window / exhaust tag · width × height (blue, in the window)"),
+         ("shed", "shed overhead: roof slab projection (tinted, dashed outer edge)")]
 for k, (kind, label) in enumerate(items):
     yy = sym_y + k * 26
     x = X0
@@ -176,6 +214,11 @@ for k, (kind, label) in enumerate(items):
     elif kind == "wl":
         o.append(f'<rect x="{x}" y="{yy-11}" width="52" height="14" fill="#fbfbfb" stroke="#555" stroke-width="0.8"/>')
         t(x + 4, yy, "W5", 11, "bold", "#1f5a85")
+    elif kind == "shed":
+        o.append(f'<rect x="{x}" y="{yy-11}" width="52" height="14" fill="#e3e9ee"/>')
+        o.append(f'<path d="M{x},{yy-11} H{x+52} V{yy+3}" fill="none" stroke="#4a6378" stroke-width="0.9" '
+                 f'stroke-dasharray="4,2"/>')
+        t(x + 4, yy, "SH-NE", 10, "bold", "#4a6378")
     t(X0 + 66, yy, label, 12.5)
 y = sym_y + len(items) * 26 - 10
 

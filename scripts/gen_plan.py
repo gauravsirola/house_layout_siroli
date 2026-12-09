@@ -4,7 +4,8 @@ Usage: python scripts/gen_plan.py [out.svg]"""
 import math, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from layoutlib import ROOT, load, fi, thick, walls_by_id, wall_thickness, wall_extent, wall_openings, face_length, opening_size, wall_length, size_in
+from layoutlib import (ROOT, load, fi, thick, walls_by_id, wall_thickness, wall_extent, wall_openings, face_length,
+                       opening_size, wall_length, size_in, shed_size, shed_outline)
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "2bhk_plan_layout.svg")
 L = load()
@@ -88,6 +89,14 @@ rect(vx, vy, vx + vw, vy + vh, S["bg"])
 for rm in L["rooms"]:
     for r_ in rm["rects"]:
         rect(*r_, rm["color"])
+
+# ------------------------------------------------------------------ sheds (roof slab overhead: tint + dashed edge)
+SHED = "#4a6378"
+SHEDS = L.get("terrace", {}).get("sheds", [])
+for sh in SHEDS:
+    rect(*sh["rect"], "#e3e9ee")
+for x1, y1, x2, y2 in shed_outline(L):
+    line(x1, y1, x2, y2, SHED, 0.35, 'stroke-dasharray="3,1.5"')
 
 # ------------------------------------------------------------------ furniture (2D parts)
 for f in L["furniture"]:
@@ -261,8 +270,37 @@ for j in L.get("junctions", []):
         x, y = (cx + d, cy) if vertical else (cx, cy + d)
         text(round(x, 3), round(y, 3), s, size, "bold", "#ffd88a", rot=-90 if vertical else 0)
 
+# shed names: id + projection, then which way it faces and its length (corners included)
+for sh in SHEDS:
+    x1, y1, x2, y2 = sh["rect"]
+    depth, length = shed_size(L, sh)
+    vertical = W[sh["wall"]]["axis"] == "y"
+    cx, cy = sh.get("label_at", ((x1 + x2) / 2, (y1 + y2) / 2))
+    s1, s2 = (3.4, 2.6) if depth >= 36 else (2.9, 2.3)
+    rows = [(f"{sh['id']} · {fi(depth)} shed", s1, "bold"),
+            (f"faces {sh['faces']} · {fi(length)} long · roof slab level", s2, "normal")]
+    for i, (s, size, wt) in enumerate(rows):
+        d = (i - 0.5) * s1 * 1.2
+        x, y = (cx + d, cy) if vertical else (cx, cy + d)
+        text(round(x, 3), round(y, 3), s, size, wt, SHED, rot=-90 if vertical else 0)
+
 # ------------------------------------------------------------------ annotations
 A = L["annotations"]
+# compass: plan north is up; the true-north arrow is turned by meta.orientation.true_north_deg (clockwise)
+cp, ori = A.get("compass"), L["meta"].get("orientation")
+if cp and ori:
+    (cx, cy), r = cp["at"], cp["r"]
+    a = math.radians(ori["true_north_deg"])
+    ux, uy = math.sin(a), -math.cos(a)              # true north, in plan coordinates (y down)
+    px, py = -uy, ux
+    add(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#888" stroke-width="0.3"/>')
+    line(cx, cy, cx, cy - r, "#999", 0.3, 'stroke-dasharray="1.2,0.8"')
+    text(cx, cy - r - 2.4, "plan N", 2.3, "normal", "#888")
+    pts = [(cx + ux * r, cy + uy * r), (cx + px * 2.6, cy + py * 2.6),
+           (cx - ux * r * 0.55, cy - uy * r * 0.55), (cx - px * 2.6, cy - py * 2.6)]
+    add(f'<polygon points="{" ".join(f"{x:.3f},{y:.3f}" for x, y in pts)}" fill="#222"/>')
+    text(round(cx + ux * (r + 3.6), 3), round(cy + uy * (r + 3.6), 3), "N", 4.2, "bold")
+    text(cx, cy + r + 4, f"true N {ori['true_north_deg']}° right of plan N", 2.3, "normal", "#555")
 for c in A.get("circles", []):
     (cx, cy), r = c["c"], c["r"]
     add(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{c["stroke"]}" stroke-width="{c["sw"]}" '

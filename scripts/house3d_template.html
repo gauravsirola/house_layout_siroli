@@ -21,6 +21,8 @@
   #err { position: absolute; top: 40%; width: 100%; text-align: center; color: #a33; font-size: 15px; }
   .lbl { font-size: 12px; font-weight: bold; color: #222; background: rgba(255,255,255,0.82); padding: 2px 6px;
          border-radius: 4px; white-space: nowrap; pointer-events: none; }
+  .slbl { font-size: 10.5px; font-weight: bold; color: #4a6378; background: rgba(255,255,255,0.85); padding: 1px 4px;
+          border-radius: 3px; white-space: nowrap; pointer-events: none; }
   .wlbl { font-size: 10.5px; font-weight: bold; color: #6b4fa0; background: rgba(255,255,255,0.85); padding: 1px 4px;
           border-radius: 3px; white-space: nowrap; pointer-events: none; }
 </style>
@@ -38,7 +40,7 @@
   <label><input type="checkbox" id="tPlan" checked> Plan drawing on the floor</label>
   <label><input type="checkbox" id="tFurn" checked> Furniture &amp; fixtures</label>
   <label><input type="checkbox" id="tStair" checked> Staircase</label>
-  <label><input type="checkbox" id="tRoof" checked> Terrace (roof slab + parapet)</label>
+  <label><input type="checkbox" id="tRoof" checked> Terrace (roof slab, sheds, parapet)</label>
   <label><input type="checkbox" id="tRooms" checked> Room names</label>
   <label><input type="checkbox" id="tWalls" checked> Room wall names</label>
   <div style="margin-top:8px">Wall height <span id="cutval"></span></div>
@@ -111,8 +113,8 @@ Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, n
 sun.shadow.bias = -0.0004;
 scene.add(sun);
 
-// bounds of everything drawn (house + stair block)
-const allRects = L.walls.map(w => w.rect);
+// bounds of everything drawn (house + stair block + sheds)
+const allRects = [...L.walls.map(w => w.rect), ...((L.terrace && L.terrace.sheds) || []).map(s => s.rect)];
 const minX = Math.min(...allRects.map(r => r[0])), maxX = Math.max(...allRects.map(r => r[2]));
 const minY = Math.min(...allRects.map(r => r[1])), maxY = Math.max(...allRects.map(r => r[3]));
 const centre = v3((minX + maxX) / 2, (minY + maxY) / 2, 0);
@@ -309,10 +311,21 @@ for (const s of L.stair.slabs || []) box(...s.rect, s.z[0], s.z[1], landingMat, 
 // ------------------------------------------------------------------ columns
 for (const c of L.columns || []) box(...c.rect, c.z[0], c.z[1], mat('#d9d4ca'), groups.stair, true);
 
-// ------------------------------------------------------------------ terrace: roof slab + parapet
+// ------------------------------------------------------------------ terrace: roof slab + sheds, parapet on the outer edge
 if (L.terrace) {
   box(...L.terrace.slab.rect, L.terrace.slab.z[0], L.terrace.slab.z[1], mat('#d8d4cc'), groups.roof, true);
   for (const p of L.terrace.parapets || []) box(...p.rect, p.z[0], p.z[1], mat('#ece8df'), groups.roof, true);
+  // sheds: the roof slab carried out past the outer walls, named at their outer edge
+  const [sz1, sz2] = L.terrace.slab.z;
+  for (const sh of L.terrace.sheds || []) {
+    const [x1, y1, x2, y2] = sh.rect;
+    box(x1, y1, x2, y2, sz1, sz2, mat('#d8d4cc'), groups.roof, true);
+    const alongX = wallsById[sh.wall].axis === 'x';
+    const depth = alongX ? y2 - y1 : x2 - x1;
+    const div = document.createElement('div'); div.className = 'slbl';
+    div.textContent = `${sh.id} · ${fi(depth)} shed (${sh.faces})`;
+    const o = new CSS2DObject(div); o.position.copy(v3((x1 + x2) / 2, (y1 + y2) / 2, sz2 + 2)); groups.roof.add(o);
+  }
 }
 
 // ------------------------------------------------------------------ labels
@@ -359,7 +372,7 @@ cut.value = cut.max;                                     // set after max, or th
 function applyCut() {
   const c = +cut.value; cutval.textContent = fi(c);
   buildWalls(c);
-  groups.roof.visible = document.getElementById('tRoof').checked && c >= L.levels.ceiling;
+  setVis(groups.roof, document.getElementById('tRoof').checked && c >= L.levels.ceiling);   // also hides the shed labels
 }
 cut.addEventListener('input', applyCut);
 const bind = (id, fn) => document.getElementById(id).addEventListener('change', e => fn(e.target.checked));

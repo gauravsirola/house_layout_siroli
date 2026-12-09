@@ -1,13 +1,13 @@
 # House layout – 2BHK with external dog-leg stair
 
-A to-scale floor plan, legend and 3D model of a 2BHK house (34'-9" × 25'-10½") with an external stair block that leads up to the terrace.
+A to-scale floor plan, legend and 3D model of a 2BHK house (34'-9" × 25'-10½") with an external stair block that leads up to the terrace, and roof-slab sheds of 4'-0" on the SE and NE sides and 2'-0" on the NW and SW sides.
 
 All three outputs are generated from one data file, [`layout.json`](layout.json).
 
 | File | What it is |
 |---|---|
-| [`2bhk_plan_layout.svg`](2bhk_plan_layout.svg) | Floor plan: walls, doors, windows, furniture, stair and dimensions |
-| [`2bhk_plan_legend.svg`](2bhk_plan_legend.svg) | Legend: room summary, wall, room-wall, junction and door/window tables |
+| [`2bhk_plan_layout.svg`](2bhk_plan_layout.svg) | Floor plan: walls, doors, windows, furniture, stair, sheds, compass and dimensions |
+| [`2bhk_plan_legend.svg`](2bhk_plan_legend.svg) | Legend: room summary, wall, room-wall, junction, shed and door/window tables |
 | [`house3d.html`](house3d.html) | Interactive 3D model, built on top of the plan, from ground to terrace |
 | [`layout.json`](layout.json) | The source data the three files above are built from |
 | [`scripts/`](scripts/) | The Python scripts that build the outputs |
@@ -51,6 +51,7 @@ If you open `house3d.html` through a local web server, it reads `layout.json` di
   - All lengths are in inches.
   - The origin is the outer north-west corner of the house.
   - In the plan, x grows east and y grows south. Heights (z) grow up.
+  - North, east, south and west are *plan* directions (plan north is up). The house is turned 45°: true north is 45° clockwise of plan north, so Wall A (main entry) faces SE, Wall B NE, Wall C NW and Wall D SW (`meta.orientation`).
 - **Main sections:**
 
   | Section | Holds |
@@ -59,7 +60,8 @@ If you open `house3d.html` through a local web server, it reads `layout.json` di
   | `openings` | Doors, windows and exhausts, with sizes and sill heights |
   | `room_walls` | One name per wall, for example `MB-N` (master bedroom, north), each with its own thickness × length |
   | `junctions` | Corner and junction blocks J1–J22 |
-  | `rooms`, `furniture`, `stair`, `railings`, `columns`, `terrace` | The rest of the model |
+  | `terrace` | Roof slab, parapets and the sheds `SH-SE`, `SH-NE`, `SH-NW`, `SH-SW` (roof slab carried out past the walls) |
+  | `rooms`, `furniture`, `stair`, `railings`, `columns` | The rest of the model |
   | `annotations` | Plan-only dimensions and notes |
   | `legend` | The legend's text |
 

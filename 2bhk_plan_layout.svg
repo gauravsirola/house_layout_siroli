@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-210 -56 695 530" width="2780" height="2120" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-210 -56 700 530" width="2800" height="2120" font-family="Helvetica, Arial, sans-serif">
 <title>2BHK PLAN LAYOUT · option: front landing</title>
-<rect x="-210" y="-56" width="695" height="530" fill="#fafaf8" stroke="none" stroke-width="0.4" />
+<rect x="-210" y="-56" width="700" height="530" fill="#fafaf8" stroke="none" stroke-width="0.4" />
 <rect x="9" y="9" width="168" height="144" fill="#f6f5f1" stroke="none" stroke-width="0.4" />
 <rect x="240" y="9" width="168" height="144" fill="#f6f5f1" stroke="none" stroke-width="0.4" />
 <rect x="181.5" y="9" width="54.0" height="90" fill="#e2ebee" stroke="none" stroke-width="0.4" />
@@ -13,6 +13,15 @@
 <rect x="-88.5" y="177.0" width="42.0" height="175.5" fill="#ebebea" stroke="none" stroke-width="0.4" />
 <rect x="-42.0" y="124.5" width="42.0" height="228.0" fill="#efefee" stroke="none" stroke-width="0.4" />
 <rect x="0" y="310.5" width="48.0" height="42.0" fill="#efefee" stroke="none" stroke-width="0.4" />
+<rect x="48.0" y="310.5" width="369.0" height="48.0" fill="#e3e9ee" stroke="none" stroke-width="0.4" />
+<rect x="417" y="-24" width="48" height="382.5" fill="#e3e9ee" stroke="none" stroke-width="0.4" />
+<rect x="-24" y="-24" width="441" height="24" fill="#e3e9ee" stroke="none" stroke-width="0.4" />
+<rect x="-24" y="0" width="24" height="124.5" fill="#e3e9ee" stroke="none" stroke-width="0.4" />
+<line x1="48.0" y1="358.5" x2="465" y2="358.5" stroke="#4a6378" stroke-width="0.35" stroke-dasharray="3,1.5"/>
+<line x1="48.0" y1="357.0" x2="48.0" y2="358.5" stroke="#4a6378" stroke-width="0.35" stroke-dasharray="3,1.5"/>
+<line x1="-24" y1="-24" x2="465" y2="-24" stroke="#4a6378" stroke-width="0.35" stroke-dasharray="3,1.5"/>
+<line x1="465" y1="-24" x2="465" y2="358.5" stroke="#4a6378" stroke-width="0.35" stroke-dasharray="3,1.5"/>
+<line x1="-24" y1="-24" x2="-24" y2="124.5" stroke="#4a6378" stroke-width="0.35" stroke-dasharray="3,1.5"/>
 <rect x="45" y="9" width="72" height="81" fill="#f1efe9" stroke="#8a826f" stroke-width="0.4" />
 <rect x="45" y="9" width="72" height="6" fill="#8a7556" stroke="none" stroke-width="0.4" />
 <rect x="49" y="18" width="30" height="15" fill="#f8f7f3" stroke="#8a826f" stroke-width="0.3" />
@@ -343,6 +352,20 @@
 <rect x="-46.35" y="352.65" width="4.2" height="4.2" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
 <text x="-44.25" y="354.257" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J22</text>
 <text x="-44.25" y="355.243" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
+<text x="232.5" y="332.46" font-size="3.4" font-weight="bold" fill="#4a6378" text-anchor="middle" dominant-baseline="middle">SH-SE · 4'-0" shed</text>
+<text x="232.5" y="336.54" font-size="2.6" font-weight="normal" fill="#4a6378" text-anchor="middle" dominant-baseline="middle">faces SE · 30'-9" long · roof slab level</text>
+<text x="438.96" y="167.25" font-size="3.4" font-weight="bold" fill="#4a6378" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 438.96 167.25)">SH-NE · 4'-0" shed</text>
+<text x="443.04" y="167.25" font-size="2.6" font-weight="normal" fill="#4a6378" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 443.04 167.25)">faces NE · 31'-10½" long · roof slab level</text>
+<text x="196.5" y="-13.74" font-size="2.9" font-weight="bold" fill="#4a6378" text-anchor="middle" dominant-baseline="middle">SH-NW · 2'-0" shed</text>
+<text x="196.5" y="-10.26" font-size="2.3" font-weight="normal" fill="#4a6378" text-anchor="middle" dominant-baseline="middle">faces NW · 36'-9" long · roof slab level</text>
+<text x="-13.74" y="62.25" font-size="2.9" font-weight="bold" fill="#4a6378" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -13.74 62.25)">SH-SW · 2'-0" shed</text>
+<text x="-10.26" y="62.25" font-size="2.3" font-weight="normal" fill="#4a6378" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -10.26 62.25)">faces SW · 10'-4½" long · roof slab level</text>
+<circle cx="458" cy="402" r="10" fill="none" stroke="#888" stroke-width="0.3"/>
+<line x1="458" y1="402" x2="458" y2="392" stroke="#999" stroke-width="0.3" stroke-dasharray="1.2,0.8"/>
+<text x="458" y="389.6" font-size="2.3" font-weight="normal" fill="#888" text-anchor="middle" dominant-baseline="middle">plan N</text>
+<polygon points="465.071,394.929 459.838,403.838 454.111,405.889 456.162,400.162" fill="#222"/>
+<text x="467.617" y="392.383" font-size="4.2" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">N</text>
+<text x="458" y="416" font-size="2.3" font-weight="normal" fill="#555" text-anchor="middle" dominant-baseline="middle">true N 45° right of plan N</text>
 <circle cx="222" cy="223.5" r="54" fill="none" stroke="#888" stroke-width="0.25" stroke-dasharray="1.5,1"/>
 <line x1="192" y1="289.5" x2="209.5859" y2="250.811" stroke="#3c7d77" stroke-width="0.3" stroke-dasharray="1.5,1"/>
 <path d="M48.0,331.5 H-21.0 V145.5 H-67.5 V212.5" fill="none" stroke="#a9533f" stroke-width="0.35"/>
@@ -519,18 +542,18 @@
 <line x1="370" y1="240" x2="374" y2="236" stroke="#333" stroke-width="0.4" />
 <line x1="400" y1="240" x2="404" y2="236" stroke="#333" stroke-width="0.4" />
 <text x="387.0" y="235.4" font-size="2.8" font-weight="bold" fill="#333" text-anchor="middle" dominant-baseline="middle">3'-0"</text>
-<line x1="9" y1="-26" x2="177" y2="-26" stroke="#555" stroke-width="0.3" />
-<line x1="7" y1="-24" x2="11" y2="-28" stroke="#555" stroke-width="0.4" />
-<line x1="175" y1="-24" x2="179" y2="-28" stroke="#555" stroke-width="0.4" />
-<text x="93.0" y="-28.6" font-size="3.2" font-weight="bold" fill="#555" text-anchor="middle" dominant-baseline="middle">14'-0"</text>
-<line x1="181.5" y1="-26" x2="235.5" y2="-26" stroke="#555" stroke-width="0.3" />
-<line x1="179.5" y1="-24" x2="183.5" y2="-28" stroke="#555" stroke-width="0.4" />
-<line x1="233.5" y1="-24" x2="237.5" y2="-28" stroke="#555" stroke-width="0.4" />
-<text x="208.5" y="-28.6" font-size="3.2" font-weight="bold" fill="#555" text-anchor="middle" dominant-baseline="middle">4'-6"</text>
-<line x1="240" y1="-26" x2="408" y2="-26" stroke="#555" stroke-width="0.3" />
-<line x1="238" y1="-24" x2="242" y2="-28" stroke="#555" stroke-width="0.4" />
-<line x1="406" y1="-24" x2="410" y2="-28" stroke="#555" stroke-width="0.4" />
-<text x="324.0" y="-28.6" font-size="3.2" font-weight="bold" fill="#555" text-anchor="middle" dominant-baseline="middle">14'-0"</text>
+<line x1="9" y1="-32" x2="177" y2="-32" stroke="#555" stroke-width="0.3" />
+<line x1="7" y1="-30" x2="11" y2="-34" stroke="#555" stroke-width="0.4" />
+<line x1="175" y1="-30" x2="179" y2="-34" stroke="#555" stroke-width="0.4" />
+<text x="93.0" y="-34.6" font-size="3.2" font-weight="bold" fill="#555" text-anchor="middle" dominant-baseline="middle">14'-0"</text>
+<line x1="181.5" y1="-32" x2="235.5" y2="-32" stroke="#555" stroke-width="0.3" />
+<line x1="179.5" y1="-30" x2="183.5" y2="-34" stroke="#555" stroke-width="0.4" />
+<line x1="233.5" y1="-30" x2="237.5" y2="-34" stroke="#555" stroke-width="0.4" />
+<text x="208.5" y="-34.6" font-size="3.2" font-weight="bold" fill="#555" text-anchor="middle" dominant-baseline="middle">4'-6"</text>
+<line x1="240" y1="-32" x2="408" y2="-32" stroke="#555" stroke-width="0.3" />
+<line x1="238" y1="-30" x2="242" y2="-34" stroke="#555" stroke-width="0.4" />
+<line x1="406" y1="-30" x2="410" y2="-34" stroke="#555" stroke-width="0.4" />
+<text x="324.0" y="-34.6" font-size="3.2" font-weight="bold" fill="#555" text-anchor="middle" dominant-baseline="middle">14'-0"</text>
 <line x1="9" y1="372" x2="151.5" y2="372" stroke="#555" stroke-width="0.3" />
 <line x1="7" y1="374" x2="11" y2="370" stroke="#555" stroke-width="0.4" />
 <line x1="149.5" y1="374" x2="153.5" y2="370" stroke="#555" stroke-width="0.4" />
@@ -539,14 +562,14 @@
 <line x1="154" y1="374" x2="158" y2="370" stroke="#555" stroke-width="0.4" />
 <line x1="406" y1="374" x2="410" y2="370" stroke="#555" stroke-width="0.4" />
 <text x="282.0" y="369.4" font-size="3.2" font-weight="bold" fill="#555" text-anchor="middle" dominant-baseline="middle">21'-0"</text>
-<line x1="440" y1="9" x2="440" y2="153" stroke="#555" stroke-width="0.3" />
-<line x1="438" y1="11" x2="442" y2="7" stroke="#555" stroke-width="0.4" />
-<line x1="438" y1="155" x2="442" y2="151" stroke="#555" stroke-width="0.4" />
-<text x="437.4" y="81.0" font-size="3.2" font-weight="bold" fill="#555" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 437.4 81.0)">12'-0"</text>
-<line x1="440" y1="157.5" x2="440" y2="301.5" stroke="#555" stroke-width="0.3" />
-<line x1="438" y1="159.5" x2="442" y2="155.5" stroke="#555" stroke-width="0.4" />
-<line x1="438" y1="303.5" x2="442" y2="299.5" stroke="#555" stroke-width="0.4" />
-<text x="437.4" y="229.5" font-size="3.2" font-weight="bold" fill="#555" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 437.4 229.5)">12'-0"</text>
+<line x1="480" y1="9" x2="480" y2="153" stroke="#555" stroke-width="0.3" />
+<line x1="478" y1="11" x2="482" y2="7" stroke="#555" stroke-width="0.4" />
+<line x1="478" y1="155" x2="482" y2="151" stroke="#555" stroke-width="0.4" />
+<text x="477.4" y="81.0" font-size="3.2" font-weight="bold" fill="#555" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 477.4 81.0)">12'-0"</text>
+<line x1="480" y1="157.5" x2="480" y2="301.5" stroke="#555" stroke-width="0.3" />
+<line x1="478" y1="159.5" x2="482" y2="155.5" stroke="#555" stroke-width="0.4" />
+<line x1="478" y1="303.5" x2="482" y2="299.5" stroke="#555" stroke-width="0.4" />
+<text x="477.4" y="229.5" font-size="3.2" font-weight="bold" fill="#555" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 477.4 229.5)">12'-0"</text>
 <line x1="-153" y1="9" x2="-153" y2="153" stroke="#555" stroke-width="0.3" />
 <line x1="-155" y1="11" x2="-151" y2="7" stroke="#555" stroke-width="0.4" />
 <line x1="-155" y1="155" x2="-151" y2="151" stroke="#555" stroke-width="0.4" />
@@ -579,12 +602,12 @@
 <line x1="-199" y1="126.5" x2="-195" y2="122.5" stroke="#555" stroke-width="0.4" />
 <line x1="-199" y1="359.0" x2="-195" y2="355.0" stroke="#555" stroke-width="0.4" />
 <text x="-199.6" y="240.75" font-size="2.9" font-weight="bold" fill="#555" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -199.6 240.75)">S2 19'-4½" · stair block overall (N-S)</text>
-<line x1="0" y1="-44" x2="417" y2="-44" stroke="#1d1d1d" stroke-width="0.3" />
-<line x1="-2" y1="-42" x2="2" y2="-46" stroke="#1d1d1d" stroke-width="0.4" />
-<line x1="415" y1="-42" x2="419" y2="-46" stroke="#1d1d1d" stroke-width="0.4" />
-<line x1="0" y1="0" x2="0" y2="-46" stroke="#1d1d1d" stroke-width="0.2" />
-<line x1="417" y1="0" x2="417" y2="-46" stroke="#1d1d1d" stroke-width="0.2" />
-<text x="208.5" y="-46.6" font-size="4.2" font-weight="bold" fill="#1d1d1d" text-anchor="middle" dominant-baseline="middle">34'-9" overall (N)</text>
+<line x1="0" y1="-48" x2="417" y2="-48" stroke="#1d1d1d" stroke-width="0.3" />
+<line x1="-2" y1="-46" x2="2" y2="-50" stroke="#1d1d1d" stroke-width="0.4" />
+<line x1="415" y1="-46" x2="419" y2="-50" stroke="#1d1d1d" stroke-width="0.4" />
+<line x1="0" y1="0" x2="0" y2="-50" stroke="#1d1d1d" stroke-width="0.2" />
+<line x1="417" y1="0" x2="417" y2="-50" stroke="#1d1d1d" stroke-width="0.2" />
+<text x="208.5" y="-50.6" font-size="4.2" font-weight="bold" fill="#1d1d1d" text-anchor="middle" dominant-baseline="middle">34'-9" overall (N)</text>
 <line x1="0" y1="388" x2="417" y2="388" stroke="#1d1d1d" stroke-width="0.3" />
 <line x1="-2" y1="390" x2="2" y2="386" stroke="#1d1d1d" stroke-width="0.4" />
 <line x1="415" y1="390" x2="419" y2="386" stroke="#1d1d1d" stroke-width="0.4" />

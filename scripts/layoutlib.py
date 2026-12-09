@@ -78,6 +78,45 @@ def size_in(v):
     return fi(v) if v >= 12 - 1e-6 else thick(v)
 
 
+def shed_size(L, sh):
+    """A shed's (projection, length): projection out from its wall, length along it (corners included)."""
+    x1, y1, x2, y2 = sh["rect"]
+    along_x = walls_by_id(L)[sh["wall"]]["axis"] == "x"
+    return (y2 - y1, x2 - x1) if along_x else (x2 - x1, y2 - y1)
+
+
+def shed_outline(L):
+    """Outer edges of the sheds as merged segments [(x1, y1, x2, y2)]: every shed edge that does not
+    meet the house, another shed or a stair slab / landing (those edges are not seen from below)."""
+    sheds = [s["rect"] for s in L.get("terrace", {}).get("sheds", [])]
+    st = L.get("stair", {})
+    solid = [L["terrace"]["slab"]["rect"]] + [s["rect"] for s in st.get("slabs", [])] + \
+            [ld["rect"] for ld in st.get("landings", [])]
+    raw = {}
+    for i, (x1, y1, x2, y2) in enumerate(sheds):
+        others = [q for j, q in enumerate(sheds) if j != i] + solid
+        for horiz, c, lo, hi, n in ((True, y1, x1, x2, -1), (True, y2, x1, x2, 1),
+                                    (False, x1, y1, y2, -1), (False, x2, y1, y2, 1)):
+            cuts = sorted({lo, hi} | {v for q in others for v in ((q[0], q[2]) if horiz else (q[1], q[3]))
+                                      if lo < v < hi})
+            for s, e in zip(cuts, cuts[1:]):
+                m, p = (s + e) / 2, c + n * 0.5
+                px, py = (m, p) if horiz else (p, m)
+                if not any(q[0] < px < q[2] and q[1] < py < q[3] for q in others):
+                    raw.setdefault((horiz, c), []).append([s, e])
+    segs = []
+    for (horiz, c), spans in raw.items():
+        spans.sort()
+        merged = [spans[0]]
+        for s, e in spans[1:]:
+            if s <= merged[-1][1] + 0.01:
+                merged[-1][1] = max(merged[-1][1], e)
+            else:
+                merged.append([s, e])
+        segs += [(s, c, e, c) if horiz else (c, s, c, e) for s, e in merged]
+    return segs
+
+
 def face_openings(L, rw):
     """Openings of the parent wall that fall on this room face."""
     x1, y1, x2, y2 = rw["face"]

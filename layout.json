@@ -9,10 +9,20 @@
    "viewBox": [
     -210,
     -56,
-    695,
+    700,
     530
    ],
    "scale": 4
+  },
+  "orientation": {
+   "true_north_deg": 45,
+   "note": "N/E/S/W in the drawings are plan directions (plan north = up). True north is 45° clockwise of plan north: Wall A faces SE, Wall B NE, Wall C NW, Wall D SW.",
+   "faces": {
+    "Wall A": "SE",
+    "Wall B": "NE",
+    "Wall C": "NW",
+    "Wall D": "SW"
+   }
   }
  },
  "styles": {
@@ -3403,7 +3413,7 @@
     "o": "h",
     "a": 9,
     "b": 177,
-    "at": -26,
+    "at": -32,
     "label": "14'-0\"",
     "style": "chain",
     "size": 3.2
@@ -3412,7 +3422,7 @@
     "o": "h",
     "a": 181.5,
     "b": 235.5,
-    "at": -26,
+    "at": -32,
     "label": "4'-6\"",
     "style": "chain",
     "size": 3.2
@@ -3421,7 +3431,7 @@
     "o": "h",
     "a": 240,
     "b": 408,
-    "at": -26,
+    "at": -32,
     "label": "14'-0\"",
     "style": "chain",
     "size": 3.2
@@ -3448,7 +3458,7 @@
     "o": "v",
     "a": 9,
     "b": 153,
-    "at": 440,
+    "at": 480,
     "label": "12'-0\"",
     "style": "chain",
     "size": 3.2
@@ -3457,7 +3467,7 @@
     "o": "v",
     "a": 157.5,
     "b": 301.5,
-    "at": 440,
+    "at": 480,
     "label": "12'-0\"",
     "style": "chain",
     "size": 3.2
@@ -3538,7 +3548,7 @@
     "o": "h",
     "a": 0,
     "b": 417,
-    "at": -44,
+    "at": -48,
     "label": "34'-9\" overall (N)",
     "style": "overall",
     "size": 4.2,
@@ -3920,13 +3930,28 @@
     "sw": 0.25,
     "dash": "1.5,1"
    }
-  ]
+  ],
+  "compass": {
+   "at": [
+    458,
+    402
+   ],
+   "r": 10
+  }
  },
  "legend": {
   "summary": [
    [
     "Built-up",
     "house 899 + stair block 166 = 1065 sq ft · 9\" outer, 4½\" inner"
+   ],
+   [
+    "Orientation",
+    "turned 45°: Wall A (main entry) faces SE, Wall B NE, Wall C NW, Wall D SW · N/E/S/W in the drawings are plan directions"
+   ],
+   [
+    "Sheds",
+    "roof slab projections at +11'-0\": 4'-0\" on the SE and NE sides, 2'-0\" on the NW and SW sides, part of the terrace (table below)"
    ],
    [
     "Living",
@@ -3982,7 +4007,7 @@
    ],
    [
     "Terrace",
-    "house roof slab 5\" at +11'-0\" (top +11'-5\"), 4½\" parapet 3'-0\" high, open at the SW corner where the entry canopy joins · stair railings 3'-0\""
+    "house roof slab 5\" at +11'-0\" (top +11'-5\") carried out over the sheds, about 1244 sq ft · 4½\" parapet 3'-0\" high on the shed edges, stepping in to Wall D over the stair well · entry canopy opens onto it · stair railings 3'-0\""
    ]
   ],
   "wall_notes": [
@@ -3996,7 +4021,9 @@
    "Exhausts E1, E2 (2'-0\" wide) and E3 (1'-6\"): 1'-6\" high at a 5'-6\" sill.",
    "Table ø5'-0\" (6 seats) and chair zone ø9'-0\" as drawn on the image.",
    "King beds 6'-0\" × 6'-9\" incl. a 6\" headboard (the image showed 6'-6\" × 5'-0\").",
-   "Terrace access: walkway + canopy slabs 5\" at +11'-0\" on S2, S3, S4 and Wall A, with one 9\" × 9\" column C1 at the entry corner; 8'-6\" headroom over L1."
+   "Terrace access: walkway + canopy slabs 5\" at +11'-0\" on S2, S3, S4 and Wall A, with one 9\" × 9\" column C1 at the entry corner; 8'-6\" headroom over L1.",
+   "Sheds: the 5\" roof slab carried out as a cantilever, top level with the terrace, with the terrace parapet on its edge; slab and edge beam to be sized by the structural engineer.",
+   "SE shed starts at the entry canopy (no railing between them); SW shed stops at the stair block, where the parapet steps in to Wall D."
   ],
   "room_wall_notes": [
    "One name per wall. A wall shared by two rooms keeps one name (bedroom first, then bath, kitchen, dining, stair block);",
@@ -4517,21 +4544,6 @@
    "height": 36
   },
   {
-   "id": "R11",
-   "name": "canopy, east edge above the entry",
-   "from": [
-    45.75,
-    310.5,
-    137.0
-   ],
-   "to": [
-    45.75,
-    354.75,
-    137.0
-   ],
-   "height": 36
-  },
-  {
    "id": "R12",
    "name": "canopy, north edge over the flight B lane",
    "from": [
@@ -4578,56 +4590,138 @@
   },
   "parapets": [
    {
-    "id": "PT-N",
+    "id": "PT-NW",
+    "name": "on the NW shed edge, both corners",
+    "rect": [
+     -24,
+     -24,
+     465,
+     -19.5
+    ],
+    "z": [
+     137,
+     173
+    ]
+   },
+   {
+    "id": "PT-NE",
+    "name": "on the NE shed edge",
+    "rect": [
+     460.5,
+     -19.5,
+     465,
+     358.5
+    ],
+    "z": [
+     137,
+     173
+    ]
+   },
+   {
+    "id": "PT-SE",
+    "name": "on the SE shed edge, from the entry canopy",
+    "rect": [
+     48.0,
+     354,
+     460.5,
+     358.5
+    ],
+    "z": [
+     137,
+     173
+    ]
+   },
+   {
+    "id": "PT-SW",
+    "name": "on the SW shed edge, house corner to the stair block",
+    "rect": [
+     -24,
+     -19.5,
+     -19.5,
+     124.5
+    ],
+    "z": [
+     137,
+     173
+    ]
+   },
+   {
+    "id": "PT-ST1",
+    "name": "SW shed's end, over the open mid landing",
+    "rect": [
+     -19.5,
+     120,
+     4.5,
+     124.5
+    ],
+    "z": [
+     137,
+     173
+    ]
+   },
+   {
+    "id": "PT-ST2",
+    "name": "on Wall D over the flight B lane, to the entry canopy",
     "rect": [
      0,
-     0,
+     124.5,
+     4.5,
+     310.5
+    ],
+    "z": [
+     137,
+     173
+    ]
+   }
+  ],
+  "sheds": [
+   {
+    "id": "SH-SE",
+    "faces": "SE",
+    "wall": "Wall A",
+    "rect": [
+     48.0,
+     310.5,
      417,
-     4.5
+     358.5
     ],
-    "z": [
-     137,
-     173
-    ]
+    "note": "over the main entry side, from the entry canopy to the house corner"
    },
    {
-    "id": "PT-E",
+    "id": "SH-NE",
+    "faces": "NE",
+    "wall": "Wall B",
     "rect": [
-     412.5,
-     4.5,
      417,
-     310.5
+     -24,
+     465,
+     358.5
     ],
-    "z": [
-     137,
-     173
-    ]
+    "note": "full side, wraps both corners"
    },
    {
-    "id": "PT-S",
+    "id": "SH-NW",
+    "faces": "NW",
+    "wall": "Wall C",
     "rect": [
-     48,
-     306,
-     412.5,
-     310.5
+     -24,
+     -24,
+     417,
+     0
     ],
-    "z": [
-     137,
-     173
-    ]
+    "note": "full side, wraps the west corner"
    },
    {
-    "id": "PT-W",
+    "id": "SH-SW",
+    "faces": "SW",
+    "wall": "Wall D",
     "rect": [
+     -24,
      0,
-     4.5,
-     4.5,
-     310.5
+     0,
+     124.5
     ],
-    "z": [
-     137,
-     173
-    ]
+    "note": "house corner to the stair block"
    }
   ]
  }
