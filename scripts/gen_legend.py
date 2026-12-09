@@ -6,7 +6,7 @@ from xml.sax.saxutils import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from layoutlib import (ROOT, load, fi, thick, walls_by_id, wall_thickness, wall_extent, wall_openings,
-                       face_length, face_openings, opening_size)
+                       face_length, face_openings, opening_size, wall_length, size_in)
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "2bhk_plan_legend.svg")
 L = load()
@@ -79,21 +79,22 @@ for s in L["legend"]["wall_notes"]:
     t(X0, y, s, 12, fill=G, italic=True); y += 18
 
 # ------------------------------------------------------------------ room walls
-h2("Room walls (each room's own walls: own thickness × own length)")
-rc = [X0, X0 + 78, X0 + 210, X0 + 290, X0 + 440]
-header(rc, ["Wall", "Room", "Part of", "Thickness × length", "Openings on this wall"])
+h2("Room walls (one name per wall: own thickness × own length)")
+rc = [X0, X0 + 62, X0 + 128, X0 + 248, X0 + 600]
+header(rc, ["Wall", "Part of", "Thickness × length", "Rooms on its two sides", "Openings"])
 for i, rw in enumerate(L["room_walls"]):
     y += 21
     zebra(i, y - 15, 21)
     ops = face_openings(L, rw)
+    a, b = rw.get("sides", [[rw["room"]], ["—"]])
     t(rc[0], y, rw["id"], 12.5, "bold", S.get("room_wall", "#6b4fa0"))
-    t(rc[1], y, rw["room"], 12.5)
-    t(rc[2], y, rw["wall"], 12.5)
-    t(rc[3], y, f"{thick(wall_thickness(WB[rw['wall']]))} × {fi(face_length(rw))}", 12.5)
-    t(rc[4], y, ", ".join(f"{op['id']} {opening_size(op)}" for op in ops) or "—", 12.5)
+    t(rc[1], y, rw["wall"], 12.5)
+    t(rc[2], y, f"{thick(wall_thickness(WB[rw['wall']]))} × {fi(wall_length(L, rw))}", 12.5)
+    t(rc[3], y, f"{', '.join(a)}  |  {', '.join(b)}", 12.5)
+    t(rc[4], y, ", ".join(opening_size(op) if op["type"] == "railing" else f"{op['id']} {opening_size(op)}"
+                          for op in ops) or "—", 12.5)
 y += 22
-for s in ["Length is measured along the room's own face (clear, corner to corner inside the room).",
-          "A partition shared by two rooms has one name on each side (e.g. P1 is MB-E and CB-W)."]:
+for s in L["legend"].get("room_wall_notes", []):
     t(X0, y, s, 12, fill=G, italic=True); y += 18
 
 # ------------------------------------------------------------------ corner / junction pieces
@@ -105,7 +106,7 @@ for i, j in enumerate(L.get("junctions", [])):
     y += 21
     zebra(i, y - 15, 21)
     t(jc[0], y, j["id"], 12.5, "bold", "#b07a12")
-    t(jc[1], y, f"{thick(x2 - x1)} × {thick(y2 - y1)}", 12.5)
+    t(jc[1], y, f"{size_in(x2 - x1)} × {size_in(y2 - y1)}", 12.5)
     t(jc[2], y, " + ".join(j["walls"]), 12.5)
     t(jc[3], y, ", ".join(j["rooms"]), 12.5)
 y += 22

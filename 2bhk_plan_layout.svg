@@ -105,7 +105,8 @@
 <rect x="-93.0" y="124.5" width="4.5" height="13.0" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
 <rect x="-93.0" y="167.5" width="4.5" height="113.0" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
 <rect x="-93.0" y="328.5" width="4.5" height="28.5" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
-<rect x="-93.0" y="352.5" width="141.0" height="4.5" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
+<rect x="-93.0" y="352.5" width="51.0" height="4.5" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
+<rect x="48.0" y="352.5" width="0.0" height="4.5" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
 <rect x="-46.5" y="124.5" width="4.5" height="228.0" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
 <rect x="-88.5" y="177.0" width="42.0" height="4.5" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
 <rect x="-79.5" y="124.5" width="24.0" height="4.5" fill="#fbfbfb" stroke="#555" stroke-width="0.3" />
@@ -138,6 +139,35 @@
 <text x="4.5" y="175.5" font-size="2.07" font-weight="bold" fill="#1f5a85" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 4.5 175.5)">E1 · 2'-0" × 1'-6"</text>
 <rect x="196.5" y="0" width="24.0" height="9" fill="#fbfbfb" stroke="#555" stroke-width="0.3" stroke-dasharray="1.5,1"/>
 <text x="208.5" y="4.5" font-size="2.07" font-weight="bold" fill="#1f5a85" text-anchor="middle" dominant-baseline="middle">E2 · 2'-0" × 1'-6"</text>
+<rect x="-42.0" y="352.5" width="90.0" height="4.5" fill="#f2f0ea" stroke="#555" stroke-width="0.3" />
+<line x1="-42.0" y1="353.625" x2="48.0" y2="353.625" stroke="#2f3a40" stroke-width="0.6" />
+<line x1="-42.0" y1="352.725" x2="-42.0" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="-37.90909090909091" y1="352.725" x2="-37.90909090909091" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="-33.81818181818182" y1="352.725" x2="-33.81818181818182" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="-29.727272727272727" y1="352.725" x2="-29.727272727272727" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="-25.636363636363637" y1="352.725" x2="-25.636363636363637" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="-21.545454545454547" y1="352.725" x2="-21.545454545454547" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="-17.454545454545453" y1="352.725" x2="-17.454545454545453" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="-13.363636363636363" y1="352.725" x2="-13.363636363636363" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="-9.272727272727273" y1="352.725" x2="-9.272727272727273" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="-5.18181818181818" y1="352.725" x2="-5.18181818181818" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="-1.0909090909090935" y1="352.725" x2="-1.0909090909090935" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="3.0" y1="352.725" x2="3.0" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="7.0909090909090935" y1="352.725" x2="7.0909090909090935" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="11.18181818181818" y1="352.725" x2="11.18181818181818" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="15.272727272727273" y1="352.725" x2="15.272727272727273" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="19.363636363636367" y1="352.725" x2="19.363636363636367" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="23.454545454545453" y1="352.725" x2="23.454545454545453" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="27.545454545454547" y1="352.725" x2="27.545454545454547" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="31.63636363636364" y1="352.725" x2="31.63636363636364" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="35.727272727272734" y1="352.725" x2="35.727272727272734" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="39.81818181818181" y1="352.725" x2="39.81818181818181" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="43.90909090909091" y1="352.725" x2="43.90909090909091" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<line x1="48.0" y1="352.725" x2="48.0" y2="354.525" stroke="#2f3a40" stroke-width="0.3" />
+<rect x="39.0" y="348.0" width="9.0" height="9.0" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
+<line x1="39.0" y1="348.0" x2="48.0" y2="357.0" stroke="#777" stroke-width="0.25" />
+<line x1="48.0" y1="348.0" x2="39.0" y2="357.0" stroke="#777" stroke-width="0.25" />
+<text x="43.5" y="352.5" font-size="2.4" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">C1</text>
 <line x1="-42.0" y1="124.5" x2="0.0" y2="124.5" stroke="#777" stroke-width="0.3" stroke-dasharray="2,1.2"/>
 <line x1="402" y1="301.5" x2="402" y2="253.5" stroke="#333" stroke-width="0.5" />
 <path d="M354,301.5 A48.0,48.0 0 0 1 402,253.5" fill="none" stroke="#777" stroke-width="0.25" stroke-dasharray="1.2,1"/>
@@ -219,117 +249,100 @@
 <text x="-67.5" y="168.3" font-size="3.4" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle">3'-6" × 4'-0"</text>
 <text x="-72.5" y="262" font-size="4" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -72.5 262)">STORE + WASHING</text>
 <text x="-68.0" y="262" font-size="2.6" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -68.0 262)">3'-6" × 14'-3" clear · 50 sq ft</text>
-<text x="93" y="4.5" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">MB-N · 9" × 14'-0"</text>
+<text x="93" y="4.5" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">MB-N · 9" × 13'-9"</text>
 <text x="179.25" y="60" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 179.25 60)">MB-E · 4½" × 12'-0"</text>
-<text x="140" y="154.15" font-size="1.8" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">MB-S · 4½" × 14'-0"</text>
+<text x="140" y="155.25" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">MB-S · 4½" × 14'-0"</text>
 <text x="4.5" y="132" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 4.5 132)">MB-W · 9" × 12'-0"</text>
-<text x="324" y="4.5" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">B2-N · 9" × 14'-0"</text>
+<text x="324" y="4.5" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">B2-N · 9" × 13'-9"</text>
 <text x="412.5" y="132" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 412.5 132)">B2-E · 9" × 12'-0"</text>
 <text x="280" y="155.25" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">B2-S · 4½" × 14'-0"</text>
 <text x="237.75" y="60" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 237.75 60)">B2-W · 4½" × 12'-0"</text>
 <text x="189" y="3.135" font-size="2.6" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">CB-N</text>
 <text x="189" y="5.865" font-size="2.6" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">9" × 4'-6"</text>
-<text x="237.75" y="30" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 237.75 30)">CB-E · 4½" × 7'-6"</text>
-<text x="192.75" y="100.15" font-size="1.8" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">CB-S · 4½" × 4'-6"</text>
-<text x="179.25" y="30" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 179.25 30)">CB-W · 4½" × 7'-6"</text>
-<text x="192.75" y="102.35" font-size="1.8" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">LB-N · 4½" × 4'-6"</text>
-<text x="237.75" y="86" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 237.75 86)">LB-E · 4½" × 4'-1½"</text>
-<text x="179.25" y="86" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 179.25 86)">LB-W · 4½" × 4'-1½"</text>
-<text x="70.5" y="156.35" font-size="1.8" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">AB-N · 4½" × 7'-6"</text>
+<text x="192.75" y="101.25" font-size="2.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">CB-S · 4½" × 4'-6"</text>
 <text x="101.25" y="175" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 101.25 175)">AB-E · 4½" × 5'-0"</text>
 <text x="33" y="219.75" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">AB-S · 4½" × 7'-6"</text>
 <text x="4.5" y="202.5" font-size="2.8" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 4.5 202.5)">AB-W · 9" × 5'-0"</text>
-<text x="78" y="219.75" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">KT-N1 · 4½" × 7'-10½"</text>
-<text x="127.5" y="156.35" font-size="1.8" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">KT-N2 · 4½" × 4'-0"</text>
-<text x="153.75" y="263" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 153.75 263)">KT-E · 4½" × 4'-3"</text>
-<text x="56" y="306.0" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">KT-S · 9" × 11'-10½"</text>
-<text x="4.5" y="266" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 4.5 266)">KT-W1 · 9" × 6'-7½"</text>
-<text x="101.25" y="205" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 101.25 205)">KT-W2 · 4½" × 5'-4½"</text>
-<text x="164" y="156.35" font-size="1.8" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">DL-N1 · 4½" × 2'-6"</text>
-<text x="360" y="155.25" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">DL-N2 · 4½" × 14'-4½"</text>
+<text x="153.75" y="276" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 153.75 276)">KT-E · 4½" × 4'-3"</text>
+<text x="56" y="306.0" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">KT-S · 9" × 11'-7½"</text>
+<text x="4.5" y="262" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 4.5 262)">KT-W · 9" × 6'-7½"</text>
 <text x="412.5" y="178.5" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 412.5 178.5)">DL-E · 9" × 12'-0"</text>
-<text x="313.5" y="306.0" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">DL-S · 9" × 21'-0"</text>
-<text x="153.75" y="289" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 153.75 289)">DL-W · 4½" × 4'-3"</text>
+<text x="313.5" y="306.0" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">DL-S · 9" × 20'-9"</text>
 <text x="-51" y="125.963" font-size="1.5" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">EW-N</text>
 <text x="-51" y="127.537" font-size="1.5" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">4½"×3'-6"</text>
-<text x="-44.25" y="153" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -44.25 153)">EW-E · 4½" × 4'-0"</text>
-<text x="-67.5" y="178.15" font-size="1.8" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">EW-S · 4½" × 3'-6"</text>
+<text x="-67.5" y="179.25" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">EW-S · 4½" × 3'-6"</text>
 <text x="-91.537" y="133.25" font-size="1.5" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -91.537 133.25)">EW-W</text>
 <text x="-89.963" y="133.25" font-size="1.5" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -89.963 133.25)">4½"×4'-0"</text>
-<text x="-67.5" y="180.35" font-size="1.8" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">SR-N · 4½" × 3'-6"</text>
-<text x="-44.25" y="220" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -44.25 220)">SR-E · 4½" × 14'-3"</text>
 <text x="-67.5" y="354.75" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">SR-S · 4½" × 3'-6"</text>
 <text x="-90.75" y="225" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -90.75 225)">SR-W · 4½" × 14'-3"</text>
-<text x="4.5" y="236" font-size="2.6" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 4.5 236)">ST-E · 9" × 15'-6"</text>
-<text x="-44.25" y="300" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -44.25 300)">ST-W · 4½" × 19'-0"</text>
-<text x="3" y="354.75" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">ST-S · 4½" × 7'-6"</text>
-<text x="20" y="306.0" font-size="2.4" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">ST-N · 9" × 4'-0"</text>
-<rect x="0.15" y="0.15" width="8.7" height="8.7" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
-<text x="4.5" y="3.082" font-size="2.7" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J1</text>
-<text x="4.5" y="5.918" font-size="2.7" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">9" sq</text>
+<text x="-44.25" y="300" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -44.25 300)">ST-W · 4½" × 18'-7½"</text>
+<text x="3" y="355.85" font-size="1.8" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">ST-S · 7'-6" railing</text>
+<rect x="0.15" y="0.15" width="11.7" height="8.7" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
+<text x="6.0" y="3.508" font-size="1.89" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J1</text>
+<text x="6.0" y="5.492" font-size="1.89" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">1'-0"×9"</text>
 <rect x="177.15" y="0.15" width="4.2" height="8.7" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
 <text x="178.263" y="4.5" font-size="1.88" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 178.263 4.5)">J2</text>
 <text x="180.237" y="4.5" font-size="1.88" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 180.237 4.5)">4½"×9"</text>
 <rect x="235.65" y="0.15" width="4.2" height="8.7" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
 <text x="236.763" y="4.5" font-size="1.88" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 236.763 4.5)">J3</text>
 <text x="238.737" y="4.5" font-size="1.88" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 238.737 4.5)">4½"×9"</text>
-<rect x="408.15" y="0.15" width="8.7" height="8.7" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
-<text x="412.5" y="3.082" font-size="2.7" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J4</text>
-<text x="412.5" y="5.918" font-size="2.7" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">9" sq</text>
+<rect x="405.15" y="0.15" width="11.7" height="8.7" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
+<text x="411.0" y="3.508" font-size="1.89" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J4</text>
+<text x="411.0" y="5.492" font-size="1.89" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">1'-0"×9"</text>
 <rect x="177.15" y="99.15" width="4.2" height="4.2" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
-<text x="179.25" y="100.662" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J5</text>
-<text x="179.25" y="101.838" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
+<text x="179.25" y="100.757" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J5</text>
+<text x="179.25" y="101.743" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
 <rect x="235.65" y="99.15" width="4.2" height="4.2" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
-<text x="237.75" y="100.662" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J6</text>
-<text x="237.75" y="101.838" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
+<text x="237.75" y="100.757" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J6</text>
+<text x="237.75" y="101.743" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
 <rect x="-92.85" y="124.65" width="4.2" height="4.2" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
-<text x="-90.75" y="126.162" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J7</text>
-<text x="-90.75" y="127.338" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
+<text x="-90.75" y="126.257" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J7</text>
+<text x="-90.75" y="127.243" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
 <rect x="-46.35" y="124.65" width="4.2" height="4.2" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
-<text x="-44.25" y="126.162" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J8</text>
-<text x="-44.25" y="127.338" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
+<text x="-44.25" y="126.257" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J8</text>
+<text x="-44.25" y="127.243" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
 <rect x="0.15" y="153.15" width="8.7" height="4.2" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
 <text x="4.5" y="154.263" font-size="1.88" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J9</text>
 <text x="4.5" y="156.237" font-size="1.88" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">9"×4½"</text>
 <rect x="99.15" y="153.15" width="4.2" height="4.2" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
-<text x="101.25" y="154.662" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J10</text>
-<text x="101.25" y="155.838" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
+<text x="101.25" y="154.756" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J10</text>
+<text x="101.25" y="155.744" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
 <rect x="177.15" y="153.15" width="4.2" height="4.2" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
-<text x="179.25" y="154.662" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J11</text>
-<text x="179.25" y="155.838" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
+<text x="179.25" y="154.756" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J11</text>
+<text x="179.25" y="155.744" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
 <rect x="235.65" y="153.15" width="4.2" height="4.2" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
-<text x="237.75" y="154.662" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J12</text>
-<text x="237.75" y="155.838" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
+<text x="237.75" y="154.756" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J12</text>
+<text x="237.75" y="155.744" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
 <rect x="408.15" y="153.15" width="8.7" height="4.2" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
 <text x="412.5" y="154.263" font-size="1.88" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J13</text>
 <text x="412.5" y="156.237" font-size="1.88" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">9"×4½"</text>
 <rect x="-92.85" y="177.15" width="4.2" height="4.2" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
-<text x="-90.75" y="178.662" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J14</text>
-<text x="-90.75" y="179.838" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
+<text x="-90.75" y="178.756" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J14</text>
+<text x="-90.75" y="179.744" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
 <rect x="-46.35" y="177.15" width="4.2" height="4.2" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
-<text x="-44.25" y="178.662" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J15</text>
-<text x="-44.25" y="179.838" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
+<text x="-44.25" y="178.756" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J15</text>
+<text x="-44.25" y="179.744" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
 <rect x="0.15" y="217.65" width="8.7" height="4.2" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
 <text x="4.5" y="218.763" font-size="1.88" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J16</text>
 <text x="4.5" y="220.737" font-size="1.88" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">9"×4½"</text>
 <rect x="99.15" y="217.65" width="4.2" height="4.2" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
-<text x="101.25" y="219.162" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J17</text>
-<text x="101.25" y="220.338" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
-<rect x="0.15" y="301.65" width="8.7" height="8.7" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
-<text x="4.5" y="304.582" font-size="2.7" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J18</text>
-<text x="4.5" y="307.418" font-size="2.7" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">9" sq</text>
+<text x="101.25" y="219.256" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J17</text>
+<text x="101.25" y="220.244" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
+<rect x="0.15" y="301.65" width="11.7" height="8.7" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
+<text x="6.0" y="305.008" font-size="1.89" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J18</text>
+<text x="6.0" y="306.992" font-size="1.89" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">1'-0"×9"</text>
 <rect x="151.65" y="301.65" width="4.2" height="8.7" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
 <text x="152.763" y="306.0" font-size="1.88" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 152.763 306.0)">J19</text>
 <text x="154.737" y="306.0" font-size="1.88" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 154.737 306.0)">4½"×9"</text>
-<rect x="408.15" y="301.65" width="8.7" height="8.7" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
-<text x="412.5" y="304.582" font-size="2.7" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J20</text>
-<text x="412.5" y="307.418" font-size="2.7" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">9" sq</text>
+<rect x="405.15" y="301.65" width="11.7" height="8.7" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
+<text x="411.0" y="305.008" font-size="1.89" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J20</text>
+<text x="411.0" y="306.992" font-size="1.89" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">1'-0"×9"</text>
 <rect x="-92.85" y="352.65" width="4.2" height="4.2" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
-<text x="-90.75" y="354.162" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J21</text>
-<text x="-90.75" y="355.338" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
+<text x="-90.75" y="354.257" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J21</text>
+<text x="-90.75" y="355.243" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
 <rect x="-46.35" y="352.65" width="4.2" height="4.2" fill="none" stroke="#8a8a8a" stroke-width="0.25" />
-<text x="-44.25" y="354.162" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J22</text>
-<text x="-44.25" y="355.338" font-size="1.12" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
+<text x="-44.25" y="354.257" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">J22</text>
+<text x="-44.25" y="355.243" font-size="0.94" font-weight="bold" fill="#ffd88a" text-anchor="middle" dominant-baseline="middle">4½" sq</text>
 <circle cx="222" cy="223.5" r="54" fill="none" stroke="#888" stroke-width="0.25" stroke-dasharray="1.5,1"/>
 <line x1="192" y1="289.5" x2="209.5859" y2="250.811" stroke="#3c7d77" stroke-width="0.3" stroke-dasharray="1.5,1"/>
 <path d="M48.0,331.5 H-21.0 V145.5 H-67.5 V212.5" fill="none" stroke="#a9533f" stroke-width="0.35"/>
@@ -357,7 +370,7 @@
 <line x1="-56.5" y1="256.5" x2="-56.5" y2="352.5" stroke="#777" stroke-width="0.3" stroke-dasharray="1.5,1"/>
 <line x1="-58.5" y1="258.5" x2="-54.5" y2="254.5" stroke="#777" stroke-width="0.4" />
 <line x1="-58.5" y1="354.5" x2="-54.5" y2="350.5" stroke="#777" stroke-width="0.4" />
-<text x="-59.1" y="304.5" font-size="2.3" font-weight="bold" fill="#777" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -59.1 304.5)">roofed end +8'-0" · 8'-0"</text>
+<text x="-59.1" y="304.5" font-size="2.3" font-weight="bold" fill="#777" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -59.1 304.5)">under terrace walk · 8'-0"</text>
 <line x1="-50.5" y1="181.5" x2="-50.5" y2="352.5" stroke="#a9533f" stroke-width="0.3" />
 <line x1="-52.5" y1="183.5" x2="-48.5" y2="179.5" stroke="#a9533f" stroke-width="0.4" />
 <line x1="-52.5" y1="354.5" x2="-48.5" y2="350.5" stroke="#a9533f" stroke-width="0.4" />

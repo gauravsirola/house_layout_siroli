@@ -4,7 +4,7 @@ Usage: python scripts/gen_plan.py [out.svg]"""
 import math, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from layoutlib import ROOT, load, fi, thick, walls_by_id, wall_thickness, wall_extent, wall_openings, face_length, opening_size
+from layoutlib import ROOT, load, fi, thick, walls_by_id, wall_thickness, wall_extent, wall_openings, face_length, opening_size, wall_length, size_in
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "2bhk_plan_layout.svg")
 L = load()
@@ -153,6 +153,34 @@ for op in L["openings"]:
         text((rx1 + rx2) / 2, (ry1 + ry2) / 2, label, size, "bold", "#1f5a85",
              rot=-90 if w["axis"] == "y" else 0)
 
+# stair railings in place of a wall: light strip with the rail line and balusters
+for w in L["walls"]:
+    for a, b in w.get("railing_spans", []):
+        x1, y1, x2, y2 = w["rect"]
+        horiz = w["axis"] == "x"
+        rx1, ry1, rx2, ry2 = (a, y1, b, y2) if horiz else (x1, a, x2, b)
+        rect(rx1, ry1, rx2, ry2, "#f2f0ea", "#555", 0.3)
+        # rail on the inner quarter of the strip; the outer half is left for the wall-name label
+        mid = (ry1 + (ry2 - ry1) * 0.25) if horiz else (rx1 + (rx2 - rx1) * 0.75)
+        if horiz:
+            line(rx1, mid, rx2, mid, "#2f3a40", 0.6)
+        else:
+            line(mid, ry1, mid, ry2, "#2f3a40", 0.6)
+        n = max(2, round((b - a) / 4))
+        for k in range(n + 1):
+            p_ = a + (b - a) * k / n
+            if horiz:
+                line(p_, mid - 0.9, p_, mid + 0.9, "#2f3a40", 0.3)
+            else:
+                line(mid - 0.9, p_, mid + 0.9, p_, "#2f3a40", 0.3)
+
+# columns
+for c in L.get("columns", []):
+    x1, y1, x2, y2 = c["rect"]
+    rect(x1, y1, x2, y2, S["wall"])
+    line(x1, y1, x2, y2, "#777", 0.25); line(x2, y1, x1, y2, "#777", 0.25)
+    text((x1 + x2) / 2, (y1 + y2) / 2, c["id"], 2.4, "bold", "#ffd88a")
+
 # open top of stair column etc.
 for ln in L["annotations"]["lines"]:
     if ln.get("style") == "upper":
@@ -189,9 +217,15 @@ INWARD = {"N": (0, 1), "S": (0, -1), "E": (-1, 0), "W": (1, 0)}
 for rw in L.get("room_walls", []):
     w = W[rw["wall"]]
     t = wall_thickness(w)
-    name, size_txt = rw["id"], f"{thick(t)} × {fi(face_length(rw))}"
+    name, size_txt = rw["id"], f"{thick(t)} × {fi(wall_length(L, rw))}"
     lab = rw.get("label", {"mode": "in"})
     vertical = w["axis"] == "y"
+    # a face that is entirely a stair railing is named as a railing and written in dark text on the light strip
+    fx1, fy1, fx2, fy2 = rw["face"]
+    fa, fb = (min(fx1, fx2), max(fx1, fx2)) if fy1 == fy2 else (min(fy1, fy2), max(fy1, fy2))
+    on_rail = any(s <= fa + 0.01 and fb <= e + 0.01 for s, e in w.get("railing_spans", []))
+    if on_rail:
+        size_txt = f"{fi(wall_length(L, rw))} railing"
     if lab.get("compact"):
         size_txt = size_txt.replace(" × ", "×")
     if lab["mode"] == "band":
@@ -203,7 +237,8 @@ for rw in L.get("room_walls", []):
         for i, s in enumerate(lines):
             d = (i - (len(lines) - 1) / 2) * step
             x, y = (mid + d, lab["at"]) if vertical else (lab["at"], mid + d)
-            text(round(x, 3), round(y, 3), s, size, "bold", S["wall_label"], rot=-90 if vertical else 0)
+            text(round(x, 3), round(y, 3), s, size, "bold", S["text"] if on_rail else S["wall_label"],
+                 rot=-90 if vertical else 0)
     else:
         x1, y1, x2, y2 = rw["face"]
         fr = lab.get("frac", 0.5); off = lab.get("off", 3.5)
@@ -216,10 +251,10 @@ for j in L.get("junctions", []):
     x1, y1, x2, y2 = j["rect"]
     w_, h_ = x2 - x1, y2 - y1
     rect(x1 + 0.15, y1 + 0.15, x2 - 0.15, y2 - 0.15, "none", "#8a8a8a", 0.25)
-    size_txt = f"{thick(w_)} sq" if abs(w_ - h_) < 0.01 else f"{thick(w_)}×{thick(h_)}"
+    size_txt = f"{size_in(w_)} sq" if abs(w_ - h_) < 0.01 else f"{size_in(w_)}×{size_in(h_)}"
     vertical = h_ > w_ + 0.01
     long_, short = max(w_, h_), min(w_, h_)
-    size = round(min(short * 0.9 / 2.15, long_ * 0.9 / (max(len(j["id"]), len(size_txt)) * 0.6)), 2)
+    size = round(min(short * 0.9 / 2.15, long_ * 0.88 / (max(len(j["id"]), len(size_txt)) * 0.7)), 2)
     cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
     for i, s in enumerate((j["id"], size_txt)):
         d = (i - 0.5) * size * 1.05

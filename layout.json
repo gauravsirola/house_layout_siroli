@@ -668,7 +668,14 @@
    ],
    "axis": "y",
    "height": 102,
-   "runs": "W side, stair west face: ext. WC, store"
+   "runs": "W side, stair west face: ext. WC, store",
+   "heights": [
+    [
+     214.5,
+     357.0,
+     132
+    ]
+   ]
   },
   {
    "id": "S3",
@@ -680,8 +687,14 @@
     357.0
    ],
    "axis": "x",
-   "height": 96,
-   "runs": "S side, stair south face: store, corner landing, flight A"
+   "height": 132,
+   "runs": "S side, stair south face: store, corner landing, flight A",
+   "railing_spans": [
+    [
+     -42.0,
+     48.0
+    ]
+   ]
   },
   {
    "id": "S4",
@@ -694,7 +707,19 @@
    ],
    "axis": "y",
    "height": 96,
-   "runs": "S1 to S3: WC, flight C, store | flight B, corner landing"
+   "runs": "S1 to S3: WC, flight C, store | flight B, corner landing",
+   "heights": [
+    [
+     124.5,
+     166.5,
+     102
+    ],
+    [
+     214.5,
+     352.5,
+     132
+    ]
+   ]
   },
   {
    "id": "S5",
@@ -725,7 +750,15 @@
    "label": {
     "mode": "band",
     "at": 93
-   }
+   },
+   "sides": [
+    [
+     "Master bedroom"
+    ],
+    [
+     "outside"
+    ]
+   ]
   },
   {
    "id": "MB-E",
@@ -741,7 +774,16 @@
    "label": {
     "mode": "band",
     "at": 60
-   }
+   },
+   "sides": [
+    [
+     "Master bedroom"
+    ],
+    [
+     "Common bath",
+     "Lobby"
+    ]
+   ]
   },
   {
    "id": "MB-S",
@@ -756,10 +798,18 @@
    ],
    "label": {
     "mode": "band",
-    "at": 140,
-    "size": 1.8,
-    "shift": -1.1
-   }
+    "at": 140
+   },
+   "sides": [
+    [
+     "Master bedroom"
+    ],
+    [
+     "Attached bath",
+     "Kitchen",
+     "Dining + living"
+    ]
+   ]
   },
   {
    "id": "MB-W",
@@ -775,7 +825,15 @@
    "label": {
     "mode": "band",
     "at": 132
-   }
+   },
+   "sides": [
+    [
+     "Master bedroom"
+    ],
+    [
+     "outside (stair block)"
+    ]
+   ]
   },
   {
    "id": "B2-N",
@@ -791,7 +849,15 @@
    "label": {
     "mode": "band",
     "at": 324
-   }
+   },
+   "sides": [
+    [
+     "Bedroom 2"
+    ],
+    [
+     "outside"
+    ]
+   ]
   },
   {
    "id": "B2-E",
@@ -807,7 +873,15 @@
    "label": {
     "mode": "band",
     "at": 132
-   }
+   },
+   "sides": [
+    [
+     "Bedroom 2"
+    ],
+    [
+     "outside"
+    ]
+   ]
   },
   {
    "id": "B2-S",
@@ -823,7 +897,15 @@
    "label": {
     "mode": "band",
     "at": 280
-   }
+   },
+   "sides": [
+    [
+     "Bedroom 2"
+    ],
+    [
+     "Dining + living"
+    ]
+   ]
   },
   {
    "id": "B2-W",
@@ -839,7 +921,16 @@
    "label": {
     "mode": "band",
     "at": 60
-   }
+   },
+   "sides": [
+    [
+     "Bedroom 2"
+    ],
+    [
+     "Common bath",
+     "Lobby"
+    ]
+   ]
   },
   {
    "id": "CB-N",
@@ -857,23 +948,15 @@
     "at": 189,
     "size": 2.6,
     "lines": 2
-   }
-  },
-  {
-   "id": "CB-E",
-   "room": "Common bath",
-   "side": "E",
-   "wall": "P2",
-   "face": [
-    235.5,
-    9,
-    235.5,
-    99
-   ],
-   "label": {
-    "mode": "band",
-    "at": 30
-   }
+   },
+   "sides": [
+    [
+     "Common bath"
+    ],
+    [
+     "outside"
+    ]
+   ]
   },
   {
    "id": "CB-S",
@@ -889,93 +972,16 @@
    "label": {
     "mode": "band",
     "at": 192.75,
-    "size": 1.8,
-    "shift": -1.1
-   }
-  },
-  {
-   "id": "CB-W",
-   "room": "Common bath",
-   "side": "W",
-   "wall": "P1",
-   "face": [
-    181.5,
-    9,
-    181.5,
-    99
-   ],
-   "label": {
-    "mode": "band",
-    "at": 30
-   }
-  },
-  {
-   "id": "LB-N",
-   "room": "Lobby",
-   "side": "N",
-   "wall": "P3",
-   "face": [
-    181.5,
-    103.5,
-    235.5,
-    103.5
-   ],
-   "label": {
-    "mode": "band",
-    "at": 192.75,
-    "size": 1.8,
-    "shift": 1.1
-   }
-  },
-  {
-   "id": "LB-E",
-   "room": "Lobby",
-   "side": "E",
-   "wall": "P2",
-   "face": [
-    235.5,
-    103.5,
-    235.5,
-    153
-   ],
-   "label": {
-    "mode": "band",
-    "at": 86
-   }
-  },
-  {
-   "id": "LB-W",
-   "room": "Lobby",
-   "side": "W",
-   "wall": "P1",
-   "face": [
-    181.5,
-    103.5,
-    181.5,
-    153
-   ],
-   "label": {
-    "mode": "band",
-    "at": 86
-   }
-  },
-  {
-   "id": "AB-N",
-   "room": "Attached bath",
-   "side": "N",
-   "wall": "P4",
-   "face": [
-    9,
-    157.5,
-    99,
-    157.5
-   ],
-   "label": {
-    "mode": "band",
-    "at": 70.5,
-    "size": 1.8,
-    "shift": 1.1
-   }
+    "size": 2.0
+   },
+   "sides": [
+    [
+     "Common bath"
+    ],
+    [
+     "Lobby"
+    ]
+   ]
   },
   {
    "id": "AB-E",
@@ -991,7 +997,15 @@
    "label": {
     "mode": "band",
     "at": 175
-   }
+   },
+   "sides": [
+    [
+     "Attached bath"
+    ],
+    [
+     "Kitchen"
+    ]
+   ]
   },
   {
    "id": "AB-S",
@@ -1007,7 +1021,15 @@
    "label": {
     "mode": "band",
     "at": 33
-   }
+   },
+   "sides": [
+    [
+     "Attached bath"
+    ],
+    [
+     "Kitchen"
+    ]
+   ]
   },
   {
    "id": "AB-W",
@@ -1024,41 +1046,15 @@
     "mode": "band",
     "at": 202.5,
     "size": 2.8
-   }
-  },
-  {
-   "id": "KT-N1",
-   "room": "Kitchen",
-   "side": "N",
-   "wall": "P8",
-   "face": [
-    9,
-    222,
-    103.5,
-    222
-   ],
-   "label": {
-    "mode": "band",
-    "at": 78
-   }
-  },
-  {
-   "id": "KT-N2",
-   "room": "Kitchen",
-   "side": "N",
-   "wall": "P4",
-   "face": [
-    103.5,
-    157.5,
-    151.5,
-    157.5
-   ],
-   "label": {
-    "mode": "band",
-    "at": 127.5,
-    "size": 1.8,
-    "shift": 1.1
-   }
+   },
+   "sides": [
+    [
+     "Attached bath"
+    ],
+    [
+     "outside (stair block)"
+    ]
+   ]
   },
   {
    "id": "KT-E",
@@ -1073,8 +1069,16 @@
    ],
    "label": {
     "mode": "band",
-    "at": 263
-   }
+    "at": 276
+   },
+   "sides": [
+    [
+     "Kitchen"
+    ],
+    [
+     "Dining + living"
+    ]
+   ]
   },
   {
    "id": "KT-S",
@@ -1090,10 +1094,18 @@
    "label": {
     "mode": "band",
     "at": 56
-   }
+   },
+   "sides": [
+    [
+     "Kitchen"
+    ],
+    [
+     "outside (entry stair)"
+    ]
+   ]
   },
   {
-   "id": "KT-W1",
+   "id": "KT-W",
    "room": "Kitchen",
    "side": "W",
    "wall": "Wall D",
@@ -1105,58 +1117,16 @@
    ],
    "label": {
     "mode": "band",
-    "at": 266
-   }
-  },
-  {
-   "id": "KT-W2",
-   "room": "Kitchen",
-   "side": "W",
-   "wall": "P5",
-   "face": [
-    103.5,
-    157.5,
-    103.5,
-    222
-   ],
-   "label": {
-    "mode": "band",
-    "at": 205
-   }
-  },
-  {
-   "id": "DL-N1",
-   "room": "Dining + living",
-   "side": "N",
-   "wall": "P4",
-   "face": [
-    151.5,
-    157.5,
-    181.5,
-    157.5
-   ],
-   "label": {
-    "mode": "band",
-    "at": 164,
-    "size": 1.8,
-    "shift": 1.1
-   }
-  },
-  {
-   "id": "DL-N2",
-   "room": "Dining + living",
-   "side": "N",
-   "wall": "P7",
-   "face": [
-    235.5,
-    157.5,
-    408,
-    157.5
-   ],
-   "label": {
-    "mode": "band",
-    "at": 360
-   }
+    "at": 262
+   },
+   "sides": [
+    [
+     "Kitchen"
+    ],
+    [
+     "outside (stair block)"
+    ]
+   ]
   },
   {
    "id": "DL-E",
@@ -1172,7 +1142,15 @@
    "label": {
     "mode": "band",
     "at": 178.5
-   }
+   },
+   "sides": [
+    [
+     "Dining + living"
+    ],
+    [
+     "outside"
+    ]
+   ]
   },
   {
    "id": "DL-S",
@@ -1188,23 +1166,15 @@
    "label": {
     "mode": "band",
     "at": 313.5
-   }
-  },
-  {
-   "id": "DL-W",
-   "room": "Dining + living",
-   "side": "W",
-   "wall": "P6",
-   "face": [
-    156,
-    250.5,
-    156,
-    301.5
-   ],
-   "label": {
-    "mode": "band",
-    "at": 289
-   }
+   },
+   "sides": [
+    [
+     "Dining + living"
+    ],
+    [
+     "outside"
+    ]
+   ]
   },
   {
    "id": "EW-N",
@@ -1223,23 +1193,15 @@
     "size": 1.5,
     "lines": 2,
     "compact": true
-   }
-  },
-  {
-   "id": "EW-E",
-   "room": "External WC",
-   "side": "E",
-   "wall": "S4",
-   "face": [
-    -46.5,
-    129,
-    -46.5,
-    177
-   ],
-   "label": {
-    "mode": "band",
-    "at": 153
-   }
+   },
+   "sides": [
+    [
+     "External WC"
+    ],
+    [
+     "outside"
+    ]
+   ]
   },
   {
    "id": "EW-S",
@@ -1254,10 +1216,16 @@
    ],
    "label": {
     "mode": "band",
-    "at": -67.5,
-    "size": 1.8,
-    "shift": -1.1
-   }
+    "at": -67.5
+   },
+   "sides": [
+    [
+     "External WC"
+    ],
+    [
+     "Store"
+    ]
+   ]
   },
   {
    "id": "EW-W",
@@ -1276,41 +1244,15 @@
     "size": 1.5,
     "lines": 2,
     "compact": true
-   }
-  },
-  {
-   "id": "SR-N",
-   "room": "Store",
-   "side": "N",
-   "wall": "S5",
-   "face": [
-    -88.5,
-    181.5,
-    -46.5,
-    181.5
-   ],
-   "label": {
-    "mode": "band",
-    "at": -67.5,
-    "size": 1.8,
-    "shift": 1.1
-   }
-  },
-  {
-   "id": "SR-E",
-   "room": "Store",
-   "side": "E",
-   "wall": "S4",
-   "face": [
-    -46.5,
-    181.5,
-    -46.5,
-    352.5
-   ],
-   "label": {
-    "mode": "band",
-    "at": 220
-   }
+   },
+   "sides": [
+    [
+     "External WC"
+    ],
+    [
+     "outside"
+    ]
+   ]
   },
   {
    "id": "SR-S",
@@ -1326,7 +1268,15 @@
    "label": {
     "mode": "band",
     "at": -67.5
-   }
+   },
+   "sides": [
+    [
+     "Store"
+    ],
+    [
+     "outside"
+    ]
+   ]
   },
   {
    "id": "SR-W",
@@ -1342,24 +1292,15 @@
    "label": {
     "mode": "band",
     "at": 225
-   }
-  },
-  {
-   "id": "ST-E",
-   "room": "Staircase",
-   "side": "E",
-   "wall": "Wall D",
-   "face": [
-    0,
-    124.5,
-    0,
-    310.5
-   ],
-   "label": {
-    "mode": "band",
-    "at": 236,
-    "size": 2.6
-   }
+   },
+   "sides": [
+    [
+     "Store"
+    ],
+    [
+     "outside"
+    ]
+   ]
   },
   {
    "id": "ST-W",
@@ -1375,7 +1316,16 @@
    "label": {
     "mode": "band",
     "at": 300
-   }
+   },
+   "sides": [
+    [
+     "Staircase"
+    ],
+    [
+     "External WC",
+     "Store"
+    ]
+   ]
   },
   {
    "id": "ST-S",
@@ -1390,25 +1340,18 @@
    ],
    "label": {
     "mode": "band",
-    "at": 3
-   }
-  },
-  {
-   "id": "ST-N",
-   "room": "Staircase",
-   "side": "N",
-   "wall": "Wall A",
-   "face": [
-    0,
-    310.5,
-    48,
-    310.5
-   ],
-   "label": {
-    "mode": "band",
-    "at": 20,
-    "size": 2.4
-   }
+    "at": 3,
+    "size": 1.8,
+    "shift": 1.1
+   },
+   "sides": [
+    [
+     "Staircase"
+    ],
+    [
+     "outside"
+    ]
+   ]
   }
  ],
  "openings": [
@@ -3038,8 +2981,8 @@
   ],
   "slabs": [
    {
-    "id": "store_roof",
-    "name": "roofed end +8'-0\"",
+    "id": "terrace_walk",
+    "name": "terrace walkway over the store's south end",
     "rect": [
      -93.0,
      256.5,
@@ -3047,8 +2990,22 @@
      357.0
     ],
     "z": [
-     96,
-     101
+     132,
+     137
+    ]
+   },
+   {
+    "id": "entry_canopy",
+    "name": "canopy over L1 and flight A, joins the house terrace",
+    "rect": [
+     -42.0,
+     310.5,
+     48.0,
+     357.0
+    ],
+    "z": [
+     132,
+     137
     ]
    }
   ]
@@ -3105,7 +3062,7 @@
     "a": 256.5,
     "b": 352.5,
     "at": -56.5,
-    "label": "roofed end +8'-0\" · 8'-0\"",
+    "label": "under terrace walk · 8'-0\"",
     "style": "upper",
     "size": 2.3
    },
@@ -4017,11 +3974,15 @@
    ],
    [
     "Stair",
-    "3'-6\" flights · A 4 treads, L1 3'-6\" sq at +2'-6\" · B 12 treads up Wall D, mid 7'-4½\" × 3'-6\" at +8'-11\" · C 4 to +11'-5\""
+    "3'-6\" flights · A 4 treads, L1 3'-6\" sq at +2'-6\" · B 12 treads up Wall D, mid 7'-4½\" × 3'-6\" at +8'-11\" · C 4 to +11'-5\" · top landing opens south onto a walkway over the store and a canopy over the entry, reaching the house terrace at its SW corner"
    ],
    [
     "Store",
-    "3'-6\" × 14'-3\" clear, 50 sq ft · under flight C (2'-9\") and the top landing (3'-6\") + roofed end (8'-0\") · washing machine · door D6"
+    "3'-6\" × 14'-3\" clear, 50 sq ft · under flight C (2'-9\"), the top landing (3'-6\") and the terrace walkway (8'-0\", 11'-0\" ceiling) · washing machine · door D6"
+   ],
+   [
+    "Terrace",
+    "house roof slab 5\" at +11'-0\" (top +11'-5\"), 4½\" parapet 3'-0\" high, open at the SW corner where the entry canopy joins · stair railings 3'-0\""
    ]
   ],
   "wall_notes": [
@@ -4034,7 +3995,12 @@
    "Doors 7'-0\" high. Window heads 7'-0\"; sills 3'-0\", kitchen 3'-6\" (above the counter).",
    "Exhausts E1, E2 (2'-0\" wide) and E3 (1'-6\"): 1'-6\" high at a 5'-6\" sill.",
    "Table ø5'-0\" (6 seats) and chair zone ø9'-0\" as drawn on the image.",
-   "King beds 6'-0\" × 6'-9\" incl. a 6\" headboard (the image showed 6'-6\" × 5'-0\")."
+   "King beds 6'-0\" × 6'-9\" incl. a 6\" headboard (the image showed 6'-6\" × 5'-0\").",
+   "Terrace access: walkway + canopy slabs 5\" at +11'-0\" on S2, S3, S4 and Wall A, with one 9\" × 9\" column C1 at the entry corner; 8'-6\" headroom over L1."
+  ],
+  "room_wall_notes": [
+   "One name per wall. A wall shared by two rooms keeps one name (bedroom first, then bath, kitchen, dining, stair block);",
+   "the rooms on both sides are listed. Length runs along the named room's face, between the corner / junction blocks."
   ]
  },
  "junctions": [
@@ -4043,7 +4009,7 @@
    "rect": [
     0,
     0,
-    9,
+    12,
     9
    ],
    "walls": [
@@ -4052,7 +4018,8 @@
    ],
    "rooms": [
     "Master bedroom"
-   ]
+   ],
+   "note": "outer corner: 1'-0\" along Wall A/C × 9\""
   },
   {
    "id": "J2",
@@ -4091,7 +4058,7 @@
   {
    "id": "J4",
    "rect": [
-    408,
+    405,
     0,
     417,
     9
@@ -4102,7 +4069,8 @@
    ],
    "rooms": [
     "Bedroom 2"
-   ]
+   ],
+   "note": "outer corner: 1'-0\" along Wall A/C × 9\""
   },
   {
    "id": "J5",
@@ -4331,7 +4299,7 @@
    "rect": [
     0,
     301.5,
-    9,
+    12,
     310.5
    ],
    "walls": [
@@ -4341,7 +4309,8 @@
    "rooms": [
     "Kitchen",
     "Staircase"
-   ]
+   ],
+   "note": "outer corner: 1'-0\" along Wall A/C × 9\""
   },
   {
    "id": "J19",
@@ -4363,7 +4332,7 @@
   {
    "id": "J20",
    "rect": [
-    408,
+    405,
     301.5,
     417,
     310.5
@@ -4374,7 +4343,8 @@
    ],
    "rooms": [
     "Dining + living"
-   ]
+   ],
+   "note": "outer corner: 1'-0\" along Wall A/C × 9\""
   },
   {
    "id": "J21",
@@ -4409,5 +4379,256 @@
     "Store"
    ]
   }
- ]
+ ],
+ "railings": [
+  {
+   "id": "R1",
+   "name": "entry: along flight A (south side)",
+   "from": [
+    48,
+    354.75,
+    5.957
+   ],
+   "to": [
+    0,
+    354.75,
+    29.782
+   ],
+   "height": 36
+  },
+  {
+   "id": "R2",
+   "name": "entry: along landing L1 (south side)",
+   "from": [
+    0,
+    354.75,
+    29.782
+   ],
+   "to": [
+    -42,
+    354.75,
+    29.782
+   ],
+   "height": 36
+  },
+  {
+   "id": "R3",
+   "name": "top: mid landing, north edge",
+   "from": [
+    0,
+    126.75,
+    107.217
+   ],
+   "to": [
+    -88.5,
+    126.75,
+    107.217
+   ],
+   "height": 36
+  },
+  {
+   "id": "R4",
+   "name": "top: mid landing, west edge",
+   "from": [
+    -90.75,
+    124.5,
+    107.217
+   ],
+   "to": [
+    -90.75,
+    166.5,
+    107.217
+   ],
+   "height": 36
+  },
+  {
+   "id": "R5",
+   "name": "top: flight C, west side",
+   "from": [
+    -90.75,
+    166.5,
+    113.174
+   ],
+   "to": [
+    -90.75,
+    214.5,
+    137.0
+   ],
+   "height": 36
+  },
+  {
+   "id": "R6",
+   "name": "top: flight C, east side",
+   "from": [
+    -44.25,
+    166.5,
+    113.174
+   ],
+   "to": [
+    -44.25,
+    214.5,
+    137.0
+   ],
+   "height": 36
+  },
+  {
+   "id": "R7",
+   "name": "top: top landing + walkway, west edge",
+   "from": [
+    -90.75,
+    214.5,
+    137.0
+   ],
+   "to": [
+    -90.75,
+    352.5,
+    137.0
+   ],
+   "height": 36
+  },
+  {
+   "id": "R9",
+   "name": "top: top landing + walkway, east edge",
+   "from": [
+    -44.25,
+    214.5,
+    137.0
+   ],
+   "to": [
+    -44.25,
+    310.5,
+    137.0
+   ],
+   "height": 36
+  },
+  {
+   "id": "R10",
+   "name": "walkway + canopy, south edge",
+   "from": [
+    -90.75,
+    354.75,
+    137.0
+   ],
+   "to": [
+    48,
+    354.75,
+    137.0
+   ],
+   "height": 36
+  },
+  {
+   "id": "R11",
+   "name": "canopy, east edge above the entry",
+   "from": [
+    45.75,
+    310.5,
+    137.0
+   ],
+   "to": [
+    45.75,
+    354.75,
+    137.0
+   ],
+   "height": 36
+  },
+  {
+   "id": "R12",
+   "name": "canopy, north edge over the flight B lane",
+   "from": [
+    -42,
+    312.75,
+    137.0
+   ],
+   "to": [
+    0,
+    312.75,
+    137.0
+   ],
+   "height": 36
+  }
+ ],
+ "columns": [
+  {
+   "id": "C1",
+   "name": "column under the entry canopy",
+   "rect": [
+    39.0,
+    348.0,
+    48.0,
+    357.0
+   ],
+   "z": [
+    0,
+    132
+   ]
+  }
+ ],
+ "terrace": {
+  "slab": {
+   "rect": [
+    0,
+    0,
+    417,
+    310.5
+   ],
+   "z": [
+    132,
+    137
+   ]
+  },
+  "parapets": [
+   {
+    "id": "PT-N",
+    "rect": [
+     0,
+     0,
+     417,
+     4.5
+    ],
+    "z": [
+     137,
+     173
+    ]
+   },
+   {
+    "id": "PT-E",
+    "rect": [
+     412.5,
+     4.5,
+     417,
+     310.5
+    ],
+    "z": [
+     137,
+     173
+    ]
+   },
+   {
+    "id": "PT-S",
+    "rect": [
+     48,
+     306,
+     412.5,
+     310.5
+    ],
+    "z": [
+     137,
+     173
+    ]
+   },
+   {
+    "id": "PT-W",
+    "rect": [
+     0,
+     4.5,
+     4.5,
+     310.5
+    ],
+    "z": [
+     137,
+     173
+    ]
+   }
+  ]
+ }
 }

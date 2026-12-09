@@ -38,7 +38,7 @@
   <label><input type="checkbox" id="tPlan" checked> Plan drawing on the floor</label>
   <label><input type="checkbox" id="tFurn" checked> Furniture &amp; fixtures</label>
   <label><input type="checkbox" id="tStair" checked> Staircase</label>
-  <label><input type="checkbox" id="tRoof"> Roof slab</label>
+  <label><input type="checkbox" id="tRoof" checked> Terrace (roof slab + parapet)</label>
   <label><input type="checkbox" id="tRooms" checked> Room names</label>
   <label><input type="checkbox" id="tWalls" checked> Room wall names</label>
   <div style="margin-top:8px">Wall height <span id="cutval"></span></div>
@@ -120,7 +120,7 @@ sun.target.position.copy(centre); scene.add(sun.target);
 sun.position.copy(centre).add(new THREE.Vector3(30, 60, 40));
 
 const groups = {};
-for (const k of ['ground', 'plan', 'floors', 'walls', 'furn', 'stair', 'roof', 'rooms', 'rwalls'])
+for (const k of ['ground', 'plan', 'floors', 'walls', 'rails', 'furn', 'stair', 'roof', 'rooms', 'rwalls'])
   scene.add(groups[k] = new THREE.Group());
 
 const matCache = {};
@@ -187,24 +187,55 @@ function wallMaterials(kind, cutting) {
   return [side, side, cutting ? poche : side, side, side, side];     // +y face = cut surface
 }
 
+// Stair railings: 3'-0" balustrade following the nosing line / landing edge (vertical bars ~4" apart,
+// a handrail on top and a bottom rail), built from layout.json "railings".
+const metal = mat('#2f3a40', { metalness: 0.55, roughness: 0.45 });
+function beam(ax, ay, az, bx, by, bz, t, group) {       // a bar between two plan points (inches)
+  const A = v3(ax, ay, az), B = v3(bx, by, bz);
+  const m = new THREE.Mesh(new THREE.BoxGeometry(A.distanceTo(B), t * IN, t * IN), metal);
+  m.position.copy(A).add(B).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), B.clone().sub(A).normalize());
+  m.castShadow = true; group.add(m);
+}
+function railing(r, group) {
+  const [ax, ay, az] = r.from, [bx, by, bz] = r.to, h = r.height || 36;
+  const n = Math.max(1, Math.round(Math.hypot(bx - ax, by - ay) / 4));
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, x = ax + (bx - ax) * t, y = ay + (by - ay) * t, z = az + (bz - az) * t;
+    beam(x, y, z, x, y, z + h, 0.6, group);
+  }
+  beam(ax, ay, az + h, bx, by, bz + h, 1.75, group);    // handrail
+  beam(ax, ay, az + 3, bx, by, bz + 3, 1.0, group);     // bottom rail
+}
+
 function buildWalls(cut) {
   groups.walls.clear();
+  groups.rails.clear();
+  for (const r of L.railings || [])                      // a railing shows when it is below the cut height
+    if (Math.max(r.from[2], r.to[2]) + (r.height || 36) <= cut + 0.01) railing(r, groups.rails);
   for (const w of L.walls) {
-    const H = Math.min(w.height, cut);
-    const cutting = cut < w.height;
-    const ms = wallMaterials(w.kind, cutting);
+    const hs = w.heights || [];
+    const H = Math.min(Math.max(w.height, ...hs.map(h => h[2])), cut);
+    const hAt = p => { for (const [s, e, h] of hs) if (p >= s && p <= e) return h; return w.height; };
     const [x1, y1, x2, y2] = w.rect;
     const [a, b] = w.axis === 'x' ? [x1, x2] : [y1, y2];
-    const piece = (s, e, z1, z2, m = ms) => {
-      z2 = Math.min(z2, H); if (z2 <= z1) return;
-      if (w.axis === 'x') box(s, y1, e, y2, z1, z2, m, groups.walls, true);
-      else box(x1, s, x2, e, z1, z2, m, groups.walls, true);
+    const piece = (s, e, z1, z2) => {                    // split where the wall height changes
+      const cuts = [s, ...hs.flatMap(h => [h[0], h[1]]).filter(v => v > s && v < e), e].sort((p, q) => p - q);
+      for (let i = 0; i + 1 < cuts.length; i++) {
+        const u = cuts[i], v = cuts[i + 1], hl = hAt((u + v) / 2);
+        const zt = Math.min(z2, hl, cut); if (zt <= z1 || v - u < 0.01) continue;
+        const m = wallMaterials(w.kind, cut < hl);
+        if (w.axis === 'x') box(u, y1, v, y2, z1, zt, m, groups.walls, true);
+        else box(x1, u, x2, v, z1, zt, m, groups.walls, true);
+      }
     };
-    const ops = (openingsByWall[w.id] || []).slice().sort((p, q) => p.span[0] - q.span[0]);
+    const railSpans = (w.railing_spans || []).map(span => ({ span, type: 'railing' }));
+    const ops = [...(openingsByWall[w.id] || []), ...railSpans].sort((p, q) => p.span[0] - q.span[0]);
     let pos = a;
     for (const op of ops) {
       const [s, e] = op.span;
       piece(pos, s, 0, H);
+      if (op.type === 'railing') { pos = e; continue; }          // no wall here: a stair railing instead
       const head = op.sill + op.height;
       if (op.type !== 'door') piece(s, e, 0, op.sill);
       piece(s, e, head, H);
@@ -275,13 +306,13 @@ for (const ld of L.stair.landings) {
 }
 for (const s of L.stair.slabs || []) box(...s.rect, s.z[0], s.z[1], landingMat, groups.stair, true);
 
-// ------------------------------------------------------------------ roof slab over the house
-{
-  const outer = L.walls.filter(w => w.kind === 'outer').map(w => w.rect);
-  const rx1 = Math.min(...outer.map(r => r[0])), rx2 = Math.max(...outer.map(r => r[2]));
-  const ry1 = Math.min(...outer.map(r => r[1])), ry2 = Math.max(...outer.map(r => r[3]));
-  box(rx1, ry1, rx2, ry2, L.levels.ceiling, L.levels.ceiling + SLAB, mat('#d8d4cc'), groups.roof, true);
-  groups.roof.visible = false;
+// ------------------------------------------------------------------ columns
+for (const c of L.columns || []) box(...c.rect, c.z[0], c.z[1], mat('#d9d4ca'), groups.stair, true);
+
+// ------------------------------------------------------------------ terrace: roof slab + parapet
+if (L.terrace) {
+  box(...L.terrace.slab.rect, L.terrace.slab.z[0], L.terrace.slab.z[1], mat('#d8d4cc'), groups.roof, true);
+  for (const p of L.terrace.parapets || []) box(...p.rect, p.z[0], p.z[1], mat('#ece8df'), groups.roof, true);
 }
 
 // ------------------------------------------------------------------ labels
@@ -294,11 +325,25 @@ for (const rm of L.rooms) {
   const o = new CSS2DObject(div); o.position.copy(v3(x, y, 40)); groups.rooms.add(o);
 }
 const INWARD = { N: [0, 1], S: [0, -1], E: [-1, 0], W: [1, 0] };
+// a room wall's own length: its face, less any corner/junction block overlapping either end (as layoutlib.wall_length)
+function wallLength([x1, y1, x2, y2]) {
+  const horiz = y1 === y2;
+  let [a, b] = horiz ? [Math.min(x1, x2), Math.max(x1, x2)] : [Math.min(y1, y2), Math.max(y1, y2)];
+  const c = horiz ? y1 : x1;
+  for (const j of L.junctions || []) {
+    const [jx1, jy1, jx2, jy2] = j.rect;
+    const [s, e, t1, t2] = horiz ? [jx1, jx2, jy1, jy2] : [jy1, jy2, jx1, jx2];
+    if (c < t1 - 0.01 || c > t2 + 0.01) continue;
+    if (s <= a + 0.01 && a + 0.01 < e) a = e;
+    if (s < b - 0.01 && b - 0.01 <= e) b = s;
+  }
+  return b - a;
+}
 for (const rw of L.room_walls || []) {
   const [x1, y1, x2, y2] = rw.face, [dx, dy] = INWARD[rw.side];
   const w = wallsById[rw.wall];
   const t = w.axis === 'x' ? w.rect[3] - w.rect[1] : w.rect[2] - w.rect[0];
-  const len = Math.abs(x2 - x1) + Math.abs(y2 - y1);
+  const len = wallLength(rw.face);
   const div = document.createElement('div'); div.className = 'wlbl';
   div.textContent = `${rw.id} · ${t === 4.5 ? '4½"' : t + '"'} × ${fi(len)}`;
   const o = new CSS2DObject(div);
@@ -307,6 +352,10 @@ for (const rw of L.room_walls || []) {
 
 // ------------------------------------------------------------------ UI
 const cut = document.getElementById('cut'), cutval = document.getElementById('cutval');
+// slider runs up to the tallest element (the top-landing railing rises above the house walls); starts at full height
+cut.max = Math.max(L.levels.floor_to_floor, ...L.walls.map(w => w.height),
+  ...(L.railings || []).map(r => Math.max(r.from[2], r.to[2]) + (r.height || 36)));
+cut.value = cut.max;                                     // set after max, or the browser clamps it
 function applyCut() {
   const c = +cut.value; cutval.textContent = fi(c);
   buildWalls(c);
@@ -316,7 +365,7 @@ cut.addEventListener('input', applyCut);
 const bind = (id, fn) => document.getElementById(id).addEventListener('change', e => fn(e.target.checked));
 bind('tPlan', v => { groups.plan.visible = v; groups.floors.visible = !v; });
 bind('tFurn', v => groups.furn.visible = v);
-bind('tStair', v => groups.stair.visible = v);
+bind('tStair', v => { groups.stair.visible = v; groups.rails.visible = v; });
 bind('tRoof', () => applyCut());
 bind('tRooms', v => setVis(groups.rooms, v));
 bind('tWalls', v => setVis(groups.rwalls, v));
