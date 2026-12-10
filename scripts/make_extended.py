@@ -342,6 +342,62 @@ def bath_changes(L, pre):
             d["a"] += D; d["label"] = fi(d["b"] - d["a"])
 
 
+def kitchen_fixtures(L):
+    """Hob (4-burner) on the Wall A counter K2 and the 90 cm chimney over it, both centred on window W1, so the chimney's
+    duct goes straight out through a board in the window's upper part; the sink (24 x 18 in) stays on the Wall D
+    counter K1. Wall cabinets assumed over K1 and over K2 up to W1.
+    The plan's hob and sink symbols move to match; the products themselves are placed in 3D by furnish3d.py."""
+    import json as _json
+    cat = _json.load(open(os.path.join(ROOT, "scripts", "amazon_catalog.json"), encoding="utf-8"))["products"]
+    inch = lambda pid, k: cat[pid]["cm"][k] / 2.54
+    F = {f["id"]: f for f in L["furniture"]}
+    k2, k1 = F["k2_hob_counter"], F["k1_sink_counter"]
+    c2 = k2["parts"][0]["rect"]; c1 = k1["parts"][0]["rect"]
+    top = k2["parts"][0]["z"][1]                                   # counter top, 34"
+    wall_a = c2[3]                                                 # inner face of Wall A
+    w1o = [o for o in L["openings"] if o["id"] == "W1"][0]; w1 = w1o["span"]
+    wall_t = [w for w in L["walls"] if w["id"] == "Wall A"][0]["rect"]; wall_t = wall_t[3] - wall_t[1]   # Wall A thickness
+    mid = (w1[0] + w1[1]) / 2                                      # centred on the window
+    cy = (c2[1] + c2[3]) / 2
+    sw, sd = inch("stove_4", "W"), inch("stove_4", "D")
+    stove = [mid - sw / 2, cy - sd / 2, mid + sw / 2, cy + sd / 2]
+    chw, chd = inch("chimney_90", "W"), inch("chimney_90", "D")
+    chim = [mid - chw / 2, wall_a - chd, mid + chw / 2, wall_a]
+    chim_z = round(top + inch("stove_4", "H") + 26)                # 2'-2" above the hob
+    kw, kd = inch("sink_24", "W"), inch("sink_24", "D")            # 24" along the counter, 18" across it
+    sk_old = k1["parts"][1]["rect"]; sc = ((c1[0] + c1[2]) / 2, (sk_old[1] + sk_old[3]) / 2)
+    sink = [sc[0] - kd / 2, sc[1] - kw / 2, sc[0] + kd / 2, sc[1] + kw / 2]
+    # plan: 4 burners on the new hob, the sink at its product size; both 2D only (the products are drawn in 3D)
+    k2["parts"] = [k2["parts"][0]] + [{"shape": "circle", "stroke": "#555", "sw": 0.35, "c": [round(mid + dx, 2), round(cy + dy, 2)], "r": 3.6}
+                                      for dx in (-5.6, 5.6) for dy in (-4.6, 4.6)] + \
+                  [{"shape": "rect", "fill": "none", "stroke": "#555", "sw": 0.3, "rect": [round(v, 2) for v in stove]}]
+    for t in k2["labels"]:
+        if t["t"] == "hob":
+            t["t"] = "4-burner hob"; t["at"] = [round(mid, 2), round(c2[1] + 2.6, 2)]; t["size"] = 2.3
+        else:
+            t["at"][0] = (c2[0] + w1[0]) / 2                       # the K2 name moves to the counter beside the window
+    k1["parts"][1]["rect"] = [round(v, 2) for v in sink]; k1["parts"][1].pop("z", None)
+    k1["parts"][2]["c"] = [round(sc[0], 2), round(sc[1] + 5, 2)]; k1["parts"][2].pop("z", None)
+    L["fixtures3d"] = [
+        {"product": "stove_4", "piece": "hob", "rect": [round(v, 2) for v in stove], "back": "S", "z0": top},
+        {"product": "chimney_90", "piece": "chimney", "rect": [round(v, 2) for v in chim], "back": "S", "z0": chim_z,
+         "duct": {"wall": wall_t, "win": [w1[0], w1[1], w1o["sill"], w1o["sill"] + w1o["height"]]}},
+        {"product": "sink_24", "piece": "sink", "rect": [round(v, 2) for v in sink], "back": "W", "z0": top},
+    ]
+    cab_d, cab_z = 13, [54, 84]                                    # 1'-1" deep, 4'-6" to 7'-0"
+    cabs = [{"rect": [c1[0], c1[1], c1[0] + cab_d, wall_a], "back": "W", "z": cab_z},
+            {"rect": [c1[0] + cab_d, wall_a - cab_d, w1[0], wall_a], "back": "S", "z": cab_z}]
+    L["cabinets3d"] = [dict(c, rect=[round(v, 2) for v in c["rect"]]) for c in cabs]
+    A = L["annotations"]                                           # overhead items on the plan: dashed outlines
+    for r in [c["rect"] for c in cabs] + [chim]:
+        x1, y1, x2, y2 = r
+        A["lines"] += [{"pts": [[x1, y1], [x2, y1]], "style": "upper"}, {"pts": [[x2, y1], [x2, y2]], "style": "upper"},
+                       {"pts": [[x2, y2], [x1, y2]], "style": "upper"}, {"pts": [[x1, y2], [x1, y1]], "style": "upper"}]
+    A["texts"] += [{"t": "wall cabinets above", "at": [c1[0] + cab_d / 2, (c1[1] + sink[1]) / 2], "size": 2.0, "color": "#777", "rot": -90},
+                   {"t": "90 cm chimney above, duct out through W1", "at": [round(mid, 2), round(wall_a - 3, 2)], "size": 1.7, "color": "#777"}]
+    return mid, chim_z
+
+
 def summary_sub(L, subs):
     summ = dict(L["legend"]["summary"])
     for key, a_, b_ in subs:
@@ -351,6 +407,9 @@ def summary_sub(L, subs):
 
 
 depth = yH(310.5)
+KITCHEN_NOTE = ("Kitchen: hob and 90 cm chimney centred on W1, the chimney 2'-2\" above the hob; its duct goes straight out "
+                "through a board fitted in W1's upper part (glass stays below it). Wall cabinets assumed, 1'-1\" deep, from "
+                "4'-6\" to 7'-0\", over K1 and over K2 up to W1.")
 EXT_NOTE = (f"Extended option: the house is 2'-0\" deeper ({fi(depth)}). The kitchen and the dining + living room take it; "
             "bedrooms, baths and lobby are unchanged. Wall A with all on it, the dining table and the stair block sit "
             "2'-0\" further south.")
@@ -368,6 +427,8 @@ e1.update(span=[mid - 5, mid + 5], sill=88, height=10,
           position="10\" × 10\" as high as it goes: top 8'-2\", about 4\" under the mid landing outside (soffit 8'-6¼\")")
 coffee_gap(G)
 gap_n = six_seater(G)
+kitchen_fixtures(G)
+G["meta"]["option"] = "extended"
 tv_gap = tv_shift(G)
 bath_changes(G, "")
 A = G["annotations"]
@@ -417,6 +478,8 @@ summary_sub(G, [
     ("Attached bath", "basin, WC, shower", "WC on P4, basin on P8, shower"),
     ("Attached bath", "exhaust E1 into the space under the stair", "exhaust E1 10\" × 10\" at a 7'-4\" sill, under the mid landing"),
     ("Common bath", "4'-6\" × 7'-6\"", "4'-6\" × 7'-9\""),
+    ("Kitchen", "K2 hob under W1", "K2 4-burner hob between the corner and W1 under a 90 cm chimney, wall cabinets over both counters"),
+    ("Pooja", "facing north", "facing north · in 3D a Chicwoodz Sheesham mandir, 70 × 38 × 138 cm"),
     ("Common bath", "off the lobby (D4)", "off the lobby (D4) · WC 8\" clear of the basin"),
     ("Lobby", "4'-6\" × 4'-1½\"", "4'-6\" × 3'-10½\""),
     ("1st floor", "(see 2bhk_plan_layout_floor1.svg)", "(see 2bhk_extended_floor1.svg)"),
@@ -425,13 +488,15 @@ asm = G["legend"]["assumptions"]
 asm[:] = [("Table ø5'-0\", 6 seats; chair zone ø9'-0\" with chairs pulled out 2'-0\"." if s_.startswith("Table ø4'-0\"") else
            "Exhausts E2 (2'-0\" wide) and E3 (1'-6\"): 1'-6\" high at a 5'-6\" sill. E1 10\" × 10\" at a 7'-4\" sill, top 8'-2\", "
            "about 4\" under the mid landing outside." if s_.startswith("Exhausts E1, E2") else s_) for s_ in asm]
-asm[:0] = [EXT_NOTE, BATH_NOTE]
+asm[:0] = [EXT_NOTE, BATH_NOTE, KITCHEN_NOTE]
 
 # ================================================================== 1st floor (stacked on the extended ground floor)
 F1 = copy.deepcopy(load(os.path.join(ROOT, "regular", "layout_floor1.json")))
 stretch(F1)
 coffee_gap(F1)
 gap1 = six_seater(F1)
+kitchen_fixtures(F1)
+F1["meta"]["option"] = "extended"
 tv1 = tv_shift(F1)
 bath_changes(F1, "1")
 F1["meta"]["title"] = f"1ST FLOOR · EXTENDED · {fi(depth)} deep · independent 2BHK"
@@ -441,7 +506,7 @@ for t in F1["annotations"]["texts"]:
     if t["t"].startswith("1ST FLOOR PLAN"):
         t["t"] = F1["meta"]["title"]
 summary_sub(F1, [("Unit", "the same rooms,", f"the same rooms (extended: kitchen and dining + living {fi(14 * 12)} deep),")])
-F1["legend"]["assumptions"][:0] = [EXT_NOTE, BATH_NOTE,
+F1["legend"]["assumptions"][:0] = [EXT_NOTE, BATH_NOTE, KITCHEN_NOTE,
                                    f"Dining table ø5'-0\", 6 seats; TV unit {fi(tv1)} clear of the main door, as on the ground floor."]
 
 os.makedirs(OUT_DIR, exist_ok=True)

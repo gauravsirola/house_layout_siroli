@@ -30,7 +30,8 @@
     "suffix": "_floor1",
     "name": "1st floor"
    }
-  ]
+  ],
+  "option": "extended"
  },
  "styles": {
   "bg": "#fafaf8",
@@ -2270,15 +2271,11 @@
      "fill": "#d7e2e6",
      "stroke": "#8a826f",
      "sw": 0.3,
-     "z": [
-      34,
-      35
-     ],
      "rect": [
-      12,
-      236,
-      30,
-      258
+      12.0,
+      235.01,
+      30.0,
+      258.99
      ]
     },
     {
@@ -2286,8 +2283,8 @@
      "stroke": "#666",
      "sw": 0.3,
      "c": [
-      21,
-      251
+      21.0,
+      252.0
      ],
      "r": 2
     }
@@ -2345,36 +2342,60 @@
      "shape": "circle",
      "stroke": "#555",
      "sw": 0.35,
-     "z": [
-      34,
-      34.6
-     ],
      "c": [
-      113.5,
-      314.0
+      115.9,
+      308.9
      ],
-     "r": 6.5
+     "r": 3.6
     },
     {
      "shape": "circle",
      "stroke": "#555",
      "sw": 0.35,
-     "z": [
-      34,
-      34.6
-     ],
      "c": [
-      129.5,
-      314.0
+      115.9,
+      318.1
      ],
-     "r": 6.5
+     "r": 3.6
+    },
+    {
+     "shape": "circle",
+     "stroke": "#555",
+     "sw": 0.35,
+     "c": [
+      127.1,
+      308.9
+     ],
+     "r": 3.6
+    },
+    {
+     "shape": "circle",
+     "stroke": "#555",
+     "sw": 0.35,
+     "c": [
+      127.1,
+      318.1
+     ],
+     "r": 3.6
+    },
+    {
+     "shape": "rect",
+     "fill": "none",
+     "stroke": "#555",
+     "sw": 0.3,
+     "rect": [
+      109.98,
+      303.66,
+      133.02,
+      323.34
+     ]
     }
    ],
    "labels": [
     {
      "t": "K2 · HOB COUNTER",
      "at": [
-      72,
+      65.25,
       312.0
      ],
      "size": 2.8,
@@ -2383,18 +2404,18 @@
     {
      "t": "9'-10½\" × 2'-0\"",
      "at": [
-      72,
+      65.25,
       316.5
      ],
      "size": 2.6
     },
     {
-     "t": "hob",
+     "t": "4-burner hob",
      "at": [
       121.5,
-      305.5
+      304.1
      ],
-     "size": 2.7
+     "size": 2.3
     }
    ],
    "color3d": "#333333"
@@ -3861,6 +3882,25 @@
     "rot": -7.125
    },
    {
+    "t": "wall cabinets above",
+    "at": [
+     15.5,
+     228.50590551181102
+    ],
+    "size": 2.0,
+    "color": "#777",
+    "rot": -90
+   },
+   {
+    "t": "90 cm chimney above, duct out through W1",
+    "at": [
+     121.5,
+     322.5
+    ],
+    "size": 1.7,
+    "color": "#777"
+   },
+   {
     "t": "E1 10\" × 10\" · sill 7'-4\"",
     "at": [
      -3.5,
@@ -3911,6 +3951,162 @@
      ]
     ],
     "style": "clear"
+   },
+   {
+    "pts": [
+     [
+      9,
+      222
+     ],
+     [
+      22,
+      222
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      22,
+      222
+     ],
+     [
+      22,
+      325.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      22,
+      325.5
+     ],
+     [
+      9,
+      325.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      9,
+      325.5
+     ],
+     [
+      9,
+      222
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      22,
+      312.5
+     ],
+     [
+      97.5,
+      312.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      97.5,
+      312.5
+     ],
+     [
+      97.5,
+      325.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      97.5,
+      325.5
+     ],
+     [
+      22,
+      325.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      22,
+      325.5
+     ],
+     [
+      22,
+      312.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      103.78346456692913,
+      308.7283464566929
+     ],
+     [
+      139.21653543307087,
+      308.7283464566929
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      139.21653543307087,
+      308.7283464566929
+     ],
+     [
+      139.21653543307087,
+      325.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      139.21653543307087,
+      325.5
+     ],
+     [
+      103.78346456692913,
+      325.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      103.78346456692913,
+      325.5
+     ],
+     [
+      103.78346456692913,
+      308.7283464566929
+     ]
+    ],
+    "style": "upper"
    }
   ],
   "paths": [
@@ -3969,11 +4165,11 @@
    ],
    [
     "Pooja",
-    "3'-0\" × 1'-0\" on Wall A in the corner with P6, facing north"
+    "3'-0\" × 1'-0\" on Wall A in the corner with P6, facing north · in 3D a Chicwoodz Sheesham mandir, 70 × 38 × 138 cm"
    ],
    [
     "Kitchen",
-    "L, 124 sq ft · K1 sink on Wall D, K2 hob under W1 · fridge 3'-3\" wide in the P4 / P5 corner, back on MB-S · O2 5'-9\" to dining, P6 8'-3\" screens the hob"
+    "L, 124 sq ft · K1 sink on Wall D, K2 4-burner hob between the corner and W1 under a 90 cm chimney, wall cabinets over both counters · fridge 3'-3\" wide in the P4 / P5 corner, back on MB-S · O2 5'-9\" to dining, P6 8'-3\" screens the hob"
    ],
    [
     "Master",
@@ -4028,6 +4224,7 @@
   "assumptions": [
    "Extended option: the house is 2'-0\" deeper (27'-10½\"). The kitchen and the dining + living room take it; bedrooms, baths and lobby are unchanged. Wall A with all on it, the dining table and the stair block sit 2'-0\" further south.",
    "Attached bath: WC on P4 beside the shower, basin on P8. Common bath 7'-9\" (P3 3\" into the lobby, which is 3'-10½\"), WC 8\" clear of the basin; bedroom doors D1, D2 unchanged, 3'-6\" wide.",
+   "Kitchen: hob and 90 cm chimney centred on W1, the chimney 2'-2\" above the hob; its duct goes straight out through a board fitted in W1's upper part (glass stays below it). Wall cabinets assumed, 1'-1\" deep, from 4'-6\" to 7'-0\", over K1 and over K2 up to W1.",
    "Ceiling 11'-0\" clear (given); 5\" slab assumed, so floor to floor 11'-5\".",
    "Doors 7'-0\" high. Window heads 7'-0\"; sills 3'-0\", kitchen 3'-6\" (above the counter).",
    "Exhausts E2 (2'-0\" wide) and E3 (1'-6\"): 1'-6\" high at a 5'-6\" sill. E1 10\" × 10\" at a 7'-4\" sill, top 8'-2\", about 4\" under the mid landing outside.",
@@ -4768,6 +4965,81 @@
   ],
   "parapet_note": "It steps in to Wall D over the stair well. Once the 1st floor is built these are left out: its balcony and back-terrace walls stand on the same shed edges instead."
  },
+ "fixtures3d": [
+  {
+   "product": "stove_4",
+   "piece": "hob",
+   "rect": [
+    109.98,
+    303.66,
+    133.02,
+    323.34
+   ],
+   "back": "S",
+   "z0": 34
+  },
+  {
+   "product": "chimney_90",
+   "piece": "chimney",
+   "rect": [
+    103.78,
+    308.73,
+    139.22,
+    325.5
+   ],
+   "back": "S",
+   "z0": 65,
+   "duct": {
+    "wall": 9.0,
+    "win": [
+     97.5,
+     145.5,
+     42,
+     84
+    ]
+   }
+  },
+  {
+   "product": "sink_24",
+   "piece": "sink",
+   "rect": [
+    12.0,
+    235.01,
+    30.0,
+    258.99
+   ],
+   "back": "W",
+   "z0": 34
+  }
+ ],
+ "cabinets3d": [
+  {
+   "rect": [
+    9,
+    222,
+    22,
+    325.5
+   ],
+   "back": "W",
+   "z": [
+    54,
+    84
+   ]
+  },
+  {
+   "rect": [
+    22,
+    312.5,
+    97.5,
+    325.5
+   ],
+   "back": "S",
+   "z": [
+    54,
+    84
+   ]
+  }
+ ],
  "marks3d": [
   {
    "at": [

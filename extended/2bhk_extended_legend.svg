@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 4521" width="1000" height="4521" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 4541" width="1000" height="4541" font-family="Helvetica, Arial, sans-serif">
 <title>2BHK plan legend</title>
-<rect width="1000" height="4521" fill="#fafaf8"/>
+<rect width="1000" height="4541" fill="#fafaf8"/>
 <text x="28" y="44" font-size="22" font-weight="bold" fill="#222">2BHK extended · 27'-10½" deep · dog-leg stair on Wall D</text>
 <text x="28" y="74" font-size="13" font-weight="bold" fill="#222">Built-up</text>
 <text x="156" y="74" font-size="12.5" font-weight="normal" fill="#222">house 969 + stair block 166 = 1135 sq ft · 9" outer, 4½" inner</text>
@@ -16,10 +16,10 @@
 <text x="156" y="196" font-size="12.5" font-weight="normal" fill="#222">11'-0" × 14'-0" (SW) · round table ø5'-0", 6 seats · 4'-0" to DL-S (Wall A), 3'-6" to KT-E (P6) · 5'-0" to the MB-S / B2-S</text>
 <text x="156" y="213" font-size="12.5" font-weight="normal" fill="#222">line at O1</text>
 <text x="28" y="235" font-size="13" font-weight="bold" fill="#222">Pooja</text>
-<text x="156" y="235" font-size="12.5" font-weight="normal" fill="#222">3'-0" × 1'-0" on Wall A in the corner with P6, facing north</text>
+<text x="156" y="235" font-size="12.5" font-weight="normal" fill="#222">3'-0" × 1'-0" on Wall A in the corner with P6, facing north · in 3D a Chicwoodz Sheesham mandir, 70 × 38 × 138 cm</text>
 <text x="28" y="257" font-size="13" font-weight="bold" fill="#222">Kitchen</text>
-<text x="156" y="257" font-size="12.5" font-weight="normal" fill="#222">L, 124 sq ft · K1 sink on Wall D, K2 hob under W1 · fridge 3'-3" wide in the P4 / P5 corner, back on MB-S · O2 5'-9" to</text>
-<text x="156" y="274" font-size="12.5" font-weight="normal" fill="#222">dining, P6 8'-3" screens the hob</text>
+<text x="156" y="257" font-size="12.5" font-weight="normal" fill="#222">L, 124 sq ft · K1 sink on Wall D, K2 4-burner hob between the corner and W1 under a 90 cm chimney, wall cabinets over both</text>
+<text x="156" y="274" font-size="12.5" font-weight="normal" fill="#222">counters · fridge 3'-3" wide in the P4 / P5 corner, back on MB-S · O2 5'-9" to dining, P6 8'-3" screens the hob</text>
 <text x="28" y="296" font-size="13" font-weight="bold" fill="#222">Master</text>
 <text x="156" y="296" font-size="12.5" font-weight="normal" fill="#222">14'-0" × 12'-0" (NW) · king bed, head on Wall C · attached bath</text>
 <text x="28" y="318" font-size="13" font-weight="bold" fill="#222">Bedroom 2</text>
@@ -656,14 +656,15 @@
 <text x="28" y="4237" font-size="19" font-weight="bold" fill="#222">Assumed (not on the source image)</text>
 <text x="28" y="4267" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Extended option: the house is 2'-0" deeper (27'-10½"). The kitchen and the dining + living room take it; bedrooms, baths and lobby are unchanged. Wall A with all on it, the dining table and the stair block sit 2'-0" further south.</text>
 <text x="28" y="4287" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Attached bath: WC on P4 beside the shower, basin on P8. Common bath 7'-9" (P3 3" into the lobby, which is 3'-10½"), WC 8" clear of the basin; bedroom doors D1, D2 unchanged, 3'-6" wide.</text>
-<text x="28" y="4307" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Ceiling 11'-0" clear (given); 5" slab assumed, so floor to floor 11'-5".</text>
-<text x="28" y="4327" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Doors 7'-0" high. Window heads 7'-0"; sills 3'-0", kitchen 3'-6" (above the counter).</text>
-<text x="28" y="4347" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Exhausts E2 (2'-0" wide) and E3 (1'-6"): 1'-6" high at a 5'-6" sill. E1 10" × 10" at a 7'-4" sill, top 8'-2", about 4" under the mid landing outside.</text>
-<text x="28" y="4367" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Table ø5'-0", 6 seats; chair zone ø9'-0" with chairs pulled out 2'-0".</text>
-<text x="28" y="4387" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">King beds 6'-0" × 6'-9" incl. a 6" headboard (the image showed 6'-6" × 5'-0").</text>
-<text x="28" y="4407" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Terrace access: walkway + canopy slabs 5" at +11'-0" on S2, S3, S4 and Wall A, with one 9" × 9" column C1 at the entry corner; 8'-6" headroom over L1.</text>
-<text x="28" y="4427" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Sheds: the 5" roof slab carried out as a cantilever, top level with the terrace, with the terrace parapet on its edge; slab and edge beam to be sized by the structural engineer.</text>
-<text x="28" y="4447" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">SE shed starts at the entry canopy (no railing between them); SW shed stops at the stair block, where the parapet steps in to Wall D.</text>
-<text x="28" y="4467" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Fridge 3'-3" (39") wide × 2'-6" deep, back against P4 (wall MB-S), side against P5.</text>
-<text x="28" y="4497" font-size="11" font-weight="normal" fill="#888">Generated from layout_extended.json · companion to 2bhk_extended.svg and 2bhk_extended_3d.html</text>
+<text x="28" y="4307" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Kitchen: hob and 90 cm chimney centred on W1, the chimney 2'-2" above the hob; its duct goes straight out through a board fitted in W1's upper part (glass stays below it). Wall cabinets assumed, 1'-1" deep, from 4'-6" to 7'-0", over K1 and over K2 up to W1.</text>
+<text x="28" y="4327" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Ceiling 11'-0" clear (given); 5" slab assumed, so floor to floor 11'-5".</text>
+<text x="28" y="4347" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Doors 7'-0" high. Window heads 7'-0"; sills 3'-0", kitchen 3'-6" (above the counter).</text>
+<text x="28" y="4367" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Exhausts E2 (2'-0" wide) and E3 (1'-6"): 1'-6" high at a 5'-6" sill. E1 10" × 10" at a 7'-4" sill, top 8'-2", about 4" under the mid landing outside.</text>
+<text x="28" y="4387" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Table ø5'-0", 6 seats; chair zone ø9'-0" with chairs pulled out 2'-0".</text>
+<text x="28" y="4407" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">King beds 6'-0" × 6'-9" incl. a 6" headboard (the image showed 6'-6" × 5'-0").</text>
+<text x="28" y="4427" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Terrace access: walkway + canopy slabs 5" at +11'-0" on S2, S3, S4 and Wall A, with one 9" × 9" column C1 at the entry corner; 8'-6" headroom over L1.</text>
+<text x="28" y="4447" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Sheds: the 5" roof slab carried out as a cantilever, top level with the terrace, with the terrace parapet on its edge; slab and edge beam to be sized by the structural engineer.</text>
+<text x="28" y="4467" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">SE shed starts at the entry canopy (no railing between them); SW shed stops at the stair block, where the parapet steps in to Wall D.</text>
+<text x="28" y="4487" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Fridge 3'-3" (39") wide × 2'-6" deep, back against P4 (wall MB-S), side against P5.</text>
+<text x="28" y="4517" font-size="11" font-weight="normal" fill="#888">Generated from layout_extended.json · companion to 2bhk_extended.svg and 2bhk_extended_3d.html</text>
 </svg>

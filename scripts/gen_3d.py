@@ -24,7 +24,11 @@ HERE_L = os.path.dirname(LAYOUT)                 # floors above sit next to the 
 upper = [{"file": u["file"], "layout": load(os.path.join(HERE_L, u["file"]))}
          for u in L["meta"].get("upper_floors", []) if os.path.exists(os.path.join(HERE_L, u["file"]))]
 svg = open(SVG_PATH, encoding="utf-8").read() if os.path.exists(SVG_PATH) else ""
-for marker, value in (("/*__LAYOUT__*/null", L), ("/*__UPPER__*/[]", upper), ('/*__SVG__*/""', svg)):
+# real products (amazon.in) placed for each floor: kept apart from the layout data, keyed by layout file name
+from furnish3d import furnish
+models = {os.path.basename(LAYOUT): furnish(L), **{u["file"]: furnish(u["layout"], ground=False) for u in upper}}
+for marker, value in (("/*__LAYOUT__*/null", L), ("/*__UPPER__*/[]", upper), ('/*__SVG__*/""', svg),
+                      ("/*__MODELS__*/{}", models)):
     assert html.count(marker) == 1, marker
     html = html.replace(marker, js_literal(value))
 html = html.replace("/*__LAYOUT_NAME__*/", os.path.basename(LAYOUT)).replace(

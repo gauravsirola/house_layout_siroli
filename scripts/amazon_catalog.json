@@ -1,0 +1,210 @@
+{
+  "note": "Products from amazon.in used in the 3D view. Sizes are the listing's own figures (product dimensions), converted to inches by the build; only products whose sizes could be read were used. Listings can change; check before buying.",
+  "products": {
+    "king_bed": {
+      "short": "Solimo Mayor king bed",
+      "name": "Amazon Brand - Solimo Mayor King Size Bed with Headboard Storage (Sheesham, natural finish)",
+      "url": "https://www.amazon.in/Amazon-Brand-Sheesham-Headboard-Storage/dp/B09V5MTL7K",
+      "cm": {
+        "L": 222.12,
+        "W": 187.96,
+        "H": 81
+      },
+      "type": "bed",
+      "color": "#7a4f2e"
+    },
+    "sofa_l": {
+      "short": "Wooden Street Sible L sofa",
+      "name": "Wooden Street Sible L-Shape 6 Seater Right Aligned Fabric Sofa, Fresh Mint (104 L x 32 W x 32 H in; lounger 74 in long; seat 16 in high)",
+      "url": "https://www.amazon.in/Wooden-Street-Sectional-Cushions-Warranty/dp/B0DXLH3TR9",
+      "in": {
+        "L": 104,
+        "C": 74,
+        "D": 32,
+        "H": 32,
+        "seat": 16
+      },
+      "type": "sofa_l",
+      "color": "#a9c7b4"
+    },
+    "coffee_table": {
+      "short": "ABOUT SPACE coffee table",
+      "name": "ABOUT SPACE Wooden Coffee Table, brown (L 100 x B 55 x H 45 cm)",
+      "url": "https://www.amazon.in/ABOUT-SPACE-Wooden-Coffee-Table/dp/B0B58LPNZ8",
+      "cm": {
+        "W": 100,
+        "D": 55,
+        "H": 45
+      },
+      "type": "coffee",
+      "color": "#6e4a2e"
+    },
+    "round_table_6": {
+      "short": "Round 6-seater table, ø152 cm",
+      "name": "Round 6 Seater Dining Table, mango wood (152 x 152 x 76 cm)",
+      "url": "https://www.amazon.in/Round-6-Seater-Dining-Table/dp/B0BZ4RD4CV",
+      "cm": {
+        "Dia": 152,
+        "H": 76
+      },
+      "type": "round_table",
+      "color": "#a0714a"
+    },
+    "round_table_4": {
+      "short": "THE KASHTH round table, ø120 cm",
+      "name": "THE KASHTH Solid Wood Round Dining Table, 4 seater (120 x 120 x 75 cm)",
+      "url": "https://www.amazon.in/KASHTH-Solid-Round-Dining-Table/dp/B0DXV9DXWM",
+      "cm": {
+        "Dia": 120,
+        "H": 75
+      },
+      "type": "round_table",
+      "color": "#5b3c26"
+    },
+    "tv_unit": {
+      "short": "Studio Kook Symphony TV unit",
+      "name": "Studio Kook Symphony Global Engineered Wood TV Entertainment Unit, Junglewood (150 W x 37 D x 59 H cm)",
+      "url": "https://www.amazon.in/Symphony-Global-Engineered-Entertainment-Junglewood/dp/B09GM8KLB9",
+      "cm": {
+        "W": 150,
+        "D": 37,
+        "H": 59
+      },
+      "type": "tv_unit",
+      "color": "#8a6744"
+    },
+    "tv_65": {
+      "short": "LG 65\" TV 65UR7550PSC",
+      "name": "LG UR75 164 cm (65 inches) 4K Ultra HD Smart LED TV 65UR7550PSC, wall-mounted (145.4 W x 83.8 H x 5.8 D cm without stand)",
+      "url": "https://www.amazon.in/LG-164cm-Inches-Ultra-65UR7550PSC/dp/B0CSSL9CS3",
+      "cm": {
+        "W": 145.4,
+        "D": 5.77,
+        "H": 83.8
+      },
+      "type": "tv",
+      "color": "#1b1b1d"
+    },
+    "fridge": {
+      "short": "Samsung 653 L side-by-side",
+      "name": "Samsung 653 L Side-by-Side Refrigerator RS76CG8003S9HL (91.2 W x 71.6 D x 178 H cm)",
+      "url": "https://www.amazon.in/Samsung-Convertible-Inverter-Refrigerator-RS76CG8003S9HL/dp/B0BQC4Y4TP",
+      "cm": {
+        "W": 91.2,
+        "D": 71.6,
+        "H": 178
+      },
+      "type": "fridge",
+      "color": "#b9bdc2"
+    },
+    "washer": {
+      "short": "LG 7 kg front load",
+      "name": "LG 7 kg Front Load Washing Machine FHB1207Z2W, Essence White (60 W x 44 D x 85 H cm)",
+      "url": "https://www.amazon.in/LG-Technology-Fully-Automatic-FHB1207Z2W-Allergens/dp/B0F4QQVV1L",
+      "cm": {
+        "W": 60,
+        "D": 44,
+        "H": 85
+      },
+      "type": "washer",
+      "color": "#f4f4f2"
+    },
+    "wc": {
+      "short": "Hindware Tozzo WC",
+      "name": "Hindware Tozzo Touchfree One-piece Floor Mount Western Commode (64.5 D x 35.5 W x 67.5 H cm)",
+      "url": "https://www.amazon.in/Hindware-One-piece-Western-Commode-Bathroom/dp/B0C3RJ3415",
+      "cm": {
+        "W": 35.5,
+        "D": 64.5,
+        "H": 67.5
+      },
+      "type": "wc",
+      "color": "#fbfbfa"
+    },
+    "basin": {
+      "short": "Johnson Pedder Vento basin",
+      "name": "Johnson Pedder Vento Wall Hung Wash Basin J85V31C, glossy white (460 x 360 x 160 mm)",
+      "url": "https://www.amazon.in/wash-basin-wall-mounted/s?k=wash+basin+wall+mounted",
+      "url_note": "found in amazon.in search results; the product page itself was not reached",
+      "cm": {
+        "W": 46,
+        "D": 36,
+        "H": 16
+      },
+      "type": "basin",
+      "color": "#fbfbfa"
+    },
+    "chimney_90": {
+      "short": "Elica 90 cm chimney WDFL 906",
+      "name": "Elica 90 cm 1350 m3/hr Filterless Autoclean Kitchen Chimney WDFL 906 HAC LTW MS NERO (90 W x 42.6 D x 47.5 H cm)",
+      "url": "https://www.amazon.in/Elica-WDFL-906-HAC-NERO/dp/B08CZRKMDQ",
+      "cm": {
+        "W": 90,
+        "D": 42.6,
+        "H": 47.5
+      },
+      "type": "chimney",
+      "color": "#1d1e20"
+    },
+    "stove_4": {
+      "short": "Sunflame Pride 4-burner",
+      "name": "Sunflame Pride Gas Stove, 4 burners, glass top (58.5 x 50 x 12 cm)",
+      "url": "https://www.amazon.in/Sunflame-Pride-Burner-Stove-Black/dp/B07CWX99M8",
+      "cm": {
+        "W": 58.5,
+        "D": 50,
+        "H": 12
+      },
+      "type": "stove",
+      "color": "#141414"
+    },
+    "sink_24": {
+      "short": "Futura FS 2418 sink",
+      "name": "Futura FS 2418 HM Handmade SS304 Single Bowl Kitchen Sink 24 x 18 x 9 in (60.9 x 45.7 x 22.5 cm)",
+      "url": "https://www.amazon.in/Futura-FS-2418-HM-609x457x225/dp/B0H99QBHK1",
+      "cm": {
+        "W": 60.9,
+        "D": 45.7,
+        "H": 22.5
+      },
+      "type": "sink",
+      "color": "#c9ccd0"
+    },
+    "mandir": {
+      "short": "Chicwoodz Sheesham mandir",
+      "name": "Chicwoodz Solid Sheesham Wooden Home Temple Mandir with Doors & Storage Drawers (70 W x 38 D x 138 H cm)",
+      "url": "https://www.amazon.in/Chicwoodz-Sheesham-Mandapam-Storage-Devotional/dp/B0DRRZK78L",
+      "cm": {
+        "W": 70,
+        "D": 38,
+        "H": 138
+      },
+      "type": "mandir",
+      "color": "#8a5a36"
+    }
+  },
+  "pieces": {
+    "bed_master": "king_bed",
+    "bed_2": "king_bed",
+    "l_sofa": "sofa_l",
+    "coffee_table": "coffee_table",
+    "dining_table": [
+      "round_table_6",
+      "round_table_4"
+    ],
+    "tv_living": [
+      "tv_unit",
+      "tv_65"
+    ],
+    "fridge": "fridge",
+    "wm": "washer",
+    "ab_wc": "wc",
+    "cb_wc": "wc",
+    "ab_basin": "basin",
+    "cb_basin": "basin"
+  },
+  "pieces_extended": {
+    "pooja": "mandir"
+  },
+  "note_extended": "pieces_extended apply only to layouts whose meta.option is 'extended'; kitchen fixtures come from the layout's fixtures3d"
+}

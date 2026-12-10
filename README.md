@@ -30,7 +30,10 @@ Each folder has the same set of outputs:
 - the TV unit 1'-0" further from the main door;
 - the attached bath's WC and basin swapped;
 - a 7'-9" common bath, with the bedroom doors unchanged;
-- on the ground floor, exhaust E1 10" × 10" at a 7'-4" sill (marked in 3D), and store door D6 moved to leave 4'-0" for the washing machine.
+- on the ground floor, exhaust E1 10" × 10" at a 7'-4" sill (marked in 3D), and store door D6 moved to leave 4'-0" for the washing machine;
+- in the kitchen, the 4-burner hob and 90 cm chimney centred on window W1, the chimney's duct straight out through a board in W1's upper part; wall cabinets over K1 and over K2 up to W1;
+- a mandir in the hall;
+- in 3D only, the rooms styled: art, plants, rugs, curtains and roman blinds, a cane pendant over the table, a fluted walnut panel behind the TV, a lime-plaster backdrop and marigold garland behind the mandir, floating bedsides with lamps, mirrors over the basins, a tiled kitchen backsplash, and a coir mat and planters at the main door.
 
 ## Get a copy of the repo
 
@@ -49,11 +52,13 @@ If you only want the files without Git, use **Code → Download ZIP** on the Git
 
 - **Plan and legend:** open the `.svg` files in any web browser. They are vector files, so you can zoom in as far as you like.
 - **3D model:** open `regular/house3d.html` or `extended/2bhk_extended_3d.html` in a web browser. It needs an internet connection the first time it loads, to fetch the three.js 3D library.
-  - Drag to orbit, right-drag to pan, scroll to zoom.
+  - Drag to orbit, right-drag to pan, scroll to zoom. It opens on the ground floor.
+  - **Floor:** *Ground* or *1st floor* shows that floor with its walls cut 7'-0" above it and nothing above it. *Whole house* shows everything, with the roof. The **Cut walls at** slider sets the cut height by hand.
+  - **Camera:** a 3D angle, or straight from the top, the south or the west.
   - **Look:** *Realistic* has a sky, plastered walls, tiled and wooden floors, window and door frames, a lawn and trees. *Plan drawing* has flat colours with outlines and the plan drawn on the ground floor.
-  - **Show:** furniture, roof, labels (room names and height marks), wall names, and the 1st floor when the model has one.
-  - The cut-height slider cuts the model down so you can look inside. **Ground** and **1st floor** jump to a cut 7'-0" above that floor; **Whole** shows everything.
-  - URL options work too, for example `house3d.html?view=west&cut=221&look=plan&off=tRooms`.
+  - **Show:** furniture, room labels (with height marks), wall names, and product links (tags over each product, plus a list at the bottom right).
+  - **Furniture:** the beds, L sofa, coffee table, dining table, TV unit, 65" TV (wall-mounted), fridge, washing machine, WCs, basins, and (extended) the hob, chimney, sink and mandir are real amazon.in products, at the sizes their listings give. Wardrobes, kitchen base units and wall cabinets are made to measure, so they are drawn at the plan's size, not as products. The plans still show the planned sizes; bedroom TV units are simple shapes.
+  - URL options work too, for example `house3d.html?view=west&cut=221&look=plan&off=tRooms`, or `&cam=215,300,64,372,190,34` for an eye-level view (camera x, y, height, then the point it looks at, in plan inches).
 
 ## Change the layout
 
@@ -104,6 +109,7 @@ If you open `house3d.html` through a local web server, it reads the layout files
 | `layoutlib.py` | Shared helpers: loading the layout, feet-inch labels, wall lengths |
 | `migrate_to_layout_json.py` | One-time script that created `regular/layout.json`. It will not overwrite the file. |
 | `make_extended.py` | Derives both extended floors (`extended/layout_extended.json`, `extended/layout_extended_floor1.json`) from `regular/`. Re-run it after changing the regular layouts, then build `extended/` as shown above. |
+| `amazon_catalog.json`, `furnish3d.py` | The amazon.in products used in 3D (name, link, listed size) and the script that places each one where its piece is on the plan, back to the same wall, at its real size. It also draws the made-to-measure pieces and, for the extended option, the styling. `python scripts/furnish3d.py extended/layout_extended.json` lists what goes where. |
 | `check_dims.py` | Checks that a layout's numbers add up: every dimension label against its drawn length, outside chains plus walls against the overalls, room and furniture labels. For example, `python scripts/check_dims.py extended/layout_extended_floor1.json`. |
 | `make_floor1.py` | One-time script that created `regular/layout_floor1.json` from the ground floor. It overwrites only with `--force`, which would discard edits made to the file. |
 

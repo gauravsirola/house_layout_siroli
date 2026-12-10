@@ -28,7 +28,8 @@
    "name": "1st floor",
    "level": 137,
    "below": "layout_extended.json"
-  }
+  },
+  "option": "extended"
  },
  "styles": {
   "bg": "#fafaf8",
@@ -2341,15 +2342,11 @@
      "fill": "#d7e2e6",
      "stroke": "#8a826f",
      "sw": 0.3,
-     "z": [
-      34,
-      35
-     ],
      "rect": [
-      12,
-      236,
-      30,
-      258
+      12.0,
+      235.01,
+      30.0,
+      258.99
      ]
     },
     {
@@ -2357,8 +2354,8 @@
      "stroke": "#666",
      "sw": 0.3,
      "c": [
-      21,
-      251
+      21.0,
+      252.0
      ],
      "r": 2
     }
@@ -2416,36 +2413,60 @@
      "shape": "circle",
      "stroke": "#555",
      "sw": 0.35,
-     "z": [
-      34,
-      34.6
-     ],
      "c": [
-      113.5,
-      314.0
+      115.9,
+      308.9
      ],
-     "r": 6.5
+     "r": 3.6
     },
     {
      "shape": "circle",
      "stroke": "#555",
      "sw": 0.35,
-     "z": [
-      34,
-      34.6
-     ],
      "c": [
-      129.5,
-      314.0
+      115.9,
+      318.1
      ],
-     "r": 6.5
+     "r": 3.6
+    },
+    {
+     "shape": "circle",
+     "stroke": "#555",
+     "sw": 0.35,
+     "c": [
+      127.1,
+      308.9
+     ],
+     "r": 3.6
+    },
+    {
+     "shape": "circle",
+     "stroke": "#555",
+     "sw": 0.35,
+     "c": [
+      127.1,
+      318.1
+     ],
+     "r": 3.6
+    },
+    {
+     "shape": "rect",
+     "fill": "none",
+     "stroke": "#555",
+     "sw": 0.3,
+     "rect": [
+      109.98,
+      303.66,
+      133.02,
+      323.34
+     ]
     }
    ],
    "labels": [
     {
      "t": "K2 · HOB COUNTER",
      "at": [
-      72,
+      65.25,
       312.0
      ],
      "size": 2.8,
@@ -2454,18 +2475,18 @@
     {
      "t": "9'-10½\" × 2'-0\"",
      "at": [
-      72,
+      65.25,
       316.5
      ],
      "size": 2.6
     },
     {
-     "t": "hob",
+     "t": "4-burner hob",
      "at": [
       121.5,
-      305.5
+      304.1
      ],
-     "size": 2.7
+     "size": 2.3
     }
    ],
    "color3d": "#333333"
@@ -4430,6 +4451,25 @@
     "weight": "bold",
     "color": "#3c7d77",
     "rot": -7.125
+   },
+   {
+    "t": "wall cabinets above",
+    "at": [
+     15.5,
+     228.50590551181102
+    ],
+    "size": 2.0,
+    "color": "#777",
+    "rot": -90
+   },
+   {
+    "t": "90 cm chimney above, duct out through W1",
+    "at": [
+     121.5,
+     322.5
+    ],
+    "size": 1.7,
+    "color": "#777"
    }
   ],
   "lines": [
@@ -4458,6 +4498,162 @@
      ]
     ],
     "style": "clear"
+   },
+   {
+    "pts": [
+     [
+      9,
+      222
+     ],
+     [
+      22,
+      222
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      22,
+      222
+     ],
+     [
+      22,
+      325.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      22,
+      325.5
+     ],
+     [
+      9,
+      325.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      9,
+      325.5
+     ],
+     [
+      9,
+      222
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      22,
+      312.5
+     ],
+     [
+      97.5,
+      312.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      97.5,
+      312.5
+     ],
+     [
+      97.5,
+      325.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      97.5,
+      325.5
+     ],
+     [
+      22,
+      325.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      22,
+      325.5
+     ],
+     [
+      22,
+      312.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      103.78346456692913,
+      308.7283464566929
+     ],
+     [
+      139.21653543307087,
+      308.7283464566929
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      139.21653543307087,
+      308.7283464566929
+     ],
+     [
+      139.21653543307087,
+      325.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      139.21653543307087,
+      325.5
+     ],
+     [
+      103.78346456692913,
+      325.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      103.78346456692913,
+      325.5
+     ],
+     [
+      103.78346456692913,
+      308.7283464566929
+     ]
+    ],
+    "style": "upper"
    }
   ],
   "paths": [
@@ -4555,6 +4751,7 @@
   "assumptions": [
    "Extended option: the house is 2'-0\" deeper (27'-10½\"). The kitchen and the dining + living room take it; bedrooms, baths and lobby are unchanged. Wall A with all on it, the dining table and the stair block sit 2'-0\" further south.",
    "Attached bath: WC on P4 beside the shower, basin on P8. Common bath 7'-9\" (P3 3\" into the lobby, which is 3'-10½\"), WC 8\" clear of the basin; bedroom doors D1, D2 unchanged, 3'-6\" wide.",
+   "Kitchen: hob and 90 cm chimney centred on W1, the chimney 2'-2\" above the hob; its duct goes straight out through a board fitted in W1's upper part (glass stays below it). Wall cabinets assumed, 1'-1\" deep, from 4'-6\" to 7'-0\", over K1 and over K2 up to W1.",
    "Dining table ø5'-0\", 6 seats; TV unit 1'-6\" clear of the main door, as on the ground floor.",
    "Walls stacked on the ground-floor walls; rooms, doors and windows repeat the ground floor except D7 and E1.",
    "Attached-bath exhaust E1 at an 8'-0\" sill so it clears the B2 treads; it opens into the stair tower.",
@@ -4562,5 +4759,80 @@
    "Balconies and roof sheds are cantilevers with walls on their edges: slab and edge beams by the structural engineer.",
    "The ground floor's terrace parapets are left out once this floor is built; the balcony and back-terrace walls stand on the same shed edges instead."
   ]
- }
+ },
+ "fixtures3d": [
+  {
+   "product": "stove_4",
+   "piece": "hob",
+   "rect": [
+    109.98,
+    303.66,
+    133.02,
+    323.34
+   ],
+   "back": "S",
+   "z0": 34
+  },
+  {
+   "product": "chimney_90",
+   "piece": "chimney",
+   "rect": [
+    103.78,
+    308.73,
+    139.22,
+    325.5
+   ],
+   "back": "S",
+   "z0": 65,
+   "duct": {
+    "wall": 9.0,
+    "win": [
+     97.5,
+     145.5,
+     42,
+     84
+    ]
+   }
+  },
+  {
+   "product": "sink_24",
+   "piece": "sink",
+   "rect": [
+    12.0,
+    235.01,
+    30.0,
+    258.99
+   ],
+   "back": "W",
+   "z0": 34
+  }
+ ],
+ "cabinets3d": [
+  {
+   "rect": [
+    9,
+    222,
+    22,
+    325.5
+   ],
+   "back": "W",
+   "z": [
+    54,
+    84
+   ]
+  },
+  {
+   "rect": [
+    22,
+    312.5,
+    97.5,
+    325.5
+   ],
+   "back": "S",
+   "z": [
+    54,
+    84
+   ]
+  }
+ ]
 }
