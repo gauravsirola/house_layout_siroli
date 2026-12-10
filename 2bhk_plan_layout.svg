@@ -49,9 +49,10 @@
 <circle cx="129.5" cy="290" r="6.5" fill="none" stroke="#555" stroke-width="0.35"/>
 <rect x="103.5" y="157.5" width="39.0" height="30.0" fill="#ece4cf" stroke="#8a826f" stroke-width="0.35" />
 <rect x="156" y="289.5" width="36" height="12.0" fill="#f0d98a" stroke="#a89050" stroke-width="0.35" />
-<circle cx="222" cy="223.5" r="30" fill="#ece5d2" stroke="#6b6350" stroke-width="0.4"/>
-<polygon points="288,157.5 408,157.5 408,241.5 372,241.5 372,193.5 288,193.5" fill="#ddd3b8" stroke="#8a826f" stroke-width="0.4"/>
-<path d="M288,163.5 H402 V241.5" fill="none" stroke="#8a826f" stroke-width="0.3"/>
+<circle cx="222" cy="235.5" r="24" fill="#ece5d2" stroke="#6b6350" stroke-width="0.4"/>
+<polygon points="267.0,157.5 408,157.5 408,241.5 372,241.5 372,193.5 267.0,193.5" fill="#ddd3b8" stroke="#8a826f" stroke-width="0.4"/>
+<path d="M267,163.5 H402 V241.5" fill="none" stroke="#8a826f" stroke-width="0.3"/>
+<line x1="288.0" y1="163.5" x2="288.0" y2="193.5" stroke="#a39a82" stroke-width="0.25" />
 <line x1="309" y1="163.5" x2="309" y2="193.5" stroke="#a39a82" stroke-width="0.25" />
 <line x1="330" y1="163.5" x2="330" y2="193.5" stroke="#a39a82" stroke-width="0.25" />
 <line x1="351" y1="163.5" x2="351" y2="193.5" stroke="#a39a82" stroke-width="0.25" />
@@ -213,11 +214,11 @@
 <text x="123.0" y="170" font-size="3" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">FRIDGE</text>
 <text x="123.0" y="174.5" font-size="2.6" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle">3'-3" × 2'-6"</text>
 <text x="174" y="295.5" font-size="2.6" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle">POOJA 3'-0" × 1'-0"</text>
-<text x="222" y="221.5" font-size="3" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">TABLE ø5'-0"</text>
-<text x="222" y="226" font-size="2.7" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle">round, 6 seats</text>
-<text x="330" y="178" font-size="3" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle">L SOFA</text>
-<text x="330" y="189.5" font-size="3" font-weight="bold" fill="#3c7d77" text-anchor="middle" dominant-baseline="middle">7'-0" seat front</text>
-<text x="348" y="160.5" font-size="2.8" font-weight="bold" fill="#333" text-anchor="middle" dominant-baseline="middle">10'-0" back on P7</text>
+<text x="222" y="233.5" font-size="3" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">TABLE ø4'-0"</text>
+<text x="222" y="238.0" font-size="2.7" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle">round, 4 seats</text>
+<text x="319.5" y="178" font-size="3" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle">L SOFA</text>
+<text x="319.5" y="189.5" font-size="3" font-weight="bold" fill="#3c7d77" text-anchor="middle" dominant-baseline="middle">8'-9" seat front</text>
+<text x="337.5" y="160.5" font-size="2.8" font-weight="bold" fill="#333" text-anchor="middle" dominant-baseline="middle">11'-9" back on P7</text>
 <text x="376" y="217.5" font-size="2.7" font-weight="bold" fill="#333" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 376 217.5)">4'-0" seat front</text>
 <text x="405" y="199.5" font-size="2.7" font-weight="bold" fill="#333" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 405 199.5)">7'-0" back on Wall B</text>
 <text x="330" y="220.5" font-size="3" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">COFFEE TABLE</text>
@@ -366,8 +367,8 @@
 <polygon points="465.071,394.929 459.838,403.838 454.111,405.889 456.162,400.162" fill="#222"/>
 <text x="467.617" y="392.383" font-size="4.2" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">N</text>
 <text x="458" y="416" font-size="2.3" font-weight="normal" fill="#555" text-anchor="middle" dominant-baseline="middle">true N 45° right of plan N</text>
-<circle cx="222" cy="223.5" r="54" fill="none" stroke="#888" stroke-width="0.25" stroke-dasharray="1.5,1"/>
-<line x1="192" y1="289.5" x2="209.5859" y2="250.811" stroke="#3c7d77" stroke-width="0.3" stroke-dasharray="1.5,1"/>
+<circle cx="222" cy="235.5" r="48" fill="none" stroke="#888" stroke-width="0.25" stroke-dasharray="1.5,1"/>
+<line x1="192" y1="289.5" x2="210.3446" y2="256.4798" stroke="#3c7d77" stroke-width="0.3" stroke-dasharray="1.5,1"/>
 <path d="M48.0,331.5 H-21.0 V145.5 H-67.5 V212.5" fill="none" stroke="#a9533f" stroke-width="0.35"/>
 <path d="M-70.0,207.0 L-67.5,212.5 L-65.0,207.0" fill="none" stroke="#a9533f" stroke-width="0.35"/>
 <line x1="-80" y1="181.5" x2="-80" y2="280.5" stroke="#a9533f" stroke-width="0.3" />
@@ -494,22 +495,22 @@
 <line x1="64" y1="224" x2="68" y2="220" stroke="#3c7d77" stroke-width="0.4" />
 <line x1="64" y1="279.5" x2="68" y2="275.5" stroke="#3c7d77" stroke-width="0.4" />
 <text x="63.4" y="249.75" font-size="2.6" font-weight="bold" fill="#3c7d77" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 63.4 249.75)">4'-7½" P8 to K2</text>
-<line x1="222" y1="157.5" x2="222" y2="193.5" stroke="#3c7d77" stroke-width="0.3" stroke-dasharray="1.5,1"/>
+<line x1="222" y1="157.5" x2="222" y2="211.5" stroke="#3c7d77" stroke-width="0.3" stroke-dasharray="1.5,1"/>
 <line x1="220" y1="159.5" x2="224" y2="155.5" stroke="#3c7d77" stroke-width="0.4" />
-<line x1="220" y1="195.5" x2="224" y2="191.5" stroke="#3c7d77" stroke-width="0.4" />
-<text x="219.4" y="175.5" font-size="3" font-weight="bold" fill="#3c7d77" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 219.4 175.5)">3'-0"</text>
-<line x1="222" y1="253.5" x2="222" y2="301.5" stroke="#3c7d77" stroke-width="0.3" stroke-dasharray="1.5,1"/>
-<line x1="220" y1="255.5" x2="224" y2="251.5" stroke="#3c7d77" stroke-width="0.4" />
+<line x1="220" y1="213.5" x2="224" y2="209.5" stroke="#3c7d77" stroke-width="0.4" />
+<text x="219.4" y="184.5" font-size="3" font-weight="bold" fill="#3c7d77" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 219.4 184.5)">4'-6" to MB-S / B2-S line</text>
+<line x1="222" y1="259.5" x2="222" y2="301.5" stroke="#3c7d77" stroke-width="0.3" stroke-dasharray="1.5,1"/>
+<line x1="220" y1="261.5" x2="224" y2="257.5" stroke="#3c7d77" stroke-width="0.4" />
 <line x1="220" y1="303.5" x2="224" y2="299.5" stroke="#3c7d77" stroke-width="0.4" />
-<text x="219.4" y="277.5" font-size="3" font-weight="bold" fill="#3c7d77" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 219.4 277.5)">4'-0"</text>
-<line x1="156" y1="223.5" x2="192" y2="223.5" stroke="#3c7d77" stroke-width="0.3" stroke-dasharray="1.5,1"/>
-<line x1="154" y1="225.5" x2="158" y2="221.5" stroke="#3c7d77" stroke-width="0.4" />
-<line x1="190" y1="225.5" x2="194" y2="221.5" stroke="#3c7d77" stroke-width="0.4" />
-<text x="174.0" y="220.9" font-size="3" font-weight="bold" fill="#3c7d77" text-anchor="middle" dominant-baseline="middle">3'-0"</text>
-<line x1="252" y1="223.5" x2="306" y2="223.5" stroke="#3c7d77" stroke-width="0.3" stroke-dasharray="1.5,1"/>
-<line x1="250" y1="225.5" x2="254" y2="221.5" stroke="#3c7d77" stroke-width="0.4" />
-<line x1="304" y1="225.5" x2="308" y2="221.5" stroke="#3c7d77" stroke-width="0.4" />
-<text x="279.0" y="220.9" font-size="2.8" font-weight="bold" fill="#3c7d77" text-anchor="middle" dominant-baseline="middle">4'-6" table to coffee table</text>
+<text x="219.4" y="280.5" font-size="3" font-weight="bold" fill="#3c7d77" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 219.4 280.5)">3'-6" to DL-S</text>
+<line x1="156" y1="235.5" x2="198" y2="235.5" stroke="#3c7d77" stroke-width="0.3" stroke-dasharray="1.5,1"/>
+<line x1="154" y1="237.5" x2="158" y2="233.5" stroke="#3c7d77" stroke-width="0.4" />
+<line x1="196" y1="237.5" x2="200" y2="233.5" stroke="#3c7d77" stroke-width="0.4" />
+<text x="177.0" y="232.9" font-size="3" font-weight="bold" fill="#3c7d77" text-anchor="middle" dominant-baseline="middle">3'-6" to KT-E</text>
+<line x1="246" y1="235.5" x2="306" y2="235.5" stroke="#3c7d77" stroke-width="0.3" stroke-dasharray="1.5,1"/>
+<line x1="244" y1="237.5" x2="248" y2="233.5" stroke="#3c7d77" stroke-width="0.4" />
+<line x1="304" y1="237.5" x2="308" y2="233.5" stroke="#3c7d77" stroke-width="0.4" />
+<text x="276.0" y="232.9" font-size="2.8" font-weight="bold" fill="#3c7d77" text-anchor="middle" dominant-baseline="middle">5'-0" table to coffee table</text>
 <line x1="156" y1="264" x2="408" y2="264" stroke="#a9533f" stroke-width="0.3" />
 <line x1="154" y1="266" x2="158" y2="262" stroke="#a9533f" stroke-width="0.4" />
 <line x1="406" y1="266" x2="410" y2="262" stroke="#a9533f" stroke-width="0.4" />
@@ -518,10 +519,10 @@
 <line x1="286" y1="159.5" x2="290" y2="155.5" stroke="#a9533f" stroke-width="0.4" />
 <line x1="286" y1="303.5" x2="290" y2="299.5" stroke="#a9533f" stroke-width="0.4" />
 <text x="285.4" y="229.5" font-size="3.6" font-weight="bold" fill="#a9533f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 285.4 229.5)">12'-0"</text>
-<line x1="292.5" y1="157.5" x2="292.5" y2="193.5" stroke="#333" stroke-width="0.3" />
-<line x1="290.5" y1="159.5" x2="294.5" y2="155.5" stroke="#333" stroke-width="0.4" />
-<line x1="290.5" y1="195.5" x2="294.5" y2="191.5" stroke="#333" stroke-width="0.4" />
-<text x="289.9" y="175.5" font-size="2.8" font-weight="bold" fill="#333" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 289.9 175.5)">3'-0"</text>
+<line x1="271.5" y1="157.5" x2="271.5" y2="193.5" stroke="#333" stroke-width="0.3" />
+<line x1="269.5" y1="159.5" x2="273.5" y2="155.5" stroke="#333" stroke-width="0.4" />
+<line x1="269.5" y1="195.5" x2="273.5" y2="191.5" stroke="#333" stroke-width="0.4" />
+<text x="268.9" y="175.5" font-size="2.8" font-weight="bold" fill="#333" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 268.9 175.5)">3'-0"</text>
 <line x1="297" y1="193.5" x2="297" y2="283.5" stroke="#3c7d77" stroke-width="0.3" stroke-dasharray="1.5,1"/>
 <line x1="295" y1="195.5" x2="299" y2="191.5" stroke="#3c7d77" stroke-width="0.4" />
 <line x1="295" y1="285.5" x2="299" y2="281.5" stroke="#3c7d77" stroke-width="0.4" />
@@ -538,10 +539,10 @@
 <line x1="352" y1="224" x2="356" y2="220" stroke="#3c7d77" stroke-width="0.4" />
 <line x1="370" y1="224" x2="374" y2="220" stroke="#3c7d77" stroke-width="0.4" />
 <text x="363.0" y="219.4" font-size="2.8" font-weight="bold" fill="#3c7d77" text-anchor="middle" dominant-baseline="middle">1'-6"</text>
-<line x1="372" y1="238" x2="402" y2="238" stroke="#333" stroke-width="0.3" />
+<line x1="372" y1="238" x2="408" y2="238" stroke="#333" stroke-width="0.3" />
 <line x1="370" y1="240" x2="374" y2="236" stroke="#333" stroke-width="0.4" />
-<line x1="400" y1="240" x2="404" y2="236" stroke="#333" stroke-width="0.4" />
-<text x="387.0" y="235.4" font-size="2.8" font-weight="bold" fill="#333" text-anchor="middle" dominant-baseline="middle">3'-0"</text>
+<line x1="406" y1="240" x2="410" y2="236" stroke="#333" stroke-width="0.4" />
+<text x="390.0" y="235.4" font-size="2.8" font-weight="bold" fill="#333" text-anchor="middle" dominant-baseline="middle">3'-0"</text>
 <line x1="9" y1="-32" x2="177" y2="-32" stroke="#555" stroke-width="0.3" />
 <line x1="7" y1="-30" x2="11" y2="-34" stroke="#555" stroke-width="0.4" />
 <line x1="175" y1="-30" x2="179" y2="-34" stroke="#555" stroke-width="0.4" />
@@ -640,8 +641,8 @@
 <line x1="142.5" y1="187.5" x2="155" y2="187.5" stroke="#3c7d77" stroke-width="0.2" />
 <line x1="142.5" y1="226.5" x2="155" y2="226.5" stroke="#3c7d77" stroke-width="0.2" />
 <text x="150.4" y="207.0" font-size="2.6" font-weight="bold" fill="#3c7d77" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 150.4 207.0)">3'-3"</text>
-<text x="198.293" y="270.1555" font-size="2.7" font-weight="bold" fill="#3c7d77" text-anchor="middle" dominant-baseline="middle" transform="rotate(-65.556 198.293 270.1555)">3'-6½" pooja to table</text>
-<text x="240" y="274.5" font-size="2.7" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle">chairs ø9'-0"</text>
+<text x="198.672" y="272.99" font-size="2.7" font-weight="bold" fill="#3c7d77" text-anchor="middle" dominant-baseline="middle" transform="rotate(-60.945 198.672 272.99)">3'-2" pooja to table</text>
+<text x="240" y="280.5" font-size="2.7" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle">chairs ø8'-0"</text>
 <text x="-18.0" y="137.5" font-size="2.5" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">MID LANDING</text>
 <text x="-18.0" y="141.5" font-size="2.3" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle">+8'-11" over WC</text>
 <text x="-18.0" y="145.5" font-size="2.3" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle">7'-4½" × 3'-6"</text>

@@ -1,29 +1,48 @@
 """Rebuild every output from a layout file: plan SVG and legend SVG for each floor, then one 3D HTML.
-The floors above come from the layout's meta.upper_floors (e.g. layout_floor1.json -> *_floor1.svg).
+The floors above come from the layout's meta.upper_floors (e.g. layout_floor1.json -> *_floor1.svg),
+found next to the layout file.
 Usage:
   python scripts/build_all.py                                   # layout.json -> 2bhk_plan_layout.svg, ...
   python scripts/build_all.py --layout layout_option_kitchen.json --suffix _option_kitchen
+  python scripts/build_all.py --layout extended/layout_extended.json --out-dir extended --name 2bhk_extended
+      # -> extended/2bhk_extended.svg, extended/2bhk_extended_legend.svg, extended/2bhk_extended_3d.html
 """
 import argparse, json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 ap = argparse.ArgumentParser()
-ap.add_argument("--layout", default="layout.json", help="layout file in the project folder")
+ap.add_argument("--layout", default="layout.json", help="layout file, relative to the project folder")
 ap.add_argument("--suffix", default="", help="added to every output file name")
+ap.add_argument("--out-dir", default="", help="project subfolder for the outputs (default: the project folder)")
+ap.add_argument("--name", default="", help="base name: NAME.svg, NAME_legend.svg, NAME_3d.html")
 a = ap.parse_args()
 
 
-def run(script, out, layout, plan):
-    env = dict(os.environ, LAYOUT_JSON=layout, PLAN_SVG=plan)
-    subprocess.run([sys.executable, os.path.join(HERE, script), os.path.join(ROOT, out)], check=True, env=env)
+def out(fn):
+    return os.path.join(a.out_dir, fn).replace("\\", "/") if a.out_dir else fn
+
+
+def names(sfx):
+    if a.name:
+        return f"{a.name}{sfx}.svg", f"{a.name}{sfx}_legend.svg"
+    return f"2bhk_plan_layout{sfx}.svg", f"2bhk_plan_legend{sfx}.svg"
+
+
+three = f"{a.name}{a.suffix}_3d.html" if a.name else f"house3d{a.suffix}.html"
+
+
+def run(script, target, layout, plan):
+    env = dict(os.environ, LAYOUT_JSON=layout, PLAN_SVG=plan, HTML_3D=three)
+    subprocess.run([sys.executable, os.path.join(HERE, script), os.path.join(ROOT, target)], check=True, env=env)
 
 
 with open(os.path.join(ROOT, a.layout), encoding="utf-8") as f:
     upper = json.load(f)["meta"].get("upper_floors", [])
-floors = [(a.layout, a.suffix)] + [(u["file"], a.suffix + u["suffix"]) for u in upper]
+here = os.path.dirname(a.layout)
+floors = [(a.layout, a.suffix)] + [(os.path.join(here, u["file"]).replace("\\", "/"), a.suffix + u["suffix"]) for u in upper]
 for layout, sfx in floors:
-    plan = f"2bhk_plan_layout{sfx}.svg"
-    run("gen_plan.py", plan, layout, plan)
-    run("gen_legend.py", f"2bhk_plan_legend{sfx}.svg", layout, plan)
-run("gen_3d.py", f"house3d{a.suffix}.html", a.layout, f"2bhk_plan_layout{a.suffix}.svg")
+    plan, legend = names(sfx)
+    run("gen_plan.py", out(plan), layout, out(plan))
+    run("gen_legend.py", out(legend), layout, out(plan))
+run("gen_3d.py", out(three), a.layout, out(names(a.suffix)[0]))

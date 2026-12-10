@@ -16,6 +16,7 @@ Each floor has one data file: [`layout.json`](layout.json) for the ground floor 
 | [`2bhk_plan_layout_floor1.svg`](2bhk_plan_layout_floor1.svg), [`2bhk_plan_legend_floor1.svg`](2bhk_plan_legend_floor1.svg) | The same for the 1st floor |
 | [`house3d.html`](house3d.html) | Interactive 3D model of both floors, built on top of the ground plan, from ground to the roof |
 | [`layout.json`](layout.json), [`layout_floor1.json`](layout_floor1.json) | The source data for the ground and 1st floors |
+| [`extended/`](extended/) | Option: the house 2'-0" deeper (27'-10½"), with the extra depth in the kitchen and the dining + living room. It holds its own plan (`2bhk_extended.svg`), legend, 3D model and data. |
 | [`scripts/`](scripts/) | The Python scripts that build the outputs |
 
 ## Get a copy of the repo
@@ -80,10 +81,12 @@ If you open `house3d.html` through a local web server, it reads the layout files
 
 | Script | Purpose |
 |---|---|
-| `build_all.py` | Rebuilds the plan and legend of every floor and the 3D model in one go. The floors above come from `meta.upper_floors` in `layout.json`. `--layout` and `--suffix` build an alternative layout file into separately named outputs. |
+| `build_all.py` | Rebuilds the plan and legend of every floor and the 3D model in one go. The floors above come from `meta.upper_floors` in `layout.json`. `--layout` and `--suffix` build an alternative layout file into separately named outputs; `--out-dir` and `--name` put them in a folder under a name of their own. |
 | `gen_plan.py`, `gen_legend.py`, `gen_3d.py` | Build one output each. `gen_3d.py` uses `house3d_template.html`. |
 | `layoutlib.py` | Shared helpers: loading the layout, feet-inch labels, wall lengths |
 | `migrate_to_layout_json.py` | One-time script that created `layout.json`. It will not overwrite the file. |
+| `make_extended.py` | Derives `extended/layout_extended.json` from `layout.json` (the 2'-0" deeper option). Re-run it after changing `layout.json`, then build with `python scripts/build_all.py --layout extended/layout_extended.json --out-dir extended --name 2bhk_extended`. |
+| `check_dims.py` | Checks that a layout's numbers add up: every dimension label against its drawn length, outside chains plus walls against the overalls, room and furniture labels. For example, `python scripts/check_dims.py extended/layout_extended.json`. |
 | `make_floor1.py` | One-time script that created `layout_floor1.json` from the ground floor. It overwrites only with `--force`, which would discard edits made to the file. |
 
 The reference photos of the original drawing are kept out of the repo.

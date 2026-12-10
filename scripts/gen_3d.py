@@ -20,8 +20,9 @@ def js_literal(value):
 with open(os.path.join(HERE, "house3d_template.html"), encoding="utf-8") as f:
     html = f.read()
 L = load()
-upper = [{"file": u["file"], "layout": load(os.path.join(ROOT, u["file"]))}
-         for u in L["meta"].get("upper_floors", []) if os.path.exists(os.path.join(ROOT, u["file"]))]
+HERE_L = os.path.dirname(LAYOUT)                 # floors above sit next to the layout file
+upper = [{"file": u["file"], "layout": load(os.path.join(HERE_L, u["file"]))}
+         for u in L["meta"].get("upper_floors", []) if os.path.exists(os.path.join(HERE_L, u["file"]))]
 svg = open(SVG_PATH, encoding="utf-8").read() if os.path.exists(SVG_PATH) else ""
 for marker, value in (("/*__LAYOUT__*/null", L), ("/*__UPPER__*/[]", upper), ('/*__SVG__*/""', svg)):
     assert html.count(marker) == 1, marker

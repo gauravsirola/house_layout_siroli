@@ -2443,9 +2443,9 @@
      ],
      "c": [
       222,
-      223.5
+      235.5
      ],
-     "r": 30
+     "r": 24
     },
     {
      "shape": "rect",
@@ -2455,10 +2455,10 @@
       18
      ],
      "rect": [
-      248.641,
-      235.5,
-      264.641,
-      251.5
+      214,
+      193.5,
+      230,
+      209.5
      ],
      "only3d": true
     },
@@ -2470,10 +2470,10 @@
       18
      ],
      "rect": [
-      214.0,
-      255.5,
-      230.0,
-      271.5
+      248,
+      227.5,
+      264,
+      243.5
      ],
      "only3d": true
     },
@@ -2485,10 +2485,10 @@
       18
      ],
      "rect": [
-      179.359,
-      235.5,
-      195.359,
-      251.5
+      214,
+      261.5,
+      230,
+      277.5
      ],
      "only3d": true
     },
@@ -2500,59 +2500,29 @@
       18
      ],
      "rect": [
-      179.359,
-      195.5,
-      195.359,
-      211.5
-     ],
-     "only3d": true
-    },
-    {
-     "shape": "rect",
-     "fill": "#b9a888",
-     "z": [
-      0,
-      18
-     ],
-     "rect": [
-      214.0,
-      175.5,
-      230.0,
-      191.5
-     ],
-     "only3d": true
-    },
-    {
-     "shape": "rect",
-     "fill": "#b9a888",
-     "z": [
-      0,
-      18
-     ],
-     "rect": [
-      248.641,
-      195.5,
-      264.641,
-      211.5
+      180,
+      227.5,
+      196,
+      243.5
      ],
      "only3d": true
     }
    ],
    "labels": [
     {
-     "t": "TABLE ø5'-0\"",
+     "t": "TABLE ø4'-0\"",
      "at": [
       222,
-      221.5
+      233.5
      ],
      "size": 3,
      "weight": "bold"
     },
     {
-     "t": "round, 6 seats",
+     "t": "round, 4 seats",
      "at": [
       222,
-      226
+      238.0
      ],
      "size": 2.7
     }
@@ -2572,7 +2542,7 @@
      ],
      "pts": [
       [
-       288,
+       267.0,
        157.5
       ],
       [
@@ -2592,7 +2562,7 @@
        193.5
       ],
       [
-       288,
+       267.0,
        193.5
       ]
      ]
@@ -2601,7 +2571,7 @@
      "shape": "path",
      "stroke": "#8a826f",
      "sw": 0.3,
-     "d": "M288,163.5 H402 V241.5"
+     "d": "M267,163.5 H402 V241.5"
     },
     {
      "shape": "rect",
@@ -2611,7 +2581,7 @@
       32
      ],
      "rect": [
-      288,
+      267.0,
       157.5,
       408,
       163.5
@@ -2632,6 +2602,21 @@
       241.5
      ],
      "only3d": true
+    },
+    {
+     "shape": "line",
+     "stroke": "#a39a82",
+     "sw": 0.25,
+     "pts": [
+      [
+       288.0,
+       163.5
+      ],
+      [
+       288.0,
+       193.5
+      ]
+     ]
     },
     {
      "shape": "line",
@@ -2713,15 +2698,15 @@
     {
      "t": "L SOFA",
      "at": [
-      330,
+      319.5,
       178
      ],
      "size": 3
     },
     {
-     "t": "7'-0\" seat front",
+     "t": "8'-9\" seat front",
      "at": [
-      330,
+      319.5,
       189.5
      ],
      "size": 3,
@@ -2729,9 +2714,9 @@
      "color": "#3c7d77"
     },
     {
-     "t": "10'-0\" back on P7",
+     "t": "11'-9\" back on P7",
      "at": [
-      348,
+      337.5,
       160.5
      ],
      "size": 2.8,
@@ -3311,36 +3296,36 @@
    {
     "o": "v",
     "a": 157.5,
-    "b": 193.5,
+    "b": 211.5,
     "at": 222,
-    "label": "3'-0\"",
+    "label": "4'-6\" to MB-S / B2-S line",
     "style": "clear",
     "size": 3
    },
    {
     "o": "v",
-    "a": 253.5,
+    "a": 259.5,
     "b": 301.5,
     "at": 222,
-    "label": "4'-0\"",
+    "label": "3'-6\" to DL-S",
     "style": "clear",
     "size": 3
    },
    {
     "o": "h",
     "a": 156,
-    "b": 192,
-    "at": 223.5,
-    "label": "3'-0\"",
+    "b": 198,
+    "at": 235.5,
+    "label": "3'-6\" to KT-E",
     "style": "clear",
     "size": 3
    },
    {
     "o": "h",
-    "a": 252,
+    "a": 246,
     "b": 306,
-    "at": 223.5,
-    "label": "4'-6\" table to coffee table",
+    "at": 235.5,
+    "label": "5'-0\" table to coffee table",
     "style": "clear",
     "size": 2.8
    },
@@ -3366,7 +3351,7 @@
     "o": "v",
     "a": 157.5,
     "b": 193.5,
-    "at": 292.5,
+    "at": 271.5,
     "label": "3'-0\"",
     "style": "furn",
     "size": 2.8
@@ -3410,7 +3395,7 @@
    {
     "o": "h",
     "a": 372,
-    "b": 402,
+    "b": 408,
     "at": 238,
     "label": "3'-0\"",
     "style": "furn",
@@ -3622,21 +3607,21 @@
   ],
   "texts": [
    {
-    "t": "3'-6½\" pooja to table",
+    "t": "3'-2\" pooja to table",
     "at": [
-     198.293,
-     270.1555
+     198.672,
+     272.99
     ],
     "size": 2.7,
     "weight": "bold",
     "color": "#3c7d77",
-    "rot": -65.556
+    "rot": -60.945
    },
    {
-    "t": "chairs ø9'-0\"",
+    "t": "chairs ø8'-0\"",
     "at": [
      240,
-     274.5
+     280.5
     ],
     "size": 2.7
    },
@@ -3904,8 +3889,8 @@
       289.5
      ],
      [
-      209.5859,
-      250.811
+      210.3446,
+      256.4798
      ]
     ],
     "style": "clear"
@@ -3940,9 +3925,9 @@
    {
     "c": [
      222,
-     223.5
+     235.5
     ],
-    "r": 54,
+    "r": 48,
     "stroke": "#888",
     "sw": 0.25,
     "dash": "1.5,1"
@@ -3972,11 +3957,11 @@
    ],
    [
     "Living",
-    "10'-0\" × 12'-0\" (SE) · L sofa 10'-0\" × 7'-0\", 6-7 seats · TV unit 4'-6\""
+    "10'-0\" × 12'-0\" (SE) · L sofa 11'-9\" × 7'-0\", 7-8 seats · TV unit 4'-6\""
    ],
    [
     "Dining",
-    "11'-0\" × 12'-0\" (SW) · round table ø5'-0\", 6 seats, 3'-0\" from P4 and P6"
+    "11'-0\" × 12'-0\" (SW) · round table ø4'-0\", 4 seats · 3'-6\" to DL-S (Wall A) and KT-E (P6) · 4'-6\" to the MB-S / B2-S line at O1"
    ],
    [
     "Pooja",
@@ -4040,7 +4025,7 @@
    "Ceiling 11'-0\" clear (given); 5\" slab assumed, so floor to floor 11'-5\".",
    "Doors 7'-0\" high. Window heads 7'-0\"; sills 3'-0\", kitchen 3'-6\" (above the counter).",
    "Exhausts E1, E2 (2'-0\" wide) and E3 (1'-6\"): 1'-6\" high at a 5'-6\" sill.",
-   "Table ø5'-0\" (6 seats) and chair zone ø9'-0\" as drawn on the image.",
+   "Table ø4'-0\" (the image showed ø5'-0\"), 4 seats; chair zone ø8'-0\" with chairs pulled out 2'-0\".",
    "King beds 6'-0\" × 6'-9\" incl. a 6\" headboard (the image showed 6'-6\" × 5'-0\").",
    "Terrace access: walkway + canopy slabs 5\" at +11'-0\" on S2, S3, S4 and Wall A, with one 9\" × 9\" column C1 at the entry corner; 8'-6\" headroom over L1.",
    "Sheds: the 5\" roof slab carried out as a cantilever, top level with the terrace, with the terrace parapet on its edge; slab and edge beam to be sized by the structural engineer.",

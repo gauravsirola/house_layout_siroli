@@ -240,7 +240,8 @@ for s in L["legend"]["assumptions"]:
 
 y += 30
 t(X0, y, f"Generated from {os.path.basename(LAYOUT)} · companion to "
-         f"{os.environ.get('PLAN_SVG', '2bhk_plan_layout.svg')} and house3d.html", 11, fill="#888")
+         f"{os.path.basename(os.environ.get('PLAN_SVG', '2bhk_plan_layout.svg'))} and "
+         f"{os.environ.get('HTML_3D', 'house3d.html')}", 11, fill="#888")
 H = y + 24
 
 svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
