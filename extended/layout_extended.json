@@ -2273,9 +2273,9 @@
      "sw": 0.3,
      "rect": [
       12.0,
-      235.01,
+      224,
       30.0,
-      258.99
+      247.98
      ]
     },
     {
@@ -2284,20 +2284,12 @@
      "sw": 0.3,
      "c": [
       21.0,
-      252.0
+      240.99
      ],
      "r": 2
     }
    ],
    "labels": [
-    {
-     "t": "sink",
-     "at": [
-      21,
-      241
-     ],
-     "size": 2.6
-    },
     {
      "t": "K1 · SINK COUNTER",
      "at": [
@@ -2316,6 +2308,32 @@
      ],
      "size": 2.5,
      "rot": -90
+    },
+    {
+     "t": "SINK",
+     "at": [
+      21.0,
+      228.2
+     ],
+     "size": 2.4,
+     "weight": "bold"
+    },
+    {
+     "t": "2'-0\" × 1'-6\"",
+     "at": [
+      21.0,
+      231.6
+     ],
+     "size": 1.9
+    },
+    {
+     "t": "9\" deep",
+     "at": [
+      21.0,
+      234.6
+     ],
+     "size": 1.7,
+     "color": "#555"
     }
    ]
   },
@@ -2553,7 +2571,7 @@
      ],
      "pts": [
       [
-       286,
+       296,
        157.5
       ],
       [
@@ -2562,27 +2580,19 @@
       ],
       [
        408,
-       233.5
+       245.5
       ],
       [
-       376,
-       233.5
+       374,
+       245.5
       ],
       [
-       376,
-       189.5
+       374,
+       191.5
       ],
       [
-       318,
-       189.5
-      ],
-      [
-       318,
-       233.5
-      ],
-      [
-       286,
-       233.5
+       296,
+       191.5
       ]
      ]
     },
@@ -2590,7 +2600,7 @@
      "fill": "#cfc4a6",
      "shape": "rect",
      "rect": [
-      286,
+      296,
       157.5,
       408,
       164.5
@@ -2605,25 +2615,10 @@
      "fill": "#cfc4a6",
      "shape": "rect",
      "rect": [
-      286,
-      164.5,
-      293,
-      227.5
-     ],
-     "z": [
-      17,
-      33
-     ],
-     "only3d": true
-    },
-    {
-     "fill": "#cfc4a6",
-     "shape": "rect",
-     "rect": [
       401,
       164.5,
       408,
-      227.5
+      239.5
      ],
      "z": [
       17,
@@ -2635,7 +2630,7 @@
      "stroke": "#a39a82",
      "sw": 0.25,
      "shape": "path",
-     "d": "M286,164.5 H408 M293,164.5 V227.5 M401,164.5 V227.5 M286,227.5 H318 M376,227.5 H408"
+     "d": "M302,164.5 H401 V239.5 H374 M302,157.5 V191.5"
     },
     {
      "stroke": "#a39a82",
@@ -2643,12 +2638,12 @@
      "shape": "line",
      "pts": [
       [
-       318,
+       326,
        164.5
       ],
       [
-       318,
-       189.5
+       326,
+       191.5
       ]
      ]
     },
@@ -2658,12 +2653,12 @@
      "shape": "line",
      "pts": [
       [
-       347.0,
+       350,
        164.5
       ],
       [
-       347.0,
-       189.5
+       350,
+       191.5
       ]
      ]
     },
@@ -2673,12 +2668,12 @@
      "shape": "line",
      "pts": [
       [
-       376,
+       374,
        164.5
       ],
       [
-       376,
-       189.5
+       374,
+       191.5
       ]
      ]
     },
@@ -2688,69 +2683,43 @@
      "shape": "line",
      "pts": [
       [
-       293,
-       208.5
-      ],
-      [
-       318,
-       208.5
-      ]
-     ]
-    },
-    {
-     "stroke": "#a39a82",
-     "sw": 0.25,
-     "shape": "line",
-     "pts": [
-      [
-       376,
-       208.5
+       374,
+       215.5
       ],
       [
        401,
-       208.5
+       215.5
       ]
      ]
     }
    ],
    "labels": [
     {
-     "t": "U SOFA · 8 seats",
+     "t": "L SOFA CUM BED · 4 + 2 seats",
      "at": [
-      347.0,
-      173.5
+      335.0,
+      174.5
      ],
-     "size": 3,
+     "size": 2.8,
      "weight": "bold"
     },
     {
-     "t": "10'-2\" back on P7",
+     "t": "9'-4\" back on P7, pull-out bed",
      "at": [
-      347.0,
+      352.0,
       162.1
      ],
-     "size": 2.6,
+     "size": 2.5,
      "weight": "bold",
      "color": "#333"
     },
     {
-     "t": "6'-4\"",
-     "at": [
-      289.6,
-      195.5
-     ],
-     "size": 2.5,
-     "weight": "bold",
-     "color": "#333",
-     "rot": -90
-    },
-    {
-     "t": "6'-4\"",
+     "t": "7'-4\" on Wall B",
      "at": [
       404.6,
-      195.5
+      218.5
      ],
-     "size": 2.5,
+     "size": 2.4,
      "weight": "bold",
      "color": "#333",
      "rot": -90
@@ -2764,50 +2733,36 @@
      "fill": "#ddd3b8",
      "stroke": "#8a826f",
      "sw": 0.4,
-     "shape": "circle",
-     "c": [
-      347.0,
-      241.09
+     "shape": "rect",
+     "rect": [
+      310.63,
+      215.5,
+      350,
+      237.15
      ],
-     "r": 11.02,
      "z": [
       0,
-      16.54
-     ]
-    },
-    {
-     "fill": "#ddd3b8",
-     "stroke": "#8a826f",
-     "sw": 0.4,
-     "shape": "circle",
-     "c": [
-      347.0,
-      227.08
-     ],
-     "r": 13.58,
-     "z": [
-      0,
-      18.11
+      17.72
      ]
     }
    ],
    "labels": [
     {
-     "t": "CENTRE TABLES",
+     "t": "COFFEE TABLE",
      "at": [
-      347.0,
-      226.58499999999998
+      330.315,
+      225.325
      ],
-     "size": 2.1,
+     "size": 2.6,
      "weight": "bold"
     },
     {
-     "t": "ø2'-3\" + ø1'-10\"",
+     "t": "3'-3½\" × 1'-9½\"",
      "at": [
-      347.0,
-      229.885
+      330.315,
+      229.325
      ],
-     "size": 2.0
+     "size": 2.3
     }
    ]
   },
@@ -2933,6 +2888,60 @@
       166.5
      ],
      "size": 3
+    }
+   ]
+  },
+  {
+   "id": "dishwasher",
+   "parts": [
+    {
+     "shape": "rect",
+     "fill": "#f6f6f4",
+     "stroke": "#555",
+     "sw": 0.35,
+     "rect": [
+      9,
+      249.48,
+      32.54,
+      273.02
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "t": "DW",
+     "at": [
+      20.77,
+      260.25
+     ],
+     "size": 2.6,
+     "weight": "bold"
+    },
+    {
+     "t": "1'-11½\" × 1'-11½\"",
+     "at": [
+      20.77,
+      263.85
+     ],
+     "size": 1.9
+    },
+    {
+     "t": "under the counter,",
+     "at": [
+      20.77,
+      266.65
+     ],
+     "size": 1.6,
+     "color": "#777"
+    },
+    {
+     "t": "floor recessed 1½\"",
+     "at": [
+      20.77,
+      269.05
+     ],
+     "size": 1.6,
+     "color": "#777"
     }
    ]
   },
@@ -3508,54 +3517,54 @@
    {
     "o": "v",
     "a": 157.5,
-    "b": 189.5,
-    "at": 322,
-    "label": "2'-8\"",
+    "b": 191.5,
+    "at": 308,
+    "label": "2'-10\"",
     "style": "furn",
     "size": 2.8
    },
    {
     "o": "v",
-    "a": 189.5,
+    "a": 191.5,
     "b": 310.93,
-    "at": 330.42,
-    "label": "10'-1½\" sofa to TV",
+    "at": 307.63,
+    "label": "9'-11½\" sofa to TV",
     "style": "clear",
     "size": 2.8
    },
    {
     "o": "v",
-    "a": 252.11,
+    "a": 237.15,
     "b": 310.93,
-    "at": 353.0,
-    "label": "4'-11\" table to TV",
+    "at": 316.63,
+    "label": "6'-2\" table to TV",
     "style": "clear",
     "size": 2.8
    },
    {
     "o": "v",
-    "a": 189.5,
-    "b": 213.5,
-    "at": 347.0,
+    "a": 191.5,
+    "b": 215.5,
+    "at": 330.315,
     "label": "2'-0\"",
     "style": "clear",
     "size": 2.8
    },
    {
     "o": "h",
-    "a": 360.58,
-    "b": 376,
-    "at": 227.08499999999998,
-    "label": "1'-3½\"",
+    "a": 350,
+    "b": 374,
+    "at": 226.325,
+    "label": "2'-0\"",
     "style": "clear",
     "size": 2.8
    },
    {
     "o": "h",
-    "a": 376,
+    "a": 374,
     "b": 408,
-    "at": 237.5,
-    "label": "2'-8\"",
+    "at": 233.5,
+    "label": "2'-10\"",
     "style": "furn",
     "size": 2.8
    },
@@ -3788,15 +3797,6 @@
     "label": "0'-6\"",
     "style": "clear",
     "size": 2.2
-   },
-   {
-    "o": "v",
-    "a": 233.5,
-    "b": 310.93,
-    "at": 302.0,
-    "label": "6'-5½\" sofa to TV unit",
-    "style": "clear",
-    "size": 2.6
    },
    {
     "o": "v",
@@ -4040,7 +4040,7 @@
     "t": "wall cabinets above",
     "at": [
      15.5,
-     228.50590551181102
+     287.26
     ],
     "size": 2.0,
     "color": "#777",
@@ -4078,15 +4078,15 @@
     "rot": -59.688
    },
    {
-    "t": "2'-7½\" table to sofa",
+    "t": "4'-11\" table to sofa",
     "at": [
-     271.198,
-     234.438
+     274.397,
+     208.007
     ],
     "size": 2.7,
     "weight": "bold",
     "color": "#3c7d77",
-    "rot": -12.426
+    "rot": -38.558
    }
   ],
   "lines": [
@@ -4275,12 +4275,12 @@
    {
     "pts": [
      [
-      255.321,
-      240.26
+      249.677,
+      228.424
      ],
      [
-      286,
-      233.5
+      296,
+      191.5
      ]
     ],
     "style": "clear"
@@ -4334,7 +4334,7 @@
    ],
    [
     "Living",
-    "10'-0\" × 14'-0\" (SE) · U sofa 10'-2\" × 6'-4\", 8 seats · two round nesting centre tables, 2'-0\" from the back seats · TV unit 4'-11\" with a 65\" TV on the wall, 1'-3½\" clear of the main door"
+    "10'-0\" × 14'-0\" (SE) · L sofa cum bed 9'-4\" × 7'-4\", 4 + 2 seats, pull-out bed in the long side · coffee table 2'-0\" from both sofa fronts · TV unit 4'-11\" with a 65\" TV on the wall, 1'-3½\" clear of the main door"
    ],
    [
     "Dining",
@@ -4346,7 +4346,7 @@
    ],
    [
     "Kitchen",
-    "L, 124 sq ft · K1 sink on Wall D, K2 4-burner hob between the corner and W1 under a 90 cm chimney, wall cabinets over both counters · fridge 3'-0\" wide in the P4 / P5 corner, back on MB-S · O2 5'-9\" to dining, P6 8'-3\" screens the hob"
+    "L, 124 sq ft · K1 on Wall D: sink 2'-0\" × 1'-6\" (9\" deep) in the corner by P8, the dishwasher right after it, K2 4-burner hob and 90 cm chimney centred on W1, wall cabinets over K1 and K2 up to W1 · fridge 3'-0\" wide in the P4 / P5 corner, back on MB-S · O2 5'-9\" to dining, P6 8'-3\" screens the hob"
    ],
    [
     "Master",
@@ -4401,7 +4401,7 @@
   "assumptions": [
    "Extended option: the house is 2'-0\" deeper (27'-10½\"). The kitchen and the dining + living room take it; bedrooms, baths and lobby are unchanged. Wall A with all on it, the dining table and the stair block sit 2'-0\" further south.",
    "Attached bath: WC on P4 beside the shower, basin on P8. Common bath 7'-9\" (P3 3\" into the lobby, which is 3'-10½\"), WC 8\" clear of the basin; bedroom doors D1, D2 unchanged, 3'-6\" wide.",
-   "Kitchen: hob and 90 cm chimney centred on W1, the chimney 2'-2\" above the hob; its duct goes straight out through a board fitted in W1's upper part (glass stays below it). Wall cabinets assumed, 1'-1\" deep, from 4'-6\" to 7'-0\", over K1 and over K2 up to W1.",
+   "Kitchen: hob and 90 cm chimney centred on W1, the chimney 2'-2\" above the hob; its duct goes straight out through a board fitted in W1's upper part (glass stays below it). Sink in K1's corner by P8; right after it the dishwasher (free-standing, 85 cm high) under the counter top, standing in a 1½\" (4 cm) recess in the floor, as the 2'-10\" counter leaves 82.6 cm under its stone. Wall cabinets assumed, 1'-1\" deep, from 4'-6\" to 7'-0\", over K1 and over K2 up to W1.",
    "Ceiling 11'-0\" clear (given); 5\" slab assumed, so floor to floor 11'-5\".",
    "Doors 7'-0\" high; the main door MD 4'-0\" × 8'-0\". Window heads 7'-0\"; sills 3'-0\", kitchen 3'-6\" (above the counter).",
    "Exhausts E2 (2'-0\" wide) and E3 (1'-6\"): 1'-6\" high at a 5'-6\" sill. E1 10\" × 10\" at a 7'-4\" sill, top 8'-2\", about 4\" under the mid landing outside.",
@@ -5143,6 +5143,14 @@
   ],
   "parapet_note": "It steps in to Wall D over the stair well. Once the 1st floor is built these are left out: its balcony and back-terrace walls stand on the same shed edges instead."
  },
+ "counter_gaps": {
+  "k1_sink_counter": [
+   [
+    249.48,
+    273.02
+   ]
+  ]
+ },
  "fixtures3d": [
   {
    "product": "stove_4",
@@ -5182,12 +5190,24 @@
    "piece": "sink",
    "rect": [
     12.0,
-    235.01,
+    224,
     30.0,
-    258.99
+    247.98
    ],
    "back": "W",
    "z0": 34
+  },
+  {
+   "product": "dw_fx14",
+   "piece": "dishwasher",
+   "rect": [
+    9,
+    249.48,
+    32.54,
+    273.02
+   ],
+   "back": "W",
+   "z0": -1.5
   }
  ],
  "cabinets3d": [

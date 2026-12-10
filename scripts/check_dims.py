@@ -262,10 +262,10 @@ for f in L["furniture"]:
             dia = sorted(2 * c["r"] for c in circ)[-len(ls):]
             (ok if len(ls) <= len(circ) and all(abs(a - b) <= TOL for a, b in zip(sorted(ls), dia)) else fail)(
                 f"{f['id']}: '{t['t']}' vs " + " + ".join(f"ø{fi(v)}" for v in reversed(dia)))
-        elif len(ls) == 2 and "×" in t["t"] and rects:
-            r = rects[0]["rect"]; size = sorted([r[2] - r[0], r[3] - r[1]])
-            (ok if all(abs(a - b) <= TOL for a, b in zip(sorted(ls), size)) else fail)(
-                f"{f['id']}: '{t['t']}' vs {fi(r[2] - r[0])} × {fi(r[3] - r[1])}")
+        elif len(ls) == 2 and "×" in t["t"] and rects:  # the piece itself, or a part drawn in it (a sink in its counter)
+            fits = lambda r: all(abs(a - b) <= TOL for a, b in zip(sorted(ls), sorted([r[2] - r[0], r[3] - r[1]])))
+            r = next((p["rect"] for p in rects if fits(p["rect"])), rects[0]["rect"])
+            (ok if fits(r) else fail)(f"{f['id']}: '{t['t']}' vs {fi(r[2] - r[0])} × {fi(r[3] - r[1])}")
 
 print(f"\n{'ALL NUMBERS ADD UP' if not bad else str(len(bad)) + ' PROBLEM(S)'}")
 sys.exit(1 if bad else 0)

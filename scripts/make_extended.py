@@ -342,10 +342,16 @@ def bath_changes(L, pre):
             d["a"] += D; d["label"] = fi(d["b"] - d["a"])
 
 
+DW_RECESS = 1.5                                    # dishwasher floor recess: 85 cm unit under the 82.6 cm clear of the counter
+
+
 def kitchen_fixtures(L):
     """Hob (4-burner) on the Wall A counter K2 and the 90 cm chimney over it, both centred on window W1, so the chimney's
-    duct goes straight out through a board in the window's upper part; the sink (24 x 18 in) stays on the Wall D
-    counter K1. Wall cabinets assumed over K1 and over K2 up to W1.
+    duct goes straight out through a board in the window's upper part. On the Wall D counter K1: the sink (24 x 18 in)
+    pushed into the corner by P8 (the attached bath's wall), and the dishwasher (free-standing, 85 cm) in a gap right
+    where the sink's base unit ends, under the counter top: it stands in a 1½" recess in the floor (85 cm tall, 82.6 cm
+    clear under the stone).
+    Wall cabinets assumed over K1 and over K2 up to W1.
     The plan's hob and sink symbols move to match; the products themselves are placed in 3D by furnish3d.py."""
     import json as _json
     cat = _json.load(open(os.path.join(ROOT, "scripts", "amazon_catalog.json"), encoding="utf-8"))["products"]
@@ -365,8 +371,25 @@ def kitchen_fixtures(L):
     chim = [mid - chw / 2, wall_a - chd, mid + chw / 2, wall_a]
     chim_z = round(top + inch("stove_4", "H") + 26)                # 2'-2" above the hob
     kw, kd = inch("sink_24", "W"), inch("sink_24", "D")            # 24" along the counter, 18" across it
-    sk_old = k1["parts"][1]["rect"]; sc = ((c1[0] + c1[2]) / 2, (sk_old[1] + sk_old[3]) / 2)
-    sink = [sc[0] - kd / 2, sc[1] - kw / 2, sc[0] + kd / 2, sc[1] + kw / 2]
+    corner = c2[1]                                                 # where K2's run starts: the corner square
+    dww, dwd = inch("dw_fx14", "W"), inch("dw_fx14", "D")
+    x_mid = (c1[0] + c1[2]) / 2                                    # sink pushed into K1's corner by P8 (the attached bath's wall),
+    sink = [x_mid - kd / 2, c1[1] + 2, x_mid + kd / 2, c1[1] + 2 + kw]   # its bowl 2" off P8
+    sc = (x_mid, (sink[1] + sink[3]) / 2)
+    dw = [c1[0], sink[3] + 1.5, c1[0] + dwd, sink[3] + 1.5 + dww] # the dishwasher right where the sink's base unit ends
+    dw = [round(v, 2) for v in dw]
+    L["furniture"].append({"id": "dishwasher", "parts": [{"shape": "rect", "fill": "#f6f6f4", "stroke": "#555", "sw": 0.35, "rect": dw}],
+                           "labels": [{"t": "DW", "at": [(dw[0] + dw[2]) / 2, (dw[1] + dw[3]) / 2 - 1], "size": 2.6, "weight": "bold"},
+                                      {"t": f"{fi(dww)} × {fi(dwd)}", "at": [(dw[0] + dw[2]) / 2, (dw[1] + dw[3]) / 2 + 2.6], "size": 1.9},
+                                      {"t": "under the counter,", "at": [(dw[0] + dw[2]) / 2, (dw[1] + dw[3]) / 2 + 5.4], "size": 1.6, "color": "#777"},
+                                      {"t": "floor recessed 1½\"", "at": [(dw[0] + dw[2]) / 2, (dw[1] + dw[3]) / 2 + 7.8], "size": 1.6, "color": "#777"}]})
+    L["counter_gaps"] = {"k1_sink_counter": [[dw[1], dw[3]]]}
+    kh = cat["sink_24"]["cm"]["H"] / 2.54                         # the sink labelled with its size and bowl depth
+    k1["labels"] = [t for t in k1["labels"] if t["t"] != "sink"] + [
+        {"t": "SINK", "at": [round(sc[0], 2), round(sink[1] + 4.2, 2)], "size": 2.4, "weight": "bold"},
+        {"t": f"{fi(kw)} × {fi(kd)}", "at": [round(sc[0], 2), round(sink[1] + 7.6, 2)], "size": 1.9},
+        {"t": f"{round(kh)}\" deep", "at": [round(sc[0], 2), round(sink[1] + 10.6, 2)], "size": 1.7, "color": "#555"}]
+    k1["parts"][2]["c"] = [round(sc[0], 2), round(sink[3] - 5, 2)]
     # plan: 4 burners on the new hob, the sink at its product size; both 2D only (the products are drawn in 3D)
     k2["parts"] = [k2["parts"][0]] + [{"shape": "circle", "stroke": "#555", "sw": 0.35, "c": [round(mid + dx, 2), round(cy + dy, 2)], "r": 3.6}
                                       for dx in (-5.6, 5.6) for dy in (-4.6, 4.6)] + \
@@ -383,6 +406,7 @@ def kitchen_fixtures(L):
         {"product": "chimney_90", "piece": "chimney", "rect": [round(v, 2) for v in chim], "back": "S", "z0": chim_z,
          "duct": {"wall": wall_t, "win": [w1[0], w1[1], w1o["sill"], w1o["sill"] + w1o["height"]]}},
         {"product": "sink_24", "piece": "sink", "rect": [round(v, 2) for v in sink], "back": "W", "z0": top},
+        {"product": "dw_fx14", "piece": "dishwasher", "rect": dw, "back": "W", "z0": -DW_RECESS},
     ]
     cab_d, cab_z = 13, [54, 84]                                    # 1'-1" deep, 4'-6" to 7'-0"
     cabs = [{"rect": [c1[0], c1[1], c1[0] + cab_d, wall_a], "back": "W", "z": cab_z},
@@ -393,7 +417,7 @@ def kitchen_fixtures(L):
         x1, y1, x2, y2 = r
         A["lines"] += [{"pts": [[x1, y1], [x2, y1]], "style": "upper"}, {"pts": [[x2, y1], [x2, y2]], "style": "upper"},
                        {"pts": [[x2, y2], [x1, y2]], "style": "upper"}, {"pts": [[x1, y2], [x1, y1]], "style": "upper"}]
-    A["texts"] += [{"t": "wall cabinets above", "at": [c1[0] + cab_d / 2, (c1[1] + sink[1]) / 2], "size": 2.0, "color": "#777", "rot": -90},
+    A["texts"] += [{"t": "wall cabinets above", "at": [c1[0] + cab_d / 2, (dw[3] + corner) / 2], "size": 2.0, "color": "#777", "rot": -90},
                    {"t": "90 cm chimney above, duct out through W1", "at": [round(mid, 2), round(wall_a - 3, 2)], "size": 1.7, "color": "#777"}]
     return mid, chim_z
 
@@ -404,9 +428,9 @@ def legend_products(L, pp):
     w, d = pp["sofa"]; b = pp["beds"]; fr = pp["fridge"]
     S = dict(L["legend"]["summary"])
     if "Living" in S:
-        set_summary(L, "Living", f"10'-0\" × 14'-0\" (SE) · U sofa {fi(w)} × {fi(d)}, 8 seats · two round nesting centre tables, "
-                                 f"2'-0\" from the back seats · TV unit 4'-11\" with a 65\" TV on the wall, {fi(pp['md'] - pp['tv'])} "
-                                 "clear of the main door")
+        set_summary(L, "Living", f"10'-0\" × 14'-0\" (SE) · L sofa cum bed {fi(w)} × {fi(d)}, 4 + 2 seats, pull-out bed in the "
+                                 f"long side · coffee table 2'-0\" from both sofa fronts · TV unit 4'-11\" with a 65\" TV on the wall, "
+                                 f"{fi(pp['md'] - pp['tv'])} clear of the main door")
     if "Dining" in S:
         set_summary(L, "Dining", f"11'-0\" × 14'-0\" (SW) · round sheesham table ø{fi(pp['table'])}, 6 chairs nest under it · "
                                  f"{fi(pp['dl'])} to DL-S (Wall A), 3'-6\" to KT-E (P6) · 5'-0\" to the MB-S / B2-S line at O1 · "
@@ -503,48 +527,70 @@ def products_on_plan(L):
     for d in dims:
         if d["o"] == "h" and d["a"] == old[2] and d["b"] == md_w:
             d["a"] = ur[2]; d["label"] = fi(d["b"] - d["a"])
-    # the U sofa
+    # the sofa: a U, or an L with seats on both sides (here an L sofa cum bed, 4 + 2)
     s = M["l_sofa"][0]; x1, y1, x2, y2 = s["rect"]; D = s["depth"]; cx = (x1 + x2) / 2; SF = F["l_sofa"]
     base = SF["parts"][0]; back_style = {"fill": "#cfc4a6"}; seam = {"stroke": "#a39a82", "sw": 0.25}
-    al = (y2 - 6 - y1 - D) / 2
-    SF["parts"] = [dict(base, pts=[[x1, y1], [x2, y1], [x2, y2], [x2 - D, y2], [x2 - D, y1 + D], [x1 + D, y1 + D], [x1 + D, y2], [x1, y2]])]
-    SF["parts"] += [dict(back_style, shape="rect", rect=r, z=[17, round(s["h"], 2)], only3d=True)
-                    for r in ([x1, y1, x2, y1 + 7], [x1, y1 + 7, x1 + 7, y2 - 6], [x2 - 7, y1 + 7, x2, y2 - 6])]
-    SF["parts"] += [dict(seam, shape="path", d=f"M{x1},{y1 + 7} H{x2} M{x1 + 7},{y1 + 7} V{y2 - 6} M{x2 - 7},{y1 + 7} V{y2 - 6} "
-                                             f"M{x1},{y2 - 6} H{x1 + D} M{x2 - D},{y2 - 6} H{x2}")]
-    SF["parts"] += [dict(seam, shape="line", pts=p) for p in
-                    ([[x1 + D, y1 + 7], [x1 + D, y1 + D]], [[cx, y1 + 7], [cx, y1 + D]], [[x2 - D, y1 + 7], [x2 - D, y1 + D]],
-                     [[x1 + 7, y1 + D + al], [x1 + D, y1 + D + al]], [[x2 - D, y1 + D + al], [x2 - 7, y1 + D + al]])]
-    SF["labels"] = [{"t": "U SOFA · 8 seats", "at": [cx, y1 + 16], "size": 3, "weight": "bold"},
-                    {"t": f"{fi(x2 - x1)} back on P7", "at": [cx, y1 + 4.6], "size": 2.6, "weight": "bold", "color": "#333"},
-                    {"t": f"{fi(y2 - y1)}", "at": [x1 + 3.6, (y1 + y2) / 2], "size": 2.5, "weight": "bold", "color": "#333", "rot": -90},
-                    {"t": f"{fi(y2 - y1)}", "at": [x2 - 3.4, (y1 + y2) / 2], "size": 2.5, "weight": "bold", "color": "#333", "rot": -90}]
-    # round nesting centre tables in the U
-    tabs = sorted(M["coffee_table"], key=lambda m: -(m["rect"][2] - m["rect"][0]))
-    (b1, b2) = [m["rect"] for m in tabs]
-    rb, rs = (b1[2] - b1[0]) / 2, (b2[2] - b2[0]) / 2; cb = [(b1[0] + b1[2]) / 2, (b1[1] + b1[3]) / 2]; cs = [(b2[0] + b2[2]) / 2, (b2[1] + b2[3]) / 2]
-    CT = F["coffee_table"]; cst = style(CT)
-    CT["parts"] = [dict(cst, shape="circle", c=[round(v, 2) for v in cs], r=round(rs, 2), z=[0, round(tabs[1]["h"], 2)]),
-                   dict(cst, shape="circle", c=[round(v, 2) for v in cb], r=round(rb, 2), z=[0, round(tabs[0]["h"], 2)])]
-    CT["labels"] = [{"t": "CENTRE TABLES", "at": [cb[0], cb[1] - 0.5], "size": 2.1, "weight": "bold"},
-                    {"t": f"ø{fi(2 * rb)} + ø{fi(2 * rs)}", "at": [cb[0], cb[1] + 2.8], "size": 2.0}]
+    U = s["type"] == "sofa_u"
+    if U:
+        al = (y2 - 6 - y1 - D) / 2
+        SF["parts"] = [dict(base, pts=[[x1, y1], [x2, y1], [x2, y2], [x2 - D, y2], [x2 - D, y1 + D], [x1 + D, y1 + D], [x1 + D, y2], [x1, y2]])]
+        SF["parts"] += [dict(back_style, shape="rect", rect=r, z=[17, round(s["h"], 2)], only3d=True)
+                        for r in ([x1, y1, x2, y1 + 7], [x1, y1 + 7, x1 + 7, y2 - 6], [x2 - 7, y1 + 7, x2, y2 - 6])]
+        SF["parts"] += [dict(seam, shape="path", d=f"M{x1},{y1 + 7} H{x2} M{x1 + 7},{y1 + 7} V{y2 - 6} M{x2 - 7},{y1 + 7} V{y2 - 6} "
+                                                 f"M{x1},{y2 - 6} H{x1 + D} M{x2 - D},{y2 - 6} H{x2}")]
+        SF["parts"] += [dict(seam, shape="line", pts=p) for p in
+                        ([[x1 + D, y1 + 7], [x1 + D, y1 + D]], [[cx, y1 + 7], [cx, y1 + D]], [[x2 - D, y1 + 7], [x2 - D, y1 + D]],
+                         [[x1 + 7, y1 + D + al], [x1 + D, y1 + D + al]], [[x2 - D, y1 + D + al], [x2 - 7, y1 + D + al]])]
+        SF["labels"] = [{"t": "U SOFA · 8 seats", "at": [cx, y1 + 16], "size": 3, "weight": "bold"},
+                        {"t": f"{fi(x2 - x1)} back on P7", "at": [cx, y1 + 4.6], "size": 2.6, "weight": "bold", "color": "#333"},
+                        {"t": f"{fi(y2 - y1)}", "at": [x1 + 3.6, (y1 + y2) / 2], "size": 2.5, "weight": "bold", "color": "#333", "rot": -90},
+                        {"t": f"{fi(y2 - y1)}", "at": [x2 - 3.4, (y1 + y2) / 2], "size": 2.5, "weight": "bold", "color": "#333", "rot": -90}]
+    else:                                          # L: long side on P7 (arm at its west end), short side down Wall B (arm at its end)
+        arm, sw_ = s.get("arm", 6), s.get("seat_w", 24)
+        SF["parts"] = [dict(base, pts=[[x1, y1], [x2, y1], [x2, y2], [x2 - D, y2], [x2 - D, y1 + D], [x1, y1 + D]])]
+        SF["parts"] += [dict(back_style, shape="rect", rect=r, z=[17, round(s["h"], 2)], only3d=True)
+                        for r in ([x1, y1, x2, y1 + 7], [x2 - 7, y1 + 7, x2, y2 - arm])]
+        SF["parts"] += [dict(seam, shape="path", d=f"M{x1 + arm},{y1 + 7} H{x2 - 7} V{y2 - arm} H{x2 - D} M{x1 + arm},{y1} V{y1 + D}")]
+        n_long = round((x2 - D - x1 - arm) / sw_)
+        SF["parts"] += [dict(seam, shape="line", pts=[[x1 + arm + k * sw_, y1 + 7], [x1 + arm + k * sw_, y1 + D]]) for k in range(1, n_long + 1)]
+        n_short = round((y2 - arm - y1 - D) / sw_)
+        SF["parts"] += [dict(seam, shape="line", pts=[[x2 - D, y1 + D + k * sw_], [x2 - 7, y1 + D + k * sw_]]) for k in range(1, n_short)]
+        SF["labels"] = [{"t": f"L SOFA CUM BED · {n_long + 1} + {n_short} seats", "at": [(x1 + x2 - D) / 2, y1 + 17], "size": 2.8, "weight": "bold"},
+                        {"t": f"{fi(x2 - x1)} back on P7, pull-out bed", "at": [(x1 + x2) / 2, y1 + 4.6], "size": 2.5, "weight": "bold", "color": "#333"},
+                        {"t": f"{fi(y2 - y1)} on Wall B", "at": [x2 - 3.4, (y1 + D + y2) / 2], "size": 2.4, "weight": "bold", "color": "#333", "rot": -90}]
     keep = []
+    if U:                                          # round nesting centre tables in the U
+        tabs = sorted(M["coffee_table"], key=lambda m: -(m["rect"][2] - m["rect"][0]))
+        (b1, b2) = [m["rect"] for m in tabs]
+        rb, rs = (b1[2] - b1[0]) / 2, (b2[2] - b2[0]) / 2; cb = [(b1[0] + b1[2]) / 2, (b1[1] + b1[3]) / 2]; cs = [(b2[0] + b2[2]) / 2, (b2[1] + b2[3]) / 2]
+        CT = F["coffee_table"]; cst = style(CT)
+        CT["parts"] = [dict(cst, shape="circle", c=[round(v, 2) for v in cs], r=round(rs, 2), z=[0, round(tabs[1]["h"], 2)]),
+                       dict(cst, shape="circle", c=[round(v, 2) for v in cb], r=round(rb, 2), z=[0, round(tabs[0]["h"], 2)])]
+        CT["labels"] = [{"t": "CENTRE TABLES", "at": [cb[0], cb[1] - 0.5], "size": 2.1, "weight": "bold"},
+                        {"t": f"ø{fi(2 * rb)} + ø{fi(2 * rs)}", "at": [cb[0], cb[1] + 2.8], "size": 2.0}]
+        far, near_x = b2[3], b1[2]
+    else:                                          # the rectangular coffee table, 2'-0" from both sofa fronts
+        c = M["coffee_table"][0]["rect"]; CT = F["coffee_table"]
+        CT["parts"] = [style(CT, shape="rect", rect=[round(v, 2) for v in c], z=[0, round(M["coffee_table"][0]["h"], 2)])]
+        CT["labels"] = [{"t": "COFFEE TABLE", "at": [(c[0] + c[2]) / 2, (c[1] + c[3]) / 2 - 1], "size": 2.6, "weight": "bold"},
+                        {"t": f"{fi(c[2] - c[0])} × {fi(c[3] - c[1])}", "at": [(c[0] + c[2]) / 2, (c[1] + c[3]) / 2 + 3], "size": 2.3}]
+        b1 = c; cb = [(c[0] + c[2]) / 2, (c[1] + c[3]) / 2]; far, near_x = c[3], c[2]
     for d in dims:
-        if d["o"] == "v" and d["label"] == "2'-0\"" and d["at"] == 316:            # back seats to the centre table
+        if d["o"] == "v" and d["label"] == "2'-0\"" and d["at"] == 316:            # back seats to the table
             d.update(a=y1 + D, b=b1[1], at=cb[0])
-        elif d["o"] == "h" and d["label"] == "2'-0\"" and d["at"] == 222:          # centre table to the arm's seats
-            d.update(a=b1[2], b=x2 - D, at=cb[1], label=fi(x2 - D - b1[2]))
+        elif d["o"] == "h" and d["label"] == "2'-0\"" and d["at"] == 222:          # the table to the other side's seats
+            d.update(a=near_x, b=x2 - D, at=cb[1], label=fi(x2 - D - near_x))
         elif d["label"].endswith("table to TV"):
-            d.update(a=b2[3], b=ur[1], at=cb[0] + 6, label=f"{fi(ur[1] - b2[3])} table to TV")
+            d.update(a=far, b=ur[1], at=(cb[0] + 6) if U else (b1[0] + 6), label=f"{fi(ur[1] - far)} table to TV")
         elif d["label"].endswith("sofa to TV"):
             d.update(a=y1 + D, b=ur[1], at=b1[0] - 3, label=f"{fi(ur[1] - y1 - D)} sofa to TV")
-        keep.append(d)
-    keep.append({"o": "v", "a": y2, "b": ur[1], "at": x1 + D / 2, "label": f"{fi(ur[1] - y2)} sofa to TV unit", "style": "clear", "size": 2.6})
-    for d in keep:                                 # the sofa's own seat depths (were the L's 3'-0")
-        if d["o"] == "v" and d["a"] == 157.5 and d["b"] == 193.5:
-            d.update(b=y1 + D, at=x1 + D + 4, label=fi(D))
+        elif d["o"] == "v" and d["a"] == 157.5 and d["b"] == 193.5:                # the sofa's seat depths
+            d.update(b=y1 + D, at=(x1 + D + 4) if U else (x1 + arm + 6), label=fi(D))
         elif d["o"] == "h" and d["a"] == 372 and d["b"] == 408:
-            d.update(a=x2 - D, b=x2, at=y2 + 4, label=fi(D))
+            d.update(a=x2 - D, b=x2, at=(y2 + 4) if U else (y2 - arm - 6), label=fi(D))
+        keep.append(d)
+    if U:
+        keep.append({"o": "v", "a": y2, "b": ur[1], "at": x1 + D / 2, "label": f"{fi(ur[1] - y2)} sofa to TV unit", "style": "clear", "size": 2.6})
     A["dims"] = dims = keep
     # dining: the SONA table (ø4'-10"), still 3'-6" from KT-E and 5'-0" from the MB-S / B2-S line
     t = M["dining_table"][0]; tr = (t["rect"][2] - t["rect"][0]) / 2
@@ -577,7 +623,7 @@ def products_on_plan(L):
                   (ln["pts"][0] == [192, WALL_A_IN - 12] or ln["pts"][1] == [300.0, 238.5]))]
     A["texts"] = [tx for tx in A["texts"] if not ("pooja to table" in tx["t"] or "table to coffee table" in tx["t"])]
     diagonal(mr[2], mr[1], "mandir to table")
-    diagonal(x1, y2, "table to sofa")
+    diagonal(x1, y2 if U else y1 + D, "table to sofa")
     # bar unit beside the fridge, on P4 (MB-S), up to the lobby opening O1: base cabinet + glass shelves over it
     fr = F["fridge"]["parts"][0]["rect"]; o1 = [d for d in dims if d["label"].startswith("O1 ")]
     bx1, bx2 = fr[2] + 1.5, (o1[0]["a"] if o1 else 181.5) - 1.5
@@ -619,8 +665,10 @@ def summary_sub(L, subs):
 
 depth = yH(310.5)
 KITCHEN_NOTE = ("Kitchen: hob and 90 cm chimney centred on W1, the chimney 2'-2\" above the hob; its duct goes straight out "
-                "through a board fitted in W1's upper part (glass stays below it). Wall cabinets assumed, 1'-1\" deep, from "
-                "4'-6\" to 7'-0\", over K1 and over K2 up to W1.")
+                "through a board fitted in W1's upper part (glass stays below it). Sink in K1's corner by P8; right after it the "
+                "dishwasher (free-standing, 85 cm high) under the counter top, standing in a 1½\" (4 cm) recess in the floor, as "
+                "the 2'-10\" counter leaves 82.6 cm under its stone. "
+                "Wall cabinets assumed, 1'-1\" deep, from 4'-6\" to 7'-0\", over K1 and over K2 up to W1.")
 EXT_NOTE = (f"Extended option: the house is 2'-0\" deeper ({fi(depth)}). The kitchen and the dining + living room take it; "
             "bedrooms, baths and lobby are unchanged. Wall A with all on it, the dining table and the stair block sit "
             "2'-0\" further south.")
@@ -691,7 +739,8 @@ summary_sub(G, [
     ("Attached bath", "basin, WC, shower", "WC on P4, basin on P8, shower"),
     ("Attached bath", "exhaust E1 into the space under the stair", "exhaust E1 10\" × 10\" at a 7'-4\" sill, under the mid landing"),
     ("Common bath", "4'-6\" × 7'-6\"", "4'-6\" × 7'-9\""),
-    ("Kitchen", "K2 hob under W1", "K2 4-burner hob between the corner and W1 under a 90 cm chimney, wall cabinets over both counters"),
+    ("Kitchen", "K2 hob under W1", "K2 4-burner hob and 90 cm chimney centred on W1, wall cabinets over K1 and K2 up to W1"),
+    ("Kitchen", "K1 sink on Wall D", "K1 on Wall D: sink 2'-0\" × 1'-6\" (9\" deep) in the corner by P8, the dishwasher right after it"),
     ("Pooja", "facing north", "facing north · in 3D a Chicwoodz Sheesham mandir, 70 × 38 × 138 cm"),
     ("Common bath", "off the lobby (D4)", "off the lobby (D4) · WC 8\" clear of the basin"),
     ("Lobby", "4'-6\" × 4'-1½\"", "4'-6\" × 3'-10½\""),

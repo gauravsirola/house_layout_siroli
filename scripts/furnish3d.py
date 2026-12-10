@@ -84,12 +84,10 @@ def furnish(L, ground=True):
         pid = CAT["pieces"]["l_sofa"]
         d = P[pid].get("in") or {k: v / 2.54 for k, v in {**P[pid]["cm"], **P[pid].get("assumed_cm", {})}.items()}
         models.append(model(pid, [cx - d["L"], cy, cx, cy + d["C"]], "N", d["H"], piece="l_sofa", chaise="E",
-                            depth=round(d["D"], 2), seat=round(d["seat"], 2), sofabed=P[pid].get("sofabed", False)))
+                            depth=round(d["D"], 2), seat=round(d["seat"], 2), sofabed=P[pid].get("sofabed", False),
+                            **{k: d[k] for k in ("seat_w", "arm") if k in d}))
         sofa_front = (cy + d["D"], cx - d["D"])        # front line of the long side (y), of the lounger (x)
         sofa_u = (cx - d["L"] / 2) if P[pid]["type"] == "sofa_u" else None   # a U: the coffee table goes in its middle
-        minx, maxy = min(x for x, _ in pts), max(y for _, y in pts)
-        plan_front_y = max(y for x, y in pts if x == minx)            # seat front of the plan's north arm
-        plan_front_x = min(x for x, y in pts if y == maxy)            # seat front of the plan's east arm
         replace.append("l_sofa")
     pieces = dict(CAT["pieces"])
     if L["meta"].get("option") == "extended":        # pieces placed only in the extended option (the hall mandir)
@@ -127,10 +125,9 @@ def furnish(L, ground=True):
             w, d, h = size(pid)
             models.append(model(pid, [sofa_u - w / 2, sofa_front[0] + 24, sofa_u + w / 2, sofa_front[0] + 24 + d], "N", h, piece=pid_key))
             replace.append(pid_key); continue
-        if pid_key == "coffee_table" and sofa_front:  # same gaps to the sofa fronts as on the plan
+        if pid_key == "coffee_table" and sofa_front:  # 2'-0" from both sofa fronts
             w, d, h = size(pid)
-            gap_y = R[1] - plan_front_y; gap_x = plan_front_x - R[2]
-            y0 = sofa_front[0] + gap_y; x1_ = sofa_front[1] - gap_x
+            y0 = sofa_front[0] + 24; x1_ = sofa_front[1] - 24
             models.append(model(pid, [x1_ - w, y0, x1_, y0 + d], "N", h, piece=pid_key))
             replace.append(pid_key); continue
         touch = touching(L, R)
@@ -176,8 +173,10 @@ def furnish(L, ground=True):
         if fid in F:
             p0 = F[fid]["parts"][0]; R = p0["rect"]; touch = touching(L, R)
             if touch:
+                back = max(touch, key=touch.get); o = R[1] if back in "WE" else R[0]
+                gaps = [[a - o, b - o] for a, b in L.get("counter_gaps", {}).get(fid, [])]   # appliances standing in the run
                 models.append(custom("counter", "Kitchen base units, made to measure (quartz top)", R,
-                                     max(touch, key=touch.get), p0["z"][1], "#6f8a76", fid, top="#efece6"))
+                                     back, p0["z"][1], "#6f8a76", fid, top="#efece6", gaps=gaps))
                 hide.append([fid, 0])
     # kitchen fixtures set by the layout (hob, chimney, sink) and the wall cabinets it assumes
     for fx in L.get("fixtures3d", []):
