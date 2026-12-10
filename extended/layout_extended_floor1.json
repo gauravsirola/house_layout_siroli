@@ -1,8 +1,8 @@
 {
  "meta": {
-  "title": "2BHK PLAN LAYOUT · option: front landing",
-  "subtitle": "1 unit = 1 inch · origin at NW outer corner of house",
-  "legend_title": "2BHK · option: dog-leg stair on Wall D",
+  "title": "1ST FLOOR · EXTENDED · 27'-10½\" deep · independent 2BHK",
+  "subtitle": "1 unit = 1 inch · origin at NW outer corner of house · heights from the 1st floor",
+  "legend_title": "1st floor · extended (27'-10½\" deep) · independent 2BHK · stair continues to the roof",
   "units": "inch",
   "axes": "x east, y south (plan); z up (3D)",
   "svg": {
@@ -10,7 +10,7 @@
     -210,
     -56,
     700,
-    530
+    554.0
    ],
    "scale": 4
   },
@@ -24,13 +24,11 @@
     "Wall D": "SW"
    }
   },
-  "upper_floors": [
-   {
-    "file": "layout_floor1.json",
-    "suffix": "_floor1",
-    "name": "1st floor"
-   }
-  ]
+  "floor": {
+   "name": "1st floor",
+   "level": 137,
+   "below": "layout_extended.json"
+  }
  },
  "styles": {
   "bg": "#fafaf8",
@@ -154,7 +152,7 @@
      181.5,
      9,
      235.5,
-     99
+     102.0
     ]
    ],
    "color": "#e2ebee",
@@ -178,7 +176,7 @@
      "weight": "bold"
     },
     {
-     "t": "4'-6\" × 7'-6\"",
+     "t": "4'-6\" × 7'-9\"",
      "at": [
       208.5,
       24.98
@@ -186,7 +184,7 @@
      "size": 3.4
     },
     {
-     "t": "34 sq ft",
+     "t": "35 sq ft",
      "at": [
       208.5,
       28.98
@@ -202,7 +200,7 @@
    "rects": [
     [
      181.5,
-     99,
+     102.0,
      235.5,
      157.5
     ]
@@ -219,7 +217,7 @@
      "weight": "bold"
     },
     {
-     "t": "4'-6\" × 4'-1½\"",
+     "t": "4'-6\" × 3'-10½\"",
      "at": [
       208.5,
       117.99
@@ -303,7 +301,7 @@
      9,
      217.5,
      151.5,
-     301.5
+     325.5
     ],
     [
      99,
@@ -324,7 +322,7 @@
      "weight": "bold"
     },
     {
-     "t": "11'-10½\" × 6'-7½\" + arm",
+     "t": "11'-10½\" × 8'-7½\" + arm",
      "at": [
       104,
       240.62
@@ -332,7 +330,7 @@
      "size": 3.4
     },
     {
-     "t": "100 sq ft",
+     "t": "124 sq ft",
      "at": [
       104,
       244.62
@@ -350,7 +348,7 @@
      151.5,
      153,
      408,
-     301.5
+     325.5
     ]
    ],
    "color": "#f4efe3",
@@ -359,24 +357,24 @@
      "t": "DINING",
      "at": [
       262,
-      282.0
+      306.0
      ],
      "size": 4.4,
      "weight": "bold"
     },
     {
-     "t": "11'-0\" × 12'-0\"",
+     "t": "11'-0\" × 14'-0\"",
      "at": [
       262,
-      286.62
+      310.62
      ],
      "size": 3.4
     },
     {
-     "t": "132 sq ft",
+     "t": "154 sq ft",
      "at": [
       262,
-      290.62
+      314.62
      ],
      "size": 3,
      "color": "#555"
@@ -385,24 +383,24 @@
      "t": "LIVING",
      "at": [
       340,
-      250.0
+      274.0
      ],
      "size": 4.4,
      "weight": "bold"
     },
     {
-     "t": "10'-0\" × 12'-0\"",
+     "t": "10'-0\" × 14'-0\"",
      "at": [
       340,
-      254.62
+      278.62
      ],
      "size": 3.4
     },
     {
-     "t": "120 sq ft",
+     "t": "140 sq ft",
      "at": [
       340,
-      258.62
+      282.62
      ],
      "size": 3,
      "color": "#555"
@@ -410,65 +408,96 @@
    ]
   },
   {
-   "id": "ext_wc",
-   "name": "External WC",
+   "id": "back_terrace",
+   "name": "Back terrace (NW + SW)",
    "rects": [
     [
-     -88.5,
-     129.0,
-     -46.5,
-     177.0
+     -19.5,
+     -19.5,
+     417,
+     0
+    ],
+    [
+     -19.5,
+     0,
+     0,
+     148.5
     ]
    ],
-   "color": "#e2ebee",
+   "color": "#eef0e4",
    "labels": [
     {
-     "t": "EXT. WC",
+     "t": "BACK TERRACE · 1'-7½\" clear · walled on the 2'-0\" shed edge",
      "at": [
-      -67.5,
-      164.5
+      300,
+      -9.75
      ],
-     "size": 3.6,
+     "size": 2.6,
      "weight": "bold"
     },
     {
-     "t": "3'-6\" × 4'-0\"",
+     "t": "back terrace",
      "at": [
-      -67.5,
-      168.3
+      -9.75,
+      24
      ],
-     "size": 3.4
+     "size": 2.2,
+     "weight": "bold",
+     "rot": -90
     }
    ]
   },
   {
-   "id": "store",
-   "name": "Store + washing",
+   "id": "balcony",
+   "name": "Balcony (SE + NE)",
    "rects": [
     [
-     -88.5,
-     177.0,
-     -46.5,
-     352.5
+     48.0,
+     334.5,
+     417,
+     378.0
+    ],
+    [
+     417,
+     -19.5,
+     460.5,
+     378.0
     ]
    ],
-   "color": "#ebebea",
+   "color": "#eef0e4",
    "labels": [
     {
-     "t": "STORE + WASHING",
+     "t": "SE BALCONY · ENTRY WALK",
      "at": [
-      -72.5,
-      262
+      240,
+      348.5
      ],
-     "size": 4,
+     "size": 3.4,
+     "weight": "bold"
+    },
+    {
+     "t": "3'-7½\" clear · on the 4'-0\" ground-floor shed",
+     "at": [
+      240,
+      353.0
+     ],
+     "size": 2.6
+    },
+    {
+     "t": "NE BALCONY",
+     "at": [
+      436,
+      178
+     ],
+     "size": 3.4,
      "weight": "bold",
      "rot": -90
     },
     {
-     "t": "3'-6\" × 14'-3\" clear · 50 sq ft",
+     "t": "3'-7½\" clear",
      "at": [
-      -68.0,
-      262
+      441,
+      178
      ],
      "size": 2.6,
      "rot": -90
@@ -476,31 +505,115 @@
    ]
   },
   {
-   "id": "stair_column",
-   "name": "Stair (flight B)",
+   "id": "landing",
+   "name": "1F landing + walkway",
+   "rects": [
+    [
+     -88.5,
+     238.5,
+     -46.5,
+     381.0
+    ]
+   ],
+   "color": "#efefee",
+   "labels": [
+    {
+     "t": "1F LANDING",
+     "at": [
+      -67.5,
+      250.0
+     ],
+     "size": 2.6,
+     "weight": "bold"
+    },
+    {
+     "t": "top of the ground stair",
+     "at": [
+      -67.5,
+      254.0
+     ],
+     "size": 2.1
+    }
+   ]
+  },
+  {
+   "id": "entry_landing",
+   "name": "Entry landing",
+   "rects": [
+    [
+     -46.5,
+     339.0,
+     48.0,
+     381.0
+    ],
+    [
+     0,
+     334.5,
+     48.0,
+     339.0
+    ],
+    [
+     -46.5,
+     334.5,
+     -42.0,
+     339.0
+    ]
+   ],
+   "color": "#efefee",
+   "labels": [
+    {
+     "t": "ENTRY LANDING",
+     "at": [
+      24,
+      350.0
+     ],
+     "size": 2.6,
+     "weight": "bold"
+    },
+    {
+     "t": "on the ground-floor canopy",
+     "at": [
+      24,
+      354.0
+     ],
+     "size": 2.1
+    }
+   ]
+  },
+  {
+   "id": "stair_b2",
+   "name": "Stair to the roof (flight B2)",
    "rects": [
     [
      -42.0,
-     124.5,
+     195.0,
      0.0,
-     352.5
+     339.0
     ]
    ],
    "color": "#efefee",
+   "plan_only": true,
    "labels": []
   },
   {
-   "id": "flight_a",
-   "name": "Stair (flight A)",
+   "id": "stair_well",
+   "name": "Stair well",
    "rects": [
     [
-     0,
-     310.5,
-     48.0,
-     352.5
+     -88.5,
+     153.0,
+     0.0,
+     195.0
+    ],
+    [
+     -88.5,
+     195.0,
+     -46.5,
+     238.5
     ]
    ],
    "color": "#efefee",
+   "plan_only": true,
    "labels": []
   }
  ],
@@ -510,13 +623,13 @@
    "kind": "outer",
    "rect": [
     0,
-    301.5,
+    325.5,
     417,
-    310.5
+    334.5
    ],
    "axis": "x",
    "height": 132,
-   "runs": "S side (main entry), outer face"
+   "runs": "S side (1F main door off the SE balcony), outer face"
   },
   {
    "id": "Wall B",
@@ -525,7 +638,7 @@
     408,
     0,
     417,
-    310.5
+    334.5
    ],
    "axis": "y",
    "height": 132,
@@ -551,11 +664,11 @@
     0,
     0,
     9,
-    310.5
+    334.5
    ],
    "axis": "y",
    "height": 132,
-   "runs": "W side (stair block outside), outer face"
+   "runs": "W side (stair tower outside), outer face"
   },
   {
    "id": "P1",
@@ -588,9 +701,9 @@
    "kind": "partition",
    "rect": [
     181.5,
-    99,
+    102.0,
     235.5,
-    103.5
+    106.5
    ],
    "axis": "x",
    "height": 132,
@@ -629,7 +742,7 @@
     151.5,
     226.5,
     156,
-    301.5
+    325.5
    ],
    "axis": "y",
    "height": 132,
@@ -665,96 +778,104 @@
    "id": "S1",
    "kind": "stair",
    "rect": [
-    -93.0,
-    124.5,
-    -46.5,
-    129.0
+    -88.5,
+    148.5,
+    0,
+    153.0
    ],
    "axis": "x",
-   "height": 102,
-   "runs": "N side, stair north face, over the ext. WC lane"
+   "height": 233.0,
+   "runs": "stair tower north face, Wall D to S2, up to the mumty roof (on beam BM-N)"
   },
   {
    "id": "S2",
    "kind": "stair",
    "rect": [
     -93.0,
-    124.5,
+    148.5,
     -88.5,
-    357.0
+    345.0
    ],
    "axis": "y",
-   "height": 102,
-   "runs": "W side, stair west face: ext. WC, store",
-   "heights": [
-    [
-     214.5,
-     357.0,
-     132
-    ]
-   ]
-  },
-  {
-   "id": "S3",
-   "kind": "stair",
-   "rect": [
-    -93.0,
-    352.5,
-    48.0,
-    357.0
-   ],
-   "axis": "x",
-   "height": 132,
-   "runs": "S side, stair south face: store, corner landing, flight A",
-   "railing_spans": [
-    [
-     -42.0,
-     48.0
-    ]
-   ]
+   "height": 233.0,
+   "runs": "stair tower west face, up to the mumty roof (on beam BM-W and the walkway slab)"
   },
   {
    "id": "S4",
    "kind": "stair",
    "rect": [
     -46.5,
-    124.5,
+    195.0,
     -42.0,
-    352.5
+    334.5
    ],
    "axis": "y",
-   "height": 96,
-   "runs": "S1 to S3: WC, flight C, store | flight B, corner landing",
+   "height": 233.0,
    "heights": [
     [
-     124.5,
-     166.5,
-     102
-    ],
-    [
-     214.5,
-     352.5,
+     303.0,
+     334.5,
      132
     ]
-   ]
+   ],
+   "runs": "stair tower centre: flight B2 | flight C2, walkway (on beam BM-C); under the roof walk at the south end"
   },
   {
-   "id": "S5",
-   "kind": "stair",
+   "id": "BW-SE",
+   "kind": "outer",
    "rect": [
-    -88.5,
-    177.0,
-    -46.5,
-    181.5
+    48.0,
+    378.0,
+    460.5,
+    382.5
    ],
    "axis": "x",
-   "height": 96,
-   "runs": "S2 to S4: ext. WC | store"
+   "height": 36,
+   "runs": "SE balcony wall, on the ground-floor shed edge"
+  },
+  {
+   "id": "BW-NE",
+   "kind": "outer",
+   "rect": [
+    460.5,
+    -24,
+    465,
+    382.5
+   ],
+   "axis": "y",
+   "height": 36,
+   "runs": "NE balcony wall, on the ground-floor shed edge"
+  },
+  {
+   "id": "BW-NW",
+   "kind": "outer",
+   "rect": [
+    -24,
+    -24,
+    460.5,
+    -19.5
+   ],
+   "axis": "x",
+   "height": 36,
+   "runs": "back terrace wall behind the bedrooms, on the NW shed edge"
+  },
+  {
+   "id": "BW-SW",
+   "kind": "outer",
+   "rect": [
+    -24,
+    -19.5,
+    -19.5,
+    148.5
+   ],
+   "axis": "y",
+   "height": 36,
+   "runs": "back terrace wall, on the SW shed edge, to the stair tower"
   }
  ],
  "room_walls": [
   {
-   "id": "MB-N",
+   "id": "1MB-N",
    "room": "Master bedroom",
    "side": "N",
    "wall": "Wall C",
@@ -773,12 +894,12 @@
      "Master bedroom"
     ],
     [
-     "outside"
+     "back terrace"
     ]
    ]
   },
   {
-   "id": "MB-E",
+   "id": "1MB-E",
    "room": "Master bedroom",
    "side": "E",
    "wall": "P1",
@@ -790,7 +911,15 @@
    ],
    "label": {
     "mode": "band",
-    "at": 60
+    "at": 60,
+    "pieces": {
+     "2": {
+      "at": [
+       168,
+       146
+      ]
+     }
+    }
    },
    "sides": [
     [
@@ -803,7 +932,7 @@
    ]
   },
   {
-   "id": "MB-S",
+   "id": "1MB-S",
    "room": "Master bedroom",
    "side": "S",
    "wall": "P4",
@@ -815,7 +944,15 @@
    ],
    "label": {
     "mode": "band",
-    "at": 140
+    "at": 140,
+    "pieces": {
+     "1": {
+      "at": [
+       19,
+       149.5
+      ]
+     }
+    }
    },
    "sides": [
     [
@@ -829,7 +966,7 @@
    ]
   },
   {
-   "id": "MB-W",
+   "id": "1MB-W",
    "room": "Master bedroom",
    "side": "W",
    "wall": "Wall D",
@@ -848,12 +985,12 @@
      "Master bedroom"
     ],
     [
-     "outside (stair block)"
+     "back terrace (SW), stair tower"
     ]
    ]
   },
   {
-   "id": "B2-N",
+   "id": "1B2-N",
    "room": "Bedroom 2",
    "side": "N",
    "wall": "Wall C",
@@ -872,12 +1009,12 @@
      "Bedroom 2"
     ],
     [
-     "outside"
+     "back terrace"
     ]
    ]
   },
   {
-   "id": "B2-E",
+   "id": "1B2-E",
    "room": "Bedroom 2",
    "side": "E",
    "wall": "Wall B",
@@ -896,12 +1033,12 @@
      "Bedroom 2"
     ],
     [
-     "outside"
+     "NE balcony"
     ]
    ]
   },
   {
-   "id": "B2-S",
+   "id": "1B2-S",
    "room": "Bedroom 2",
    "side": "S",
    "wall": "P7",
@@ -925,7 +1062,7 @@
    ]
   },
   {
-   "id": "B2-W",
+   "id": "1B2-W",
    "room": "Bedroom 2",
    "side": "W",
    "wall": "P2",
@@ -937,7 +1074,15 @@
    ],
    "label": {
     "mode": "band",
-    "at": 60
+    "at": 60,
+    "pieces": {
+     "2": {
+      "at": [
+       251,
+       146
+      ]
+     }
+    }
    },
    "sides": [
     [
@@ -950,7 +1095,7 @@
    ]
   },
   {
-   "id": "CB-N",
+   "id": "1CB-N",
    "room": "Common bath",
    "side": "N",
    "wall": "Wall C",
@@ -971,25 +1116,33 @@
      "Common bath"
     ],
     [
-     "outside"
+     "back terrace"
     ]
    ]
   },
   {
-   "id": "CB-S",
+   "id": "1CB-S",
    "room": "Common bath",
    "side": "S",
    "wall": "P3",
    "face": [
     181.5,
-    99,
+    102.0,
     235.5,
-    99
+    102.0
    ],
    "label": {
     "mode": "band",
     "at": 192.75,
-    "size": 2.0
+    "size": 2.0,
+    "pieces": {
+     "2": {
+      "at": [
+       224,
+       110.0
+      ]
+     }
+    }
    },
    "sides": [
     [
@@ -1001,7 +1154,7 @@
    ]
   },
   {
-   "id": "AB-E",
+   "id": "1AB-E",
    "room": "Attached bath",
    "side": "E",
    "wall": "P5",
@@ -1025,7 +1178,7 @@
    ]
   },
   {
-   "id": "AB-S",
+   "id": "1AB-S",
    "room": "Attached bath",
    "side": "S",
    "wall": "P8",
@@ -1049,7 +1202,7 @@
    ]
   },
   {
-   "id": "AB-W",
+   "id": "1AB-W",
    "room": "Attached bath",
    "side": "W",
    "wall": "Wall D",
@@ -1062,19 +1215,28 @@
    "label": {
     "mode": "band",
     "at": 202.5,
-    "size": 2.8
+    "size": 2.8,
+    "pieces": {
+     "1": {
+      "at": [
+       13.5,
+       165.5
+      ],
+      "anchor": "start"
+     }
+    }
    },
    "sides": [
     [
      "Attached bath"
     ],
     [
-     "outside (stair block)"
+     "stair tower (flight B2)"
     ]
    ]
   },
   {
-   "id": "KT-E",
+   "id": "1KT-E",
    "room": "Kitchen",
    "side": "E",
    "wall": "P6",
@@ -1082,11 +1244,11 @@
     151.5,
     226.5,
     151.5,
-    301.5
+    325.5
    ],
    "label": {
     "mode": "band",
-    "at": 264.0
+    "at": 288.0
    },
    "sides": [
     [
@@ -1098,15 +1260,15 @@
    ]
   },
   {
-   "id": "KT-S",
+   "id": "1KT-S",
    "room": "Kitchen",
    "side": "S",
    "wall": "Wall A",
    "face": [
     9,
-    301.5,
+    325.5,
     151.5,
-    301.5
+    325.5
    ],
    "label": {
     "mode": "band",
@@ -1117,12 +1279,12 @@
      "Kitchen"
     ],
     [
-     "outside (entry stair)"
+     "entry landing, SE balcony"
     ]
    ]
   },
   {
-   "id": "KT-W",
+   "id": "1KT-W",
    "room": "Kitchen",
    "side": "W",
    "wall": "Wall D",
@@ -1130,23 +1292,23 @@
     9,
     222,
     9,
-    301.5
+    325.5
    ],
    "label": {
     "mode": "band",
-    "at": 262
+    "at": 286.0
    },
    "sides": [
     [
      "Kitchen"
     ],
     [
-     "outside (stair block)"
+     "stair tower (flight B2)"
     ]
    ]
   },
   {
-   "id": "DL-E",
+   "id": "1DL-E",
    "room": "Dining + living",
    "side": "E",
    "wall": "Wall B",
@@ -1154,7 +1316,7 @@
     408,
     157.5,
     408,
-    301.5
+    325.5
    ],
    "label": {
     "mode": "band",
@@ -1165,20 +1327,20 @@
      "Dining + living"
     ],
     [
-     "outside"
+     "NE balcony"
     ]
    ]
   },
   {
-   "id": "DL-S",
+   "id": "1DL-S",
    "room": "Dining + living",
    "side": "S",
    "wall": "Wall A",
    "face": [
     156,
-    301.5,
+    325.5,
     408,
-    301.5
+    325.5
    ],
    "label": {
     "mode": "band",
@@ -1189,186 +1351,178 @@
      "Dining + living"
     ],
     [
-     "outside"
+     "SE balcony"
     ]
    ]
   },
   {
-   "id": "EW-N",
-   "room": "External WC",
+   "id": "1ST-N",
+   "room": "Staircase",
    "side": "N",
    "wall": "S1",
    "face": [
     -88.5,
-    129,
-    -46.5,
-    129
+    153.0,
+    0,
+    153.0
    ],
-   "label": {
-    "mode": "band",
-    "at": -51,
-    "size": 1.5,
-    "lines": 2,
-    "compact": true
-   },
    "sides": [
     [
-     "External WC"
+     "Staircase (landing M2)"
     ],
     [
      "outside"
     ]
-   ]
-  },
-  {
-   "id": "EW-S",
-   "room": "External WC",
-   "side": "S",
-   "wall": "S5",
-   "face": [
-    -88.5,
-    177,
-    -46.5,
-    177
    ],
    "label": {
     "mode": "band",
-    "at": -67.5
-   },
-   "sides": [
-    [
-     "External WC"
-    ],
-    [
-     "Store"
-    ]
-   ]
+    "at": -24
+   }
   },
   {
-   "id": "EW-W",
-   "room": "External WC",
+   "id": "1ST-W",
+   "room": "Staircase",
    "side": "W",
    "wall": "S2",
    "face": [
     -88.5,
-    129,
+    153.0,
     -88.5,
-    177
+    345.0
    ],
-   "label": {
-    "mode": "band",
-    "at": 133.25,
-    "size": 1.5,
-    "lines": 2,
-    "compact": true
-   },
    "sides": [
     [
-     "External WC"
+     "Staircase (C2), 1F landing, walkway"
     ],
     [
      "outside"
     ]
-   ]
-  },
-  {
-   "id": "SR-S",
-   "room": "Store",
-   "side": "S",
-   "wall": "S3",
-   "face": [
-    -88.5,
-    352.5,
-    -46.5,
-    352.5
    ],
    "label": {
     "mode": "band",
-    "at": -67.5
-   },
-   "sides": [
-    [
-     "Store"
-    ],
-    [
-     "outside"
-    ]
-   ]
+    "at": 324.0
+   }
   },
   {
-   "id": "SR-W",
-   "room": "Store",
-   "side": "W",
-   "wall": "S2",
-   "face": [
-    -88.5,
-    181.5,
-    -88.5,
-    352.5
-   ],
-   "label": {
-    "mode": "band",
-    "at": 225
-   },
-   "sides": [
-    [
-     "Store"
-    ],
-    [
-     "outside"
-    ]
-   ]
-  },
-  {
-   "id": "ST-W",
+   "id": "1ST-C",
    "room": "Staircase",
    "side": "W",
    "wall": "S4",
    "face": [
-    -42,
-    124.5,
-    -42,
-    352.5
+    -42.0,
+    195.0,
+    -42.0,
+    334.5
    ],
-   "label": {
-    "mode": "band",
-    "at": 300
-   },
    "sides": [
     [
-     "Staircase"
+     "Staircase (flight B2)"
     ],
     [
-     "External WC",
-     "Store"
+     "stair well, 1F landing, walkway"
     ]
-   ]
-  },
-  {
-   "id": "ST-S",
-   "room": "Staircase",
-   "side": "S",
-   "wall": "S3",
-   "face": [
-    -42,
-    352.5,
-    48,
-    352.5
    ],
    "label": {
     "mode": "band",
-    "at": 3,
-    "size": 1.8,
-    "shift": 1.1
-   },
+    "at": 310.0
+   }
+  },
+  {
+   "id": "1BL-S",
+   "room": "Balcony",
+   "side": "S",
+   "wall": "BW-SE",
+   "face": [
+    48.0,
+    378.0,
+    460.5,
+    378.0
+   ],
    "sides": [
     [
-     "Staircase"
+     "SE balcony"
     ],
     [
      "outside"
     ]
-   ]
+   ],
+   "label": {
+    "mode": "band",
+    "at": 110
+   }
+  },
+  {
+   "id": "1BL-E",
+   "room": "Balcony",
+   "side": "E",
+   "wall": "BW-NE",
+   "face": [
+    460.5,
+    -19.5,
+    460.5,
+    378.0
+   ],
+   "sides": [
+    [
+     "NE balcony"
+    ],
+    [
+     "outside"
+    ]
+   ],
+   "label": {
+    "mode": "band",
+    "at": 324.0
+   }
+  },
+  {
+   "id": "1BT-N",
+   "room": "Back terrace",
+   "side": "N",
+   "wall": "BW-NW",
+   "face": [
+    -19.5,
+    -19.5,
+    460.5,
+    -19.5
+   ],
+   "sides": [
+    [
+     "Back terrace",
+     "NE balcony"
+    ],
+    [
+     "outside"
+    ]
+   ],
+   "label": {
+    "mode": "band",
+    "at": 140
+   }
+  },
+  {
+   "id": "1BT-W",
+   "room": "Back terrace",
+   "side": "W",
+   "wall": "BW-SW",
+   "face": [
+    -19.5,
+    -19.5,
+    -19.5,
+    148.5
+   ],
+   "sides": [
+    [
+     "Back terrace"
+    ],
+    [
+     "outside"
+    ]
+   ],
+   "label": {
+    "mode": "band",
+    "at": 62
+   }
   }
  ],
  "openings": [
@@ -1382,20 +1536,20 @@
    ],
    "height": 84,
    "sill": 0,
-   "room": "Living (entry)",
-   "position": "0'-6\" from Wall B",
+   "room": "Living (1F main door)",
+   "position": "0'-6\" from Wall B, off the SE balcony",
    "swing": {
     "hinge": [
      402,
-     301.5
+     325.5
     ],
     "leaf": [
      402,
-     253.5
+     277.5
     ],
     "closed": [
      354,
-     301.5
+     325.5
     ],
     "sweep": 1
    }
@@ -1499,88 +1653,18 @@
    "swing": {
     "hinge": [
      234,
-     99
+     102.0
     ],
     "leaf": [
      234,
-     69
+     72.0
     ],
     "closed": [
      204,
-     99
+     102.0
     ],
     "sweep": 1
    }
-  },
-  {
-   "id": "D5",
-   "type": "door",
-   "wall": "S2",
-   "span": [
-    137.5,
-    167.5
-   ],
-   "height": 84,
-   "sill": 0,
-   "room": "External WC (under the mid landing)",
-   "position": "west face, north end, opens out",
-   "swing": {
-    "hinge": [
-     -93.0,
-     167.5
-    ],
-    "leaf": [
-     -123.0,
-     167.5
-    ],
-    "closed": [
-     -93.0,
-     137.5
-    ],
-    "sweep": 0
-   }
-  },
-  {
-   "id": "D6",
-   "type": "door",
-   "wall": "S2",
-   "span": [
-    280.5,
-    328.5
-   ],
-   "height": 84,
-   "sill": 0,
-   "room": "Store + washing (under stair)",
-   "position": "west face at the south-west corner, opens out; wide for the washing machine",
-   "swing": {
-    "hinge": [
-     -93.0,
-     328.5
-    ],
-    "leaf": [
-     -141.0,
-     328.5
-    ],
-    "closed": [
-     -93.0,
-     280.5
-    ],
-    "sweep": 0
-   }
-  },
-  {
-   "id": "E3",
-   "type": "exhaust",
-   "wall": "S1",
-   "span": [
-    -79.5,
-    -55.5
-   ],
-   "sill": 66,
-   "height": 18,
-   "room": "External WC exhaust",
-   "position": "north face of the stair block, centred over the WC",
-   "symbol": "window"
   },
   {
    "id": "O1",
@@ -1635,27 +1719,13 @@
    "type": "window",
    "wall": "Wall B",
    "span": [
-    199.5,
-    259.5
+    211.5,
+    271.5
    ],
    "sill": 36,
    "height": 48,
    "room": "Living window",
-   "position": "centred, 3'-6\" each side",
-   "symbol": "window"
-  },
-  {
-   "id": "W4",
-   "type": "window",
-   "wall": "Wall B",
-   "span": [
-    51,
-    111
-   ],
-   "sill": 36,
-   "height": 48,
-   "room": "Bedroom 2 window",
-   "position": "centred, 3'-6\" each side",
+   "position": "centred, 4'-6\" each side",
    "symbol": "window"
   },
   {
@@ -1680,10 +1750,10 @@
     163.5,
     187.5
    ],
-   "sill": 60,
+   "sill": 96,
    "height": 18,
    "room": "Attached bath exhaust",
-   "position": "into the open space under flight B (underside about 7'-0\" here)",
+   "position": "into the stair tower; 8'-0\" sill so it clears the B2 treads and landing M2",
    "symbol": "window"
   },
   {
@@ -1699,6 +1769,48 @@
    "room": "Common bath exhaust",
    "position": "centred, 1'-3\" each side",
    "symbol": "dashed"
+  },
+  {
+   "id": "D7",
+   "type": "door",
+   "wall": "Wall B",
+   "span": [
+    63,
+    99
+   ],
+   "height": 84,
+   "sill": 0,
+   "room": "Bedroom 2 → NE balcony",
+   "position": "glazed, where the ground floor has W4; opens out",
+   "swing": {
+    "hinge": [
+     417,
+     99
+    ],
+    "leaf": [
+     453,
+     99
+    ],
+    "closed": [
+     417,
+     63
+    ],
+    "sweep": 1
+   }
+  },
+  {
+   "id": "D8",
+   "type": "door",
+   "wall": null,
+   "walls": "MT-E",
+   "span": [
+    303.0,
+    333.0
+   ],
+   "height": 84,
+   "sill": 0,
+   "room": "Mumty → roof terrace",
+   "position": "east wall of the mumty, from the roof walk W2"
   }
  ],
  "furniture": [
@@ -2105,10 +2217,10 @@
       33
      ],
      "rect": [
+      26,
+      200,
       44,
-      157.5,
-      62,
-      175
+      217.5
      ]
     }
    ],
@@ -2116,8 +2228,8 @@
     {
      "t": "basin",
      "at": [
-      53,
-      166
+      35,
+      209
      ],
      "size": 2.8
     }
@@ -2136,10 +2248,10 @@
       16
      ],
      "rect": [
-      26,
-      190.5,
       44,
-      217.5
+      157.5,
+      62,
+      184.5
      ]
     }
    ],
@@ -2147,8 +2259,8 @@
     {
      "t": "WC",
      "at": [
-      35,
-      204
+      53,
+      171
      ],
      "size": 3
     }
@@ -2221,7 +2333,7 @@
       9,
       222,
       33,
-      301.5
+      325.5
      ]
     },
     {
@@ -2264,17 +2376,17 @@
      "t": "K1 · SINK COUNTER",
      "at": [
       21,
-      280
+      291.75
      ],
      "size": 2.7,
      "weight": "bold",
      "rot": -90
     },
     {
-     "t": "6'-7½\" × 2'-0\"",
+     "t": "8'-7½\" × 2'-0\"",
      "at": [
       26,
-      280
+      291.75
      ],
      "size": 2.5,
      "rot": -90
@@ -2295,9 +2407,9 @@
      ],
      "rect": [
       33,
-      277.5,
+      301.5,
       151.5,
-      301.5
+      325.5
      ]
     },
     {
@@ -2310,7 +2422,7 @@
      ],
      "c": [
       113.5,
-      290
+      314.0
      ],
      "r": 6.5
     },
@@ -2324,7 +2436,7 @@
      ],
      "c": [
       129.5,
-      290
+      314.0
      ],
      "r": 6.5
     }
@@ -2334,7 +2446,7 @@
      "t": "K2 · HOB COUNTER",
      "at": [
       72,
-      288
+      312.0
      ],
      "size": 2.8,
      "weight": "bold"
@@ -2343,7 +2455,7 @@
      "t": "9'-10½\" × 2'-0\"",
      "at": [
       72,
-      292.5
+      316.5
      ],
      "size": 2.6
     },
@@ -2351,7 +2463,7 @@
      "t": "hob",
      "at": [
       121.5,
-      281.5
+      305.5
      ],
      "size": 2.7
     }
@@ -2412,9 +2524,9 @@
      ],
      "rect": [
       156,
-      289.5,
+      313.5,
       192,
-      301.5
+      325.5
      ]
     }
    ],
@@ -2423,7 +2535,7 @@
      "t": "POOJA 3'-0\" × 1'-0\"",
      "at": [
       174,
-      295.5
+      319.5
      ],
      "size": 2.6
     }
@@ -2442,87 +2554,27 @@
       30
      ],
      "c": [
-      222,
-      235.5
+      228.0,
+      247.5
      ],
-     "r": 24
-    },
-    {
-     "shape": "rect",
-     "fill": "#b9a888",
-     "z": [
-      0,
-      18
-     ],
-     "rect": [
-      214,
-      193.5,
-      230,
-      209.5
-     ],
-     "only3d": true
-    },
-    {
-     "shape": "rect",
-     "fill": "#b9a888",
-     "z": [
-      0,
-      18
-     ],
-     "rect": [
-      248,
-      227.5,
-      264,
-      243.5
-     ],
-     "only3d": true
-    },
-    {
-     "shape": "rect",
-     "fill": "#b9a888",
-     "z": [
-      0,
-      18
-     ],
-     "rect": [
-      214,
-      261.5,
-      230,
-      277.5
-     ],
-     "only3d": true
-    },
-    {
-     "shape": "rect",
-     "fill": "#b9a888",
-     "z": [
-      0,
-      18
-     ],
-     "rect": [
-      180,
-      227.5,
-      196,
-      243.5
-     ],
-     "only3d": true
+     "r": 30.0
     }
    ],
    "labels": [
     {
-     "t": "TABLE ø4'-0\"",
+     "t": "TABLE ø5'-0\"",
      "at": [
-      222,
-      233.5
+      228.0,
+      245.5
      ],
      "size": 3,
      "weight": "bold"
     },
     {
-     "t": "round, 4 seats",
+     "t": "round, 6 seats",
      "at": [
-      222,
-      238.0
+      228.0,
+      250.0
      ],
      "size": 2.7
     }
@@ -2800,10 +2852,10 @@
       20
      ],
      "rect": [
-      294,
-      283.5,
-      348,
-      301.5
+      282,
+      307.5,
+      336,
+      325.5
      ]
     },
     {
@@ -2814,10 +2866,10 @@
       60
      ],
      "rect": [
-      299,
-      299,
-      343,
-      300.5
+      287,
+      323.0,
+      331,
+      324.5
      ],
      "only3d": true
     }
@@ -2826,156 +2878,102 @@
     {
      "t": "TV UNIT 4'-6\" × 1'-6\"",
      "at": [
-      321,
-      292.5
+      309,
+      316.5
      ],
      "size": 2.8
-    }
-   ]
-  },
-  {
-   "id": "wm",
-   "parts": [
-    {
-     "shape": "rect",
-     "fill": "#e2ddd0",
-     "stroke": "#8a826f",
-     "sw": 0.3,
-     "z": [
-      0,
-      34
-     ],
-     "rect": [
-      -88.5,
-      328.5,
-      -64.5,
-      352.5
-     ]
-    }
-   ],
-   "labels": [
-    {
-     "t": "WM",
-     "at": [
-      -76.5,
-      338.5
-     ],
-     "size": 3,
-     "weight": "bold"
-    },
-    {
-     "t": "2'-0\" × 2'-0\"",
-     "at": [
-      -76.5,
-      343.5
-     ],
-     "size": 2.2
-    }
-   ]
-  },
-  {
-   "id": "ext_wc",
-   "parts": [
-    {
-     "shape": "rect",
-     "fill": "#f8f8f6",
-     "stroke": "#8a826f",
-     "sw": 0.3,
-     "z": [
-      0,
-      16
-     ],
-     "rect": [
-      -76.5,
-      129.0,
-      -58.5,
-      156.0
-     ]
-    }
-   ],
-   "labels": [
-    {
-     "t": "WC",
-     "at": [
-      -67.5,
-      142.5
-     ],
-     "size": 3
     }
    ]
   }
  ],
  "stair": {
   "width": 42.0,
+  "region": [
+   [
+    -93.0,
+    148.5,
+    0,
+    381.0
+   ],
+   [
+    0,
+    334.5,
+    48.0,
+    381.0
+   ]
+  ],
+  "region_note": "stair tower, 1F landing, walkway and entry landing over the ground-floor stair block; the mumty covers the tower",
   "flights": [
-   {
-    "id": "A",
-    "rect": [
-     0,
-     310.5,
-     48.0,
-     352.5
-    ],
-    "up": "W",
-    "treads": 4,
-    "start": 0
-   },
-   {
-    "id": "B",
-    "rect": [
-     -42.0,
-     166.5,
-     0.0,
-     310.5
-    ],
-    "up": "N",
-    "treads": 12,
-    "start": 5
-   },
    {
     "id": "C",
     "rect": [
      -88.5,
-     166.5,
+     190.5,
      -46.5,
-     214.5
+     238.5
     ],
     "up": "S",
     "treads": 4,
-    "start": 18,
+    "start": -5,
+    "plan_only": true,
+    "note": "ground-floor flight C arriving at this level (built by layout.json)"
+   },
+   {
+    "id": "B2",
+    "rect": [
+     -42.0,
+     195.0,
+     0.0,
+     339.0
+    ],
+    "up": "N",
+    "treads": 12,
+    "start": 0
+   },
+   {
+    "id": "C2",
+    "rect": [
+     -88.5,
+     195.0,
+     -46.5,
+     303.0
+    ],
+    "up": "S",
+    "treads": 9,
+    "start": 13,
     "upper": true
    }
   ],
   "landings": [
    {
-    "id": "L1",
-    "rect": [
-     -42.0,
-     310.5,
-     0.0,
-     352.5
-    ],
-    "riser": 5,
-    "solid": true
-   },
-   {
-    "id": "mid",
+    "id": "M2",
     "rect": [
      -88.5,
-     124.5,
-     0,
-     166.5
+     153.0,
+     0.0,
+     195.0
     ],
-    "riser": 18,
+    "riser": 13,
     "upper": true
    },
    {
-    "id": "top",
+    "id": "T2",
     "rect": [
      -88.5,
-     214.5,
+     303.0,
      -46.5,
-     256.5
+     345.0
+    ],
+    "riser": 23,
+    "upper": true
+   },
+   {
+    "id": "W2",
+    "rect": [
+     -46.5,
+     303.0,
+     0.0,
+     345.0
     ],
     "riser": 23,
     "upper": true
@@ -2983,13 +2981,13 @@
   ],
   "slabs": [
    {
-    "id": "terrace_walk",
-    "name": "terrace walkway over the store's south end",
+    "id": "W2-E",
+    "name": "roof walk under the mumty's east wall, past the house line",
     "rect": [
-     -93.0,
-     256.5,
-     -42.0,
-     357.0
+     0,
+     334.5,
+     9,
+     345.0
     ],
     "z": [
      132,
@@ -2997,110 +2995,630 @@
     ]
    },
    {
-    "id": "entry_canopy",
-    "name": "canopy over L1 and flight A, joins the house terrace",
+    "id": "BM-N",
+    "name": "beam carrying S1 over the open back of the mid landing",
     "rect": [
-     -42.0,
-     310.5,
-     48.0,
-     357.0
+     -93.0,
+     148.5,
+     0,
+     153.0
     ],
     "z": [
-     132,
-     137
+     -5,
+     0
+    ]
+   },
+   {
+    "id": "BM-W",
+    "name": "beam carrying S2 over the mid-landing and flight C railings",
+    "rect": [
+     -93.0,
+     153.0,
+     -88.5,
+     280.5
+    ],
+    "z": [
+     -5,
+     0
+    ]
+   },
+   {
+    "id": "BM-C",
+    "name": "beam carrying S4 over flight C's east railing",
+    "rect": [
+     -46.5,
+     190.5,
+     -42.0,
+     280.5
+    ],
+    "z": [
+     -5,
+     0
+    ]
+   },
+   {
+    "id": "PR-1",
+    "name": "pier at the S1 / S2 corner, on the ground-floor walls",
+    "rect": [
+     -93.0,
+     148.5,
+     -88.5,
+     153.0
+    ],
+    "z": [
+     -35,
+     -5
+    ]
+   },
+   {
+    "id": "PR-2",
+    "name": "newel pier between flights B and C, on S4",
+    "rect": [
+     -46.5,
+     190.5,
+     -42.0,
+     195.0
+    ],
+    "z": [
+     -41,
+     -5
+    ]
+   }
+  ]
+ },
+ "railings": [
+  {
+   "id": "R13",
+   "name": "roof walk W2, north edge over the B2 well",
+   "from": [
+    -42.0,
+    305.25,
+    137.0
+   ],
+   "to": [
+    0.0,
+    305.25,
+    137.0
+   ],
+   "height": 36
+  }
+ ],
+ "columns": [],
+ "terrace": {
+  "slab": {
+   "rect": [
+    0,
+    0,
+    417,
+    334.5
+   ],
+   "z": [
+    132,
+    137
+   ]
+  },
+  "sheds": [
+   {
+    "id": "SH1-SE",
+    "faces": "SE",
+    "wall": "Wall A",
+    "rect": [
+     9,
+     334.5,
+     417,
+     382.5
+    ],
+    "note": "over the SE balcony and the entry landing, from the mumty",
+    "label_at": [
+     240,
+     362.5
+    ]
+   },
+   {
+    "id": "SH1-NE",
+    "faces": "NE",
+    "wall": "Wall B",
+    "rect": [
+     417,
+     -24,
+     465,
+     382.5
+    ],
+    "note": "over the NE balcony, wraps both corners",
+    "label_at": [
+     449,
+     304.0
+    ]
+   },
+   {
+    "id": "SH1-NW",
+    "faces": "NW",
+    "wall": "Wall C",
+    "rect": [
+     -24,
+     -24,
+     417,
+     0
+    ],
+    "note": "over the back terrace, wraps the west corner",
+    "label_at": [
+     110,
+     -9.75
+    ]
+   },
+   {
+    "id": "SH1-SW",
+    "faces": "SW",
+    "wall": "Wall D",
+    "rect": [
+     -24,
+     0,
+     0,
+     148.5
+    ],
+    "note": "over the back terrace, house corner to the stair tower",
+    "label_at": [
+     -9.75,
+     80
     ]
    }
   ],
-  "region": [
-   [
-    -93.0,
-    124.5,
-    0,
-    357.0
-   ],
-   [
-    0,
-    310.5,
-    48.0,
-    357.0
-   ]
+  "parapets": [
+   {
+    "id": "PT1-NW",
+    "rect": [
+     -24,
+     -24,
+     465,
+     -19.5
+    ],
+    "z": [
+     137,
+     173
+    ]
+   },
+   {
+    "id": "PT1-NE",
+    "rect": [
+     460.5,
+     -19.5,
+     465,
+     382.5
+    ],
+    "z": [
+     137,
+     173
+    ]
+   },
+   {
+    "id": "PT1-SE",
+    "rect": [
+     9,
+     378.0,
+     460.5,
+     382.5
+    ],
+    "z": [
+     137,
+     173
+    ]
+   },
+   {
+    "id": "PT1-SW",
+    "rect": [
+     -24,
+     -19.5,
+     -19.5,
+     148.5
+    ],
+    "z": [
+     137,
+     173
+    ]
+   },
+   {
+    "id": "PT1-S",
+    "rect": [
+     9,
+     345.0,
+     13.5,
+     378.0
+    ],
+    "z": [
+     137,
+     173
+    ]
+   }
   ],
-  "region_note": "the stair block outside the house, along Wall D and past Wall A; the external WC and the store sit under its upper flights"
+  "parapet_note": "It closes against the mumty at the stair tower; PT1-S guards the roof edge beside the mumty.",
+  "mumty": {
+   "name": "stair headroom room on the roof",
+   "z": [
+    137,
+    233.0
+   ],
+   "walls": [
+    {
+     "id": "MT-E",
+     "rect": [
+      0,
+      148.5,
+      9,
+      345.0
+     ],
+     "axis": "y",
+     "door": "D8"
+    },
+    {
+     "id": "MT-S",
+     "rect": [
+      -88.5,
+      340.5,
+      0,
+      345.0
+     ],
+     "axis": "x"
+    }
+   ],
+   "roof": {
+    "rect": [
+     -97.5,
+     144.0,
+     13.5,
+     349.5
+    ],
+    "z": [
+     233.0,
+     238.0
+    ]
+   },
+   "note": "S1 and S2 rise to the mumty roof as its north and west walls"
+  }
  },
+ "junctions": [
+  {
+   "id": "1J1",
+   "rect": [
+    0,
+    0,
+    12,
+    9
+   ],
+   "walls": [
+    "Wall C",
+    "Wall D"
+   ],
+   "rooms": [
+    "Master bedroom"
+   ],
+   "note": "outer corner: 1'-0\" along Wall A/C × 9\""
+  },
+  {
+   "id": "1J2",
+   "rect": [
+    177,
+    0,
+    181.5,
+    9
+   ],
+   "walls": [
+    "P1",
+    "Wall C"
+   ],
+   "rooms": [
+    "Common bath",
+    "Master bedroom"
+   ]
+  },
+  {
+   "id": "1J3",
+   "rect": [
+    235.5,
+    0,
+    240,
+    9
+   ],
+   "walls": [
+    "P2",
+    "Wall C"
+   ],
+   "rooms": [
+    "Bedroom 2",
+    "Common bath"
+   ]
+  },
+  {
+   "id": "1J4",
+   "rect": [
+    405,
+    0,
+    417,
+    9
+   ],
+   "walls": [
+    "Wall B",
+    "Wall C"
+   ],
+   "rooms": [
+    "Bedroom 2"
+   ],
+   "note": "outer corner: 1'-0\" along Wall A/C × 9\""
+  },
+  {
+   "id": "1J5",
+   "rect": [
+    177,
+    102.0,
+    181.5,
+    106.5
+   ],
+   "walls": [
+    "P1",
+    "P3"
+   ],
+   "rooms": [
+    "Common bath",
+    "Lobby"
+   ]
+  },
+  {
+   "id": "1J6",
+   "rect": [
+    235.5,
+    102.0,
+    240,
+    106.5
+   ],
+   "walls": [
+    "P2",
+    "P3"
+   ],
+   "rooms": [
+    "Common bath",
+    "Lobby"
+   ]
+  },
+  {
+   "id": "1J9",
+   "rect": [
+    0,
+    153,
+    9,
+    157.5
+   ],
+   "walls": [
+    "P4",
+    "Wall D"
+   ],
+   "rooms": [
+    "Attached bath",
+    "Master bedroom"
+   ]
+  },
+  {
+   "id": "1J10",
+   "rect": [
+    99,
+    153,
+    103.5,
+    157.5
+   ],
+   "walls": [
+    "P4",
+    "P5"
+   ],
+   "rooms": [
+    "Attached bath",
+    "Kitchen"
+   ]
+  },
+  {
+   "id": "1J11",
+   "rect": [
+    177,
+    153,
+    181.5,
+    157.5
+   ],
+   "walls": [
+    "P1",
+    "P4"
+   ],
+   "rooms": [
+    "Dining + living",
+    "Lobby",
+    "Master bedroom"
+   ]
+  },
+  {
+   "id": "1J12",
+   "rect": [
+    235.5,
+    153,
+    240,
+    157.5
+   ],
+   "walls": [
+    "P2",
+    "P7"
+   ],
+   "rooms": [
+    "Bedroom 2",
+    "Dining + living",
+    "Lobby"
+   ]
+  },
+  {
+   "id": "1J13",
+   "rect": [
+    408,
+    153,
+    417,
+    157.5
+   ],
+   "walls": [
+    "P7",
+    "Wall B"
+   ],
+   "rooms": [
+    "Bedroom 2",
+    "Dining + living"
+   ]
+  },
+  {
+   "id": "1J16",
+   "rect": [
+    0,
+    217.5,
+    9,
+    222
+   ],
+   "walls": [
+    "P8",
+    "Wall D"
+   ],
+   "rooms": [
+    "Attached bath",
+    "Kitchen"
+   ]
+  },
+  {
+   "id": "1J17",
+   "rect": [
+    99,
+    217.5,
+    103.5,
+    222
+   ],
+   "walls": [
+    "P5",
+    "P8"
+   ],
+   "rooms": [
+    "Attached bath",
+    "Kitchen"
+   ]
+  },
+  {
+   "id": "1J18",
+   "rect": [
+    0,
+    325.5,
+    12,
+    334.5
+   ],
+   "walls": [
+    "Wall A",
+    "Wall D"
+   ],
+   "rooms": [
+    "Kitchen",
+    "Entry landing"
+   ],
+   "note": "outer corner: 1'-0\" along Wall A/C × 9\""
+  },
+  {
+   "id": "1J19",
+   "rect": [
+    151.5,
+    325.5,
+    156,
+    334.5
+   ],
+   "walls": [
+    "P6",
+    "Wall A"
+   ],
+   "rooms": [
+    "Dining + living",
+    "Kitchen"
+   ]
+  },
+  {
+   "id": "1J20",
+   "rect": [
+    405,
+    325.5,
+    417,
+    334.5
+   ],
+   "walls": [
+    "Wall A",
+    "Wall B"
+   ],
+   "rooms": [
+    "Dining + living"
+   ],
+   "note": "outer corner: 1'-0\" along Wall A/C × 9\""
+  },
+  {
+   "id": "1J21",
+   "rect": [
+    -93.0,
+    148.5,
+    -88.5,
+    153.0
+   ],
+   "walls": [
+    "S1",
+    "S2"
+   ],
+   "rooms": [
+    "Staircase"
+   ]
+  },
+  {
+   "id": "1J22",
+   "rect": [
+    460.5,
+    -24,
+    465,
+    -19.5
+   ],
+   "walls": [
+    "BW-NW",
+    "BW-NE"
+   ],
+   "rooms": [
+    "Balcony",
+    "Back terrace"
+   ]
+  },
+  {
+   "id": "1J24",
+   "rect": [
+    -24,
+    -24,
+    -19.5,
+    -19.5
+   ],
+   "walls": [
+    "BW-NW",
+    "BW-SW"
+   ],
+   "rooms": [
+    "Back terrace"
+   ]
+  },
+  {
+   "id": "1J23",
+   "rect": [
+    460.5,
+    378.0,
+    465,
+    382.5
+   ],
+   "walls": [
+    "BW-SE",
+    "BW-NE"
+   ],
+   "rooms": [
+    "Balcony"
+   ]
+  }
+ ],
  "annotations": {
   "dims": [
-   {
-    "o": "v",
-    "a": 181.5,
-    "b": 280.5,
-    "at": -80,
-    "label": "8'-3\" S5 to D6",
-    "style": "room",
-    "size": 2.5
-   },
-   {
-    "o": "v",
-    "a": 280.5,
-    "b": 328.5,
-    "at": -80,
-    "label": "D6 4'-0\"",
-    "style": "room",
-    "size": 2.5
-   },
-   {
-    "o": "v",
-    "a": 328.5,
-    "b": 352.5,
-    "at": -80,
-    "label": "2'-0\"",
-    "style": "room",
-    "size": 2.3
-   },
-   {
-    "o": "v",
-    "a": 181.5,
-    "b": 214.5,
-    "at": -56.5,
-    "label": "flight C above 2'-9\"",
-    "style": "upper",
-    "size": 2.3
-   },
-   {
-    "o": "v",
-    "a": 214.5,
-    "b": 256.5,
-    "at": -56.5,
-    "label": "top landing 3'-6\"",
-    "style": "upper",
-    "size": 2.3
-   },
-   {
-    "o": "v",
-    "a": 256.5,
-    "b": 352.5,
-    "at": -56.5,
-    "label": "under terrace walk · 8'-0\"",
-    "style": "upper",
-    "size": 2.3
-   },
-   {
-    "o": "v",
-    "a": 181.5,
-    "b": 352.5,
-    "at": -50.5,
-    "label": "14'-3\" clear",
-    "style": "room",
-    "size": 2.7
-   },
-   {
-    "o": "h",
-    "a": -88.5,
-    "b": -46.5,
-    "at": 316.5,
-    "label": "3'-6\"",
-    "style": "room",
-    "size": 2.7
-   },
    {
     "o": "h",
     "a": 9,
@@ -3203,9 +3721,9 @@
    {
     "o": "v",
     "a": 9,
-    "b": 99,
+    "b": 102.0,
     "at": 230,
-    "label": "7'-6\"",
+    "label": "7'-9\"",
     "style": "room",
     "size": 3.6
    },
@@ -3220,10 +3738,10 @@
    },
    {
     "o": "v",
-    "a": 103.5,
+    "a": 106.5,
     "b": 153,
     "at": 228,
-    "label": "4'-1½\"",
+    "label": "3'-10½\"",
     "style": "room",
     "size": 2.8
    },
@@ -3266,9 +3784,9 @@
    {
     "o": "v",
     "a": 157.5,
-    "b": 301.5,
+    "b": 325.5,
     "at": 146,
-    "label": "12'-0\"",
+    "label": "14'-0\"",
     "style": "room",
     "size": 3.6
    },
@@ -3285,7 +3803,7 @@
     "o": "h",
     "a": 9,
     "b": 151.5,
-    "at": 256,
+    "at": 280.0,
     "label": "11'-10½\"",
     "style": "room",
     "size": 3.6
@@ -3294,7 +3812,7 @@
     "o": "h",
     "a": 33,
     "b": 151.5,
-    "at": 270,
+    "at": 294.0,
     "label": "9'-10½\" K1 to P6",
     "style": "clear",
     "size": 3
@@ -3302,53 +3820,44 @@
    {
     "o": "v",
     "a": 222,
-    "b": 277.5,
+    "b": 301.5,
     "at": 66,
-    "label": "4'-7½\" P8 to K2",
+    "label": "6'-7½\" P8 to K2",
     "style": "clear",
     "size": 2.6
    },
    {
     "o": "v",
     "a": 157.5,
-    "b": 211.5,
-    "at": 222,
-    "label": "4'-6\" to MB-S / B2-S line",
+    "b": 217.5,
+    "at": 228.0,
+    "label": "5'-0\" to MB-S / B2-S line",
     "style": "clear",
     "size": 3
    },
    {
     "o": "v",
-    "a": 259.5,
-    "b": 301.5,
-    "at": 222,
-    "label": "3'-6\" to DL-S",
+    "a": 277.5,
+    "b": 325.5,
+    "at": 228.0,
+    "label": "4'-0\" to DL-S",
     "style": "clear",
     "size": 3
    },
    {
     "o": "h",
-    "a": 156,
-    "b": 198,
-    "at": 235.5,
+    "a": 156.0,
+    "b": 198.0,
+    "at": 247.5,
     "label": "3'-6\" to KT-E",
     "style": "clear",
     "size": 3
    },
    {
     "o": "h",
-    "a": 246,
-    "b": 306,
-    "at": 235.5,
-    "label": "5'-0\" table to coffee table",
-    "style": "clear",
-    "size": 2.8
-   },
-   {
-    "o": "h",
     "a": 156,
     "b": 408,
-    "at": 264,
+    "at": 288.0,
     "label": "21'-0\"",
     "style": "room",
     "size": 3.6
@@ -3356,9 +3865,9 @@
    {
     "o": "v",
     "a": 157.5,
-    "b": 301.5,
+    "b": 325.5,
     "at": 288,
-    "label": "12'-0\"",
+    "label": "14'-0\"",
     "style": "room",
     "size": 3.6
    },
@@ -3374,18 +3883,18 @@
    {
     "o": "v",
     "a": 193.5,
-    "b": 283.5,
+    "b": 307.5,
     "at": 297,
-    "label": "7'-6\" sofa to TV",
+    "label": "9'-6\" sofa to TV",
     "style": "clear",
     "size": 2.8
    },
    {
     "o": "v",
     "a": 232.5,
-    "b": 283.5,
+    "b": 307.5,
     "at": 311,
-    "label": "4'-3\" table to TV",
+    "label": "6'-3\" table to TV",
     "style": "clear",
     "size": 2.8
    },
@@ -3415,6 +3924,16 @@
     "label": "3'-0\"",
     "style": "furn",
     "size": 2.8
+   },
+   {
+    "o": "v",
+    "a": 187.5,
+    "b": 226.5,
+    "at": 153,
+    "ext": 142.5,
+    "label": "3'-3\"",
+    "style": "clear",
+    "size": 2.6
    },
    {
     "o": "h",
@@ -3447,7 +3966,7 @@
     "o": "h",
     "a": 9,
     "b": 151.5,
-    "at": 372,
+    "at": 396.0,
     "label": "11'-10½\"",
     "style": "chain",
     "size": 3.2
@@ -3456,7 +3975,7 @@
     "o": "h",
     "a": 156,
     "b": 408,
-    "at": 372,
+    "at": 396.0,
     "label": "21'-0\"",
     "style": "chain",
     "size": 3.2
@@ -3473,9 +3992,9 @@
    {
     "o": "v",
     "a": 157.5,
-    "b": 301.5,
+    "b": 325.5,
     "at": 480,
-    "label": "12'-0\"",
+    "label": "14'-0\"",
     "style": "chain",
     "size": 3.2
    },
@@ -3500,25 +4019,25 @@
    {
     "o": "v",
     "a": 222,
-    "b": 301.5,
+    "b": 325.5,
     "at": -153,
-    "label": "6'-7½\"",
+    "label": "8'-7½\"",
     "style": "chain",
     "size": 3.2
    },
    {
     "o": "v",
     "a": 0,
-    "b": 124.5,
+    "b": 148.5,
     "at": -169,
-    "label": "10'-4½\" house corner to stair",
+    "label": "12'-4½\" house corner to stair",
     "style": "chain",
     "size": 3.2
    },
    {
     "o": "v",
-    "a": 124.5,
-    "b": 310.5,
+    "a": 148.5,
+    "b": 334.5,
     "at": -169,
     "label": "15'-6\"",
     "style": "chain",
@@ -3526,8 +4045,8 @@
    },
    {
     "o": "v",
-    "a": 310.5,
-    "b": 357.0,
+    "a": 334.5,
+    "b": 381.0,
     "at": -169,
     "label": "3'-10½\"",
     "style": "chain",
@@ -3536,18 +4055,18 @@
    {
     "o": "v",
     "a": 0,
-    "b": 310.5,
+    "b": 334.5,
     "at": -185,
-    "label": "25'-10½\" overall",
+    "label": "27'-10½\" overall",
     "style": "chain",
     "size": 3.2
    },
    {
     "o": "v",
-    "a": 124.5,
-    "b": 357.0,
+    "a": 148.5,
+    "b": 381.0,
     "at": -197,
-    "label": "S2 19'-4½\" · stair block overall (N-S)",
+    "label": "19'-4½\" stair tower + walkway (N-S)",
     "style": "chain",
     "size": 2.9
    },
@@ -3565,17 +4084,17 @@
     "o": "h",
     "a": 0,
     "b": 417,
-    "at": 388,
+    "at": 412.0,
     "label": "34'-9\" overall (S, entry side)",
     "style": "overall",
     "size": 4.2,
-    "ext": 310.5
+    "ext": 334.5
    },
    {
     "o": "h",
     "a": -93.0,
     "b": 0,
-    "at": 404,
+    "at": 428.0,
     "label": "7'-9\"",
     "style": "chain",
     "size": 3.2
@@ -3584,7 +4103,7 @@
     "o": "h",
     "a": 0,
     "b": 48.0,
-    "at": 404,
+    "at": 428.0,
     "label": "4'-0\"",
     "style": "chain",
     "size": 3.2
@@ -3593,172 +4112,78 @@
     "o": "h",
     "a": -93.0,
     "b": 48.0,
-    "at": 418,
-    "label": "S3 11'-9\" · stair block overall (E-W)",
+    "at": 442.0,
+    "label": "11'-9\" stair block overall (E-W)",
     "style": "chain",
     "size": 3.4,
-    "ext": 357.0
+    "ext": 381.0
    },
    {
     "o": "h",
     "a": -93.0,
     "b": 417,
-    "at": 434,
+    "at": 458.0,
     "label": "42'-6\" overall incl. stair block",
     "style": "overall",
     "size": 4.2,
-    "ext": 357.0
+    "ext": 381.0
    },
    {
     "o": "v",
-    "a": 187.5,
-    "b": 226.5,
-    "at": 153,
-    "ext": 142.5,
-    "label": "3'-3\"",
-    "style": "clear",
+    "a": 334.5,
+    "b": 378.0,
+    "at": 300,
+    "label": "3'-7½\"",
+    "style": "room",
     "size": 2.6
+   },
+   {
+    "o": "h",
+    "a": 417,
+    "b": 460.5,
+    "at": 214,
+    "label": "3'-7½\"",
+    "style": "room",
+    "size": 2.6
+   },
+   {
+    "o": "v",
+    "a": 153.0,
+    "b": 195.0,
+    "at": -82,
+    "label": "3'-6\"",
+    "style": "upper",
+    "size": 2.2
+   },
+   {
+    "o": "h",
+    "a": 336,
+    "b": 354,
+    "at": 316.5,
+    "label": "1'-6\"",
+    "style": "clear",
+    "size": 2.4
    }
   ],
   "texts": [
    {
-    "t": "3'-2\" pooja to table",
+    "t": "3'-9\" pooja to table",
     "at": [
-     198.672,
-     272.99
+     200.317,
+     293.668
     ],
     "size": 2.7,
     "weight": "bold",
     "color": "#3c7d77",
-    "rot": -60.945
+    "rot": -61.39
    },
    {
-    "t": "chairs ø8'-0\"",
+    "t": "chairs ø9'-0\"",
     "at": [
-     240,
-     280.5
+     246.0,
+     298.5
     ],
     "size": 2.7
-   },
-   {
-    "t": "MID LANDING",
-    "at": [
-     -18.0,
-     137.5
-    ],
-    "size": 2.5,
-    "weight": "bold"
-   },
-   {
-    "t": "+8'-11\" over WC",
-    "at": [
-     -18.0,
-     141.5
-    ],
-    "size": 2.3
-   },
-   {
-    "t": "7'-4½\" × 3'-6\"",
-    "at": [
-     -18.0,
-     145.5
-    ],
-    "size": 2.3
-   },
-   {
-    "t": "open to the back",
-    "at": [
-     -18.0,
-     153.5
-    ],
-    "size": 2.3
-   },
-   {
-    "t": "← E1 air",
-    "at": [
-     -18.0,
-     157.5
-    ],
-    "size": 2.3
-   },
-   {
-    "t": "FLIGHT B · 12 treads · 3'-6\" wide",
-    "at": [
-     -13.0,
-     240
-    ],
-    "size": 2.5,
-    "rot": -90
-   },
-   {
-    "t": "L1 +2'-6\"",
-    "at": [
-     -21.0,
-     345.5
-    ],
-    "size": 2.5
-   },
-   {
-    "t": "3'-6\" × 3'-6\"",
-    "at": [
-     -21.0,
-     349.0
-    ],
-    "size": 2.2
-   },
-   {
-    "t": "FLIGHT A · 4 treads",
-    "at": [
-     24.0,
-     347.5
-    ],
-    "size": 2.4
-   },
-   {
-    "t": "UP",
-    "at": [
-     58.0,
-     331.5
-    ],
-    "size": 3.4,
-    "weight": "bold",
-    "color": "#a9533f"
-   },
-   {
-    "t": "P1-2 · 0'-3\"",
-    "at": [
-     168,
-     146
-    ],
-    "size": 2.3,
-    "weight": "bold"
-   },
-   {
-    "t": "P2-2 · 0'-3\"",
-    "at": [
-     251,
-     146
-    ],
-    "size": 2.3,
-    "weight": "bold"
-   },
-   {
-    "t": "P4-1 · 0'-3\"",
-    "at": [
-     19,
-     149.5
-    ],
-    "size": 2.3,
-    "weight": "bold"
-   },
-   {
-    "t": "P3-2 · 0'-1½\"",
-    "at": [
-     224,
-     107
-    ],
-    "size": 2.3,
-    "weight": "bold"
    },
    {
     "t": "D1",
@@ -3799,26 +4224,6 @@
     "color": "#a9533f"
    },
    {
-    "t": "D5",
-    "at": [
-     -91.0,
-     152.5
-    ],
-    "size": 2.6,
-    "color": "#a9533f",
-    "rot": -90
-   },
-   {
-    "t": "D6",
-    "at": [
-     -91.0,
-     304.5
-    ],
-    "size": 2.6,
-    "color": "#a9533f",
-    "rot": -90
-   },
-   {
     "t": "O1",
     "at": [
      208.5,
@@ -3841,7 +4246,7 @@
     "t": "MD",
     "at": [
      378,
-     306
+     330.0
     ],
     "size": 3,
     "weight": "bold",
@@ -3851,49 +4256,171 @@
     "t": "ENTRY",
     "at": [
      378,
-     282
+     306.0
     ],
     "size": 3,
     "weight": "bold",
     "color": "#a9533f"
    },
    {
-    "t": "STAIR · 5 + 13 + 5 risers × 5 15/16\" · treads 1'-0\"",
+    "t": "FLIGHT B2 · 12 treads · 3'-6\" wide · UP to the roof",
     "at": [
-     -63.0,
-     86.5
+     -13.0,
+     267.0
+    ],
+    "size": 2.4,
+    "rot": -90
+   },
+   {
+    "t": "UP",
+    "at": [
+     -21.0,
+     346.0
+    ],
+    "size": 3.2,
+    "weight": "bold",
+    "color": "#a9533f"
+   },
+   {
+    "t": "DN · flight C",
+    "at": [
+     -67.5,
+     220.5
+    ],
+    "size": 2.4,
+    "weight": "bold",
+    "color": "#a9533f"
+   },
+   {
+    "t": "to ground",
+    "at": [
+     -67.5,
+     232.5
+    ],
+    "size": 2.1
+   },
+   {
+    "t": "WALKWAY over the store",
+    "at": [
+     -76.0,
+     314.0
+    ],
+    "size": 2.4,
+    "weight": "bold",
+    "rot": -90
+   },
+   {
+    "t": "to the entry landing and B2",
+    "at": [
+     -70.0,
+     314.0
+    ],
+    "size": 2.1,
+    "rot": -90
+   },
+   {
+    "t": "C2 9 treads + T2 above (to the roof)",
+    "at": [
+     -55.0,
+     286.0
+    ],
+    "size": 2.0,
+    "color": "#777",
+    "rot": -90
+   },
+   {
+    "t": "M2 landing above · +6'-5½\"",
+    "at": [
+     -30.0,
+     165.0
+    ],
+    "size": 2.3,
+    "color": "#777"
+   },
+   {
+    "t": "roof walk W2 above · +11'-5\"",
+    "at": [
+     -35.0,
+     321.0
+    ],
+    "size": 2.0,
+    "color": "#777",
+    "rot": -90
+   },
+   {
+    "t": "→ SE balcony to the 1F main door",
+    "at": [
+     24,
+     358.0
+    ],
+    "size": 2.1,
+    "color": "#a9533f"
+   },
+   {
+    "t": "STAIR TO THE ROOF · 13 + 10 risers × 5 15/16\" · treads 1'-0\"",
+    "at": [
+     -70.0,
+     110.5
     ],
     "size": 2.9,
     "weight": "bold"
    },
    {
-    "t": "flights 3'-6\" wide · landings +2'-6\", +8'-11\", +11'-5\"",
+    "t": "B2 over flight B · M2 +6'-5½\" · C2 · T2 + roof walk",
     "at": [
-     -63.0,
-     92.0
+     -70.0,
+     116.0
     ],
-    "size": 2.9,
-    "weight": "bold"
+    "size": 2.6
    },
    {
-    "t": "2BHK PLAN LAYOUT · option: front landing",
+    "t": "MUMTY above the roof: S1, S2, MT-E, MT-S, door D8 onto the roof",
+    "at": [
+     -70.0,
+     136.0
+    ],
+    "size": 2.5,
+    "color": "#777"
+   },
+   {
+    "t": "D7",
+    "at": [
+     421,
+     59
+    ],
+    "size": 2.6,
+    "color": "#a9533f"
+   },
+   {
+    "t": "1ST FLOOR · EXTENDED · 27'-10½\" deep · independent 2BHK",
     "at": [
      410,
-     456
+     480.0
     ],
     "size": 4.5,
     "weight": "bold",
     "anchor": "end"
    },
    {
-    "t": "1 unit = 1 inch · origin at NW outer corner of house",
+    "t": "1 unit = 1 inch · origin at NW outer corner of house · heights from the 1st floor (+11'-5\")",
     "at": [
      410,
-     462
+     486.0
     ],
     "size": 3,
     "color": "#666",
     "anchor": "end"
+   },
+   {
+    "t": "4'-1½\" table to coffee table",
+    "at": [
+     281.73,
+     234.667
+    ],
+    "size": 2.7,
+    "weight": "bold",
+    "color": "#3c7d77",
+    "rot": -10.886
    }
   ],
   "lines": [
@@ -3901,11 +4428,11 @@
     "pts": [
      [
       192,
-      289.5
+      313.5
      ],
      [
-      210.3446,
-      256.4798
+      213.634,
+      273.837
      ]
     ],
     "style": "clear"
@@ -3913,25 +4440,35 @@
    {
     "pts": [
      [
-      -42.0,
-      124.5
+      257.46,
+      241.835
      ],
      [
-      0.0,
-      124.5
+      306,
+      232.5
      ]
     ],
-    "style": "upper"
+    "style": "clear"
    }
   ],
   "paths": [
    {
-    "d": "M48.0,331.5 H-21.0 V145.5 H-67.5 V212.5",
+    "d": "M-21,340 V205",
     "stroke": "#a9533f",
     "sw": 0.35
    },
    {
-    "d": "M-70.0,207.0 L-67.5,212.5 L-65.0,207.0",
+    "d": "M-23.5,210.5 L-21,205 L-18.5,210.5",
+    "stroke": "#a9533f",
+    "sw": 0.35
+   },
+   {
+    "d": "M-67.5,264 V369 H378 V338",
+    "stroke": "#a9533f",
+    "sw": 0.35
+   },
+   {
+    "d": "M375.5,343.5 L378,338 L380.5,343.5",
     "stroke": "#a9533f",
     "sw": 0.35
    }
@@ -3939,10 +4476,10 @@
   "circles": [
    {
     "c": [
-     222,
-     235.5
+     228.0,
+     247.5
     ],
-    "r": 48,
+    "r": 54.0,
     "stroke": "#888",
     "sw": 0.25,
     "dash": "1.5,1"
@@ -3951,7 +4488,7 @@
   "compass": {
    "at": [
     458,
-    402
+    426.0
    ],
    "r": 10
   }
@@ -3959,822 +4496,62 @@
  "legend": {
   "summary": [
    [
-    "Built-up",
-    "house 899 + stair block 166 = 1065 sq ft · 9\" outer, 4½\" inner"
+    "Level",
+    "1st floor +11'-5\" above ground · ceiling 11'-0\" · roof top +22'-10\" above ground"
    ],
    [
-    "Orientation",
-    "turned 45°: Wall A (main entry) faces SE, Wall B NE, Wall C NW, Wall D SW · N/E/S/W in the drawings are plan directions"
+    "Unit",
+    "independent 2BHK on the ground-floor walls: the same rooms (extended: kitchen and dining + living 14'-0\" deep), kitchen over kitchen, baths over baths"
    ],
    [
-    "Sheds",
-    "roof slab projections at +11'-0\": 4'-0\" on the SE and NE sides, 2'-0\" on the NW and SW sides, part of the terrace (table below)"
+    "Entry",
+    "ground stair to the 1F landing → walkway over the store → entry landing → SE balcony → main door MD into the living room"
    ],
    [
-    "Living",
-    "10'-0\" × 12'-0\" (SE) · L sofa 11'-9\" × 7'-0\", 7-8 seats · TV unit 4'-6\""
+    "Balconies",
+    "4'-0\" on the SE and NE sides (3'-7½\" clear inside 4½\" × 3'-0\" walls), on the ground-floor sheds; the SE one is also the entry walk"
    ],
    [
-    "Dining",
-    "11'-0\" × 12'-0\" (SW) · round table ø4'-0\", 4 seats · 3'-6\" to DL-S (Wall A) and KT-E (P6) · 4'-6\" to the MB-S / B2-S line at O1"
-   ],
-   [
-    "Pooja",
-    "3'-0\" × 1'-0\" on Wall A in the corner with P6, facing north"
-   ],
-   [
-    "Kitchen",
-    "L, 100 sq ft · K1 sink on Wall D, K2 hob under W1 · fridge 3'-3\" wide in the P4 / P5 corner, back on MB-S · O2 5'-9\" to dining, P6 6'-3\" screens the hob"
-   ],
-   [
-    "Master",
-    "14'-0\" × 12'-0\" (NW) · king bed, head on Wall C · attached bath"
+    "Back terrace",
+    "2'-0\" on the NW and SW sides behind the bedrooms, walled on the shed edge (1'-7½\" clear) · joins the NE balcony"
    ],
    [
     "Bedroom 2",
-    "14'-0\" × 12'-0\" (NE) · king bed, head on Wall C"
+    "door D7 (3'-0\", glazed) onto the NE balcony where the ground floor has window W4"
    ],
    [
-    "Attached bath",
-    "7'-6\" × 5'-0\" along P4, off the master (D3) · basin, WC, shower · exhaust E1 into the space under the stair"
+    "Stair to roof",
+    "B2 12 treads over flight B · M2 +6'-5½\" · C2 9 treads back over the walkway · T2 + roof walk W2 · 3'-6\" wide · headroom ≥ 7'-5½\""
    ],
    [
-    "External WC",
-    "3'-6\" × 4'-0\" under the mid landing (+8'-11\", about 8'-5\" clear) · WC only · door D5 · exhaust E3"
+    "Mumty",
+    "S1 and S2 rise to a mumty roof 8'-0\" above the roof · door D8 onto the roof"
    ],
    [
-    "Common bath",
-    "4'-6\" × 7'-6\" off the lobby (D4)"
-   ],
-   [
-    "Lobby",
-    "4'-6\" × 4'-1½\" · bedroom doors D1, D2 · open to dining (O1)"
-   ],
-   [
-    "Stair block",
-    "11'-9\" (E-W) × 19'-4½\" (N-S) overall, L-shaped, 166 sq ft · starts 10'-4½\" from the NW corner, runs 3'-10½\" past Wall A"
-   ],
-   [
-    "Stair",
-    "3'-6\" flights · A 4 treads, L1 3'-6\" sq at +2'-6\" · B 12 treads up Wall D, mid 7'-4½\" × 3'-6\" at +8'-11\" · C 4 to +11'-5\" · top landing opens south onto a walkway over the store and a canopy over the entry, reaching the house terrace at its SW corner"
-   ],
-   [
-    "Store",
-    "3'-6\" × 14'-3\" clear, 50 sq ft · under flight C (2'-9\"), the top landing (3'-6\") and the terrace walkway (8'-0\", 11'-0\" ceiling) · washing machine · door D6"
-   ],
-   [
-    "Terrace",
-    "roof slab 5\" at +11'-0\" (top +11'-5\") carried out over the sheds · until the 1st floor is built, a 4½\" × 3'-0\" parapet on the shed edges · stair railings 3'-0\""
-   ],
-   [
-    "1st floor",
-    "independent 2BHK on these walls (see 2bhk_plan_layout_floor1.svg); the sheds become its balconies and back terrace"
+    "Roof",
+    "5\" slab with sheds as on the ground floor (4'-0\" SE + NE, 2'-0\" NW + SW) · terrace parapet 4½\" × 3'-0\" on the shed edges"
    ]
   ],
   "wall_notes": [
-   "S1-S5: stair block walls, 4½\" (east side is Wall D of the house).",
+   "S1, S2, S4: stair tower walls, 4½\", up to the mumty roof; S4 drops to the roof slab under the roof walk.",
+   "BW-SE, BW-NE, BW-NW, BW-SW: balcony and back-terrace walls on the ground-floor shed edges, 3'-0\" high.",
    "Outer walls measured along the outer face; inner walls end to end between the walls they meet.",
    "Pieces: the solid wall between openings, named <wall>-<n>; outer pieces include the corners."
   ],
-  "assumptions": [
-   "Ceiling 11'-0\" clear (given); 5\" slab assumed, so floor to floor 11'-5\".",
-   "Doors 7'-0\" high. Window heads 7'-0\"; sills 3'-0\", kitchen 3'-6\" (above the counter).",
-   "Exhausts E1, E2 (2'-0\" wide) and E3 (1'-6\"): 1'-6\" high at a 5'-6\" sill.",
-   "Table ø4'-0\" (the image showed ø5'-0\"), 4 seats; chair zone ø8'-0\" with chairs pulled out 2'-0\".",
-   "King beds 6'-0\" × 6'-9\" incl. a 6\" headboard (the image showed 6'-6\" × 5'-0\").",
-   "Terrace access: walkway + canopy slabs 5\" at +11'-0\" on S2, S3, S4 and Wall A, with one 9\" × 9\" column C1 at the entry corner; 8'-6\" headroom over L1.",
-   "Sheds: the 5\" roof slab carried out as a cantilever, top level with the terrace, with the terrace parapet on its edge; slab and edge beam to be sized by the structural engineer.",
-   "SE shed starts at the entry canopy (no railing between them); SW shed stops at the stair block, where the parapet steps in to Wall D.",
-   "Fridge 3'-3\" (39\") wide × 2'-6\" deep, back against P4 (wall MB-S), side against P5."
-  ],
   "room_wall_notes": [
    "One name per wall. A wall shared by two rooms keeps one name (bedroom first, then bath, kitchen, dining, stair block);",
-   "the rooms on both sides are listed. Length runs along the named room's face, between the corner / junction blocks."
+   "the rooms on both sides are listed. Length runs along the named room's face, between the corner / junction blocks.",
+   "Names start with 1 on this floor (1MB-N is the 1st-floor master bedroom's north wall)."
+  ],
+  "assumptions": [
+   "Extended option: the house is 2'-0\" deeper (27'-10½\"). The kitchen and the dining + living room take it; bedrooms, baths and lobby are unchanged. Wall A with all on it, the dining table and the stair block sit 2'-0\" further south.",
+   "Attached bath: WC on P4 beside the shower, basin on P8. Common bath 7'-9\" (P3 3\" into the lobby, which is 3'-10½\"); bedroom doors D1, D2 unchanged, 3'-6\" wide.",
+   "Dining table ø5'-0\", 6 seats; TV unit 1'-6\" clear of the main door, as on the ground floor.",
+   "Walls stacked on the ground-floor walls; rooms, doors and windows repeat the ground floor except D7 and E1.",
+   "Attached-bath exhaust E1 at an 8'-0\" sill so it clears the B2 treads; it opens into the stair tower.",
+   "Stair tower walls carried on beams BM-N, BM-W, BM-C at this level and piers PR-1, PR-2, so the ground stair keeps its railings.",
+   "Balconies and roof sheds are cantilevers with walls on their edges: slab and edge beams by the structural engineer.",
+   "The ground floor's terrace parapets are left out once this floor is built; the balcony and back-terrace walls stand on the same shed edges instead."
   ]
- },
- "junctions": [
-  {
-   "id": "J1",
-   "rect": [
-    0,
-    0,
-    12,
-    9
-   ],
-   "walls": [
-    "Wall C",
-    "Wall D"
-   ],
-   "rooms": [
-    "Master bedroom"
-   ],
-   "note": "outer corner: 1'-0\" along Wall A/C × 9\""
-  },
-  {
-   "id": "J2",
-   "rect": [
-    177,
-    0,
-    181.5,
-    9
-   ],
-   "walls": [
-    "P1",
-    "Wall C"
-   ],
-   "rooms": [
-    "Common bath",
-    "Master bedroom"
-   ]
-  },
-  {
-   "id": "J3",
-   "rect": [
-    235.5,
-    0,
-    240,
-    9
-   ],
-   "walls": [
-    "P2",
-    "Wall C"
-   ],
-   "rooms": [
-    "Bedroom 2",
-    "Common bath"
-   ]
-  },
-  {
-   "id": "J4",
-   "rect": [
-    405,
-    0,
-    417,
-    9
-   ],
-   "walls": [
-    "Wall B",
-    "Wall C"
-   ],
-   "rooms": [
-    "Bedroom 2"
-   ],
-   "note": "outer corner: 1'-0\" along Wall A/C × 9\""
-  },
-  {
-   "id": "J5",
-   "rect": [
-    177,
-    99,
-    181.5,
-    103.5
-   ],
-   "walls": [
-    "P1",
-    "P3"
-   ],
-   "rooms": [
-    "Common bath",
-    "Lobby"
-   ]
-  },
-  {
-   "id": "J6",
-   "rect": [
-    235.5,
-    99,
-    240,
-    103.5
-   ],
-   "walls": [
-    "P2",
-    "P3"
-   ],
-   "rooms": [
-    "Common bath",
-    "Lobby"
-   ]
-  },
-  {
-   "id": "J7",
-   "rect": [
-    -93.0,
-    124.5,
-    -88.5,
-    129.0
-   ],
-   "walls": [
-    "S1",
-    "S2"
-   ],
-   "rooms": [
-    "External WC"
-   ]
-  },
-  {
-   "id": "J8",
-   "rect": [
-    -46.5,
-    124.5,
-    -42.0,
-    129.0
-   ],
-   "walls": [
-    "S1",
-    "S4"
-   ],
-   "rooms": [
-    "External WC",
-    "Staircase"
-   ]
-  },
-  {
-   "id": "J9",
-   "rect": [
-    0,
-    153,
-    9,
-    157.5
-   ],
-   "walls": [
-    "P4",
-    "Wall D"
-   ],
-   "rooms": [
-    "Attached bath",
-    "Master bedroom"
-   ]
-  },
-  {
-   "id": "J10",
-   "rect": [
-    99,
-    153,
-    103.5,
-    157.5
-   ],
-   "walls": [
-    "P4",
-    "P5"
-   ],
-   "rooms": [
-    "Attached bath",
-    "Kitchen"
-   ]
-  },
-  {
-   "id": "J11",
-   "rect": [
-    177,
-    153,
-    181.5,
-    157.5
-   ],
-   "walls": [
-    "P1",
-    "P4"
-   ],
-   "rooms": [
-    "Dining + living",
-    "Lobby",
-    "Master bedroom"
-   ]
-  },
-  {
-   "id": "J12",
-   "rect": [
-    235.5,
-    153,
-    240,
-    157.5
-   ],
-   "walls": [
-    "P2",
-    "P7"
-   ],
-   "rooms": [
-    "Bedroom 2",
-    "Dining + living",
-    "Lobby"
-   ]
-  },
-  {
-   "id": "J13",
-   "rect": [
-    408,
-    153,
-    417,
-    157.5
-   ],
-   "walls": [
-    "P7",
-    "Wall B"
-   ],
-   "rooms": [
-    "Bedroom 2",
-    "Dining + living"
-   ]
-  },
-  {
-   "id": "J14",
-   "rect": [
-    -93.0,
-    177.0,
-    -88.5,
-    181.5
-   ],
-   "walls": [
-    "S2",
-    "S5"
-   ],
-   "rooms": [
-    "External WC",
-    "Store"
-   ]
-  },
-  {
-   "id": "J15",
-   "rect": [
-    -46.5,
-    177.0,
-    -42.0,
-    181.5
-   ],
-   "walls": [
-    "S4",
-    "S5"
-   ],
-   "rooms": [
-    "External WC",
-    "Store"
-   ]
-  },
-  {
-   "id": "J16",
-   "rect": [
-    0,
-    217.5,
-    9,
-    222
-   ],
-   "walls": [
-    "P8",
-    "Wall D"
-   ],
-   "rooms": [
-    "Attached bath",
-    "Kitchen"
-   ]
-  },
-  {
-   "id": "J17",
-   "rect": [
-    99,
-    217.5,
-    103.5,
-    222
-   ],
-   "walls": [
-    "P5",
-    "P8"
-   ],
-   "rooms": [
-    "Attached bath",
-    "Kitchen"
-   ]
-  },
-  {
-   "id": "J18",
-   "rect": [
-    0,
-    301.5,
-    12,
-    310.5
-   ],
-   "walls": [
-    "Wall A",
-    "Wall D"
-   ],
-   "rooms": [
-    "Kitchen",
-    "Staircase"
-   ],
-   "note": "outer corner: 1'-0\" along Wall A/C × 9\""
-  },
-  {
-   "id": "J19",
-   "rect": [
-    151.5,
-    301.5,
-    156,
-    310.5
-   ],
-   "walls": [
-    "P6",
-    "Wall A"
-   ],
-   "rooms": [
-    "Dining + living",
-    "Kitchen"
-   ]
-  },
-  {
-   "id": "J20",
-   "rect": [
-    405,
-    301.5,
-    417,
-    310.5
-   ],
-   "walls": [
-    "Wall A",
-    "Wall B"
-   ],
-   "rooms": [
-    "Dining + living"
-   ],
-   "note": "outer corner: 1'-0\" along Wall A/C × 9\""
-  },
-  {
-   "id": "J21",
-   "rect": [
-    -93.0,
-    352.5,
-    -88.5,
-    357.0
-   ],
-   "walls": [
-    "S2",
-    "S3"
-   ],
-   "rooms": [
-    "Store"
-   ]
-  },
-  {
-   "id": "J22",
-   "rect": [
-    -46.5,
-    352.5,
-    -42.0,
-    357.0
-   ],
-   "walls": [
-    "S3",
-    "S4"
-   ],
-   "rooms": [
-    "Staircase",
-    "Store"
-   ]
-  }
- ],
- "railings": [
-  {
-   "id": "R1",
-   "name": "entry: along flight A (south side)",
-   "from": [
-    48,
-    354.75,
-    5.957
-   ],
-   "to": [
-    0,
-    354.75,
-    29.782
-   ],
-   "height": 36
-  },
-  {
-   "id": "R2",
-   "name": "entry: along landing L1 (south side)",
-   "from": [
-    0,
-    354.75,
-    29.782
-   ],
-   "to": [
-    -42,
-    354.75,
-    29.782
-   ],
-   "height": 36
-  },
-  {
-   "id": "R3",
-   "name": "top: mid landing, north edge",
-   "from": [
-    0,
-    126.75,
-    107.217
-   ],
-   "to": [
-    -88.5,
-    126.75,
-    107.217
-   ],
-   "height": 36,
-   "clip_under_upper": true
-  },
-  {
-   "id": "R4",
-   "name": "top: mid landing, west edge",
-   "from": [
-    -90.75,
-    124.5,
-    107.217
-   ],
-   "to": [
-    -90.75,
-    166.5,
-    107.217
-   ],
-   "height": 36,
-   "clip_under_upper": true
-  },
-  {
-   "id": "R5",
-   "name": "top: flight C, west side",
-   "from": [
-    -90.75,
-    166.5,
-    113.174
-   ],
-   "to": [
-    -90.75,
-    214.5,
-    137.0
-   ],
-   "height": 36,
-   "clip_under_upper": true
-  },
-  {
-   "id": "R6",
-   "name": "top: flight C, east side",
-   "from": [
-    -44.25,
-    166.5,
-    113.174
-   ],
-   "to": [
-    -44.25,
-    214.5,
-    137.0
-   ],
-   "height": 36,
-   "clip_under_upper": true
-  },
-  {
-   "id": "R7",
-   "name": "top: top landing + walkway, west edge",
-   "from": [
-    -90.75,
-    214.5,
-    137.0
-   ],
-   "to": [
-    -90.75,
-    352.5,
-    137.0
-   ],
-   "height": 36,
-   "only_if_top": true
-  },
-  {
-   "id": "R7b",
-   "name": "walkway west edge past the 1st-floor stair tower (S2 walls the rest)",
-   "from": [
-    -90.75,
-    321.0,
-    137.0
-   ],
-   "to": [
-    -90.75,
-    352.5,
-    137.0
-   ],
-   "height": 36,
-   "only_if_upper": true
-  },
-  {
-   "id": "R9",
-   "name": "top: top landing + walkway, east edge",
-   "from": [
-    -44.25,
-    214.5,
-    137.0
-   ],
-   "to": [
-    -44.25,
-    310.5,
-    137.0
-   ],
-   "height": 36,
-   "only_if_top": true
-  },
-  {
-   "id": "R10",
-   "name": "walkway + canopy, south edge",
-   "from": [
-    -90.75,
-    354.75,
-    137.0
-   ],
-   "to": [
-    48,
-    354.75,
-    137.0
-   ],
-   "height": 36
-  },
-  {
-   "id": "R12",
-   "name": "canopy, north edge over the flight B lane (left out once flight B2 to the roof is built)",
-   "from": [
-    -42,
-    312.75,
-    137.0
-   ],
-   "to": [
-    0,
-    312.75,
-    137.0
-   ],
-   "height": 36,
-   "only_if_top": true
-  }
- ],
- "columns": [
-  {
-   "id": "C1",
-   "name": "column under the entry canopy",
-   "rect": [
-    39.0,
-    348.0,
-    48.0,
-    357.0
-   ],
-   "z": [
-    0,
-    132
-   ]
-  }
- ],
- "terrace": {
-  "slab": {
-   "rect": [
-    0,
-    0,
-    417,
-    310.5
-   ],
-   "z": [
-    132,
-    137
-   ]
-  },
-  "parapets": [
-   {
-    "id": "PT-NW",
-    "name": "on the NW shed edge, both corners",
-    "rect": [
-     -24,
-     -24,
-     465,
-     -19.5
-    ],
-    "z": [
-     137,
-     173
-    ],
-    "only_if_top": true
-   },
-   {
-    "id": "PT-NE",
-    "name": "on the NE shed edge",
-    "rect": [
-     460.5,
-     -19.5,
-     465,
-     358.5
-    ],
-    "z": [
-     137,
-     173
-    ],
-    "only_if_top": true
-   },
-   {
-    "id": "PT-SE",
-    "name": "on the SE shed edge, from the entry canopy",
-    "rect": [
-     48.0,
-     354,
-     460.5,
-     358.5
-    ],
-    "z": [
-     137,
-     173
-    ],
-    "only_if_top": true
-   },
-   {
-    "id": "PT-SW",
-    "name": "on the SW shed edge, house corner to the stair block",
-    "rect": [
-     -24,
-     -19.5,
-     -19.5,
-     124.5
-    ],
-    "z": [
-     137,
-     173
-    ],
-    "only_if_top": true
-   },
-   {
-    "id": "PT-ST1",
-    "name": "SW shed's end, over the open mid landing",
-    "rect": [
-     -19.5,
-     120,
-     4.5,
-     124.5
-    ],
-    "z": [
-     137,
-     173
-    ],
-    "only_if_top": true
-   },
-   {
-    "id": "PT-ST2",
-    "name": "on Wall D over the flight B lane, to the entry canopy",
-    "rect": [
-     0,
-     124.5,
-     4.5,
-     310.5
-    ],
-    "z": [
-     137,
-     173
-    ],
-    "only_if_top": true
-   }
-  ],
-  "sheds": [
-   {
-    "id": "SH-SE",
-    "faces": "SE",
-    "wall": "Wall A",
-    "rect": [
-     48.0,
-     310.5,
-     417,
-     358.5
-    ],
-    "note": "over the main entry side, from the entry canopy to the house corner"
-   },
-   {
-    "id": "SH-NE",
-    "faces": "NE",
-    "wall": "Wall B",
-    "rect": [
-     417,
-     -24,
-     465,
-     358.5
-    ],
-    "note": "full side, wraps both corners"
-   },
-   {
-    "id": "SH-NW",
-    "faces": "NW",
-    "wall": "Wall C",
-    "rect": [
-     -24,
-     -24,
-     417,
-     0
-    ],
-    "note": "full side, wraps the west corner"
-   },
-   {
-    "id": "SH-SW",
-    "faces": "SW",
-    "wall": "Wall D",
-    "rect": [
-     -24,
-     0,
-     0,
-     124.5
-    ],
-    "note": "house corner to the stair block"
-   }
-  ],
-  "parapet_note": "It steps in to Wall D over the stair well. Once the 1st floor is built these are left out: its balcony and back-terrace walls stand on the same shed edges instead."
  }
 }

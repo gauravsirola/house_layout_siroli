@@ -6,7 +6,7 @@ from xml.sax.saxutils import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from layoutlib import (ROOT, LAYOUT, load, fi, thick, walls_by_id, wall_thickness, wall_extent, wall_openings,
-                       face_length, face_openings, opening_size, wall_length, size_in, shed_size)
+                       face_length, face_openings, opening_size, wall_length, size_in, shed_size, wall_parts)
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "2bhk_plan_legend.svg")
 L = load()
@@ -124,8 +124,10 @@ h2("Room walls (one name per wall: own thickness × own length)")
 rc = [X0, X0 + 62, X0 + 128, X0 + 248, X0 + 600]
 header(rc, ["Wall", "Part of", "Thickness × length", "Rooms on its two sides", "Openings"])
 for i, rw in enumerate(L["room_walls"]):
+    parts = wall_parts(L, rw)
+    split = len(parts) > 1
     y += 21
-    zebra(i, y - 15, 21)
+    zebra(i, y - 15, 38 if split else 21)
     ops = face_openings(L, rw)
     a, b = rw.get("sides", [[rw["room"]], ["—"]])
     t(rc[0], y, rw["id"], 12.5, "bold", S.get("room_wall", "#6b4fa0"))
@@ -134,6 +136,11 @@ for i, rw in enumerate(L["room_walls"]):
     t(rc[3], y, f"{', '.join(a)}  |  {', '.join(b)}", 12.5)
     t(rc[4], y, ", ".join(opening_size(op) if op["type"] == "railing" else f"{op['id']} {opening_size(op)}"
                           for op in ops) or "—", 12.5)
+    if split:                                     # the wall piece by piece, with the openings between
+        y += 17
+        t(rc[1], y, "pieces: " + "  ·  ".join(f"{p['name']} {fi(p['b'] - p['a'])}" if p["kind"] == "piece"
+                                              else f"[{p['id'] if p['type'] != 'railing' else 'railing'} {fi(p['b'] - p['a'])}]"
+                                              for p in parts), 11.5, fill=G)
 y += 22
 for s in L["legend"].get("room_wall_notes", []):
     t(X0, y, s, 12, fill=G, italic=True); y += 18

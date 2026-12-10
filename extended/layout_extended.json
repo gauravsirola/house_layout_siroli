@@ -23,7 +23,14 @@
     "Wall C": "NW",
     "Wall D": "SW"
    }
-  }
+  },
+  "upper_floors": [
+   {
+    "file": "layout_extended_floor1.json",
+    "suffix": "_floor1",
+    "name": "1st floor"
+   }
+  ]
  },
  "styles": {
   "bg": "#fafaf8",
@@ -147,7 +154,7 @@
      181.5,
      9,
      235.5,
-     99
+     102.0
     ]
    ],
    "color": "#e2ebee",
@@ -171,7 +178,7 @@
      "weight": "bold"
     },
     {
-     "t": "4'-6\" × 7'-6\"",
+     "t": "4'-6\" × 7'-9\"",
      "at": [
       208.5,
       24.98
@@ -179,7 +186,7 @@
      "size": 3.4
     },
     {
-     "t": "34 sq ft",
+     "t": "35 sq ft",
      "at": [
       208.5,
       28.98
@@ -195,7 +202,7 @@
    "rects": [
     [
      181.5,
-     99,
+     102.0,
      235.5,
      157.5
     ]
@@ -212,7 +219,7 @@
      "weight": "bold"
     },
     {
-     "t": "4'-6\" × 4'-1½\"",
+     "t": "4'-6\" × 3'-10½\"",
      "at": [
       208.5,
       117.99
@@ -581,9 +588,9 @@
    "kind": "partition",
    "rect": [
     181.5,
-    99,
+    102.0,
     235.5,
-    103.5
+    106.5
    ],
    "axis": "x",
    "height": 132,
@@ -783,7 +790,15 @@
    ],
    "label": {
     "mode": "band",
-    "at": 60
+    "at": 60,
+    "pieces": {
+     "2": {
+      "at": [
+       168,
+       146
+      ]
+     }
+    }
    },
    "sides": [
     [
@@ -808,7 +823,15 @@
    ],
    "label": {
     "mode": "band",
-    "at": 140
+    "at": 140,
+    "pieces": {
+     "1": {
+      "at": [
+       19,
+       149.5
+      ]
+     }
+    }
    },
    "sides": [
     [
@@ -930,7 +953,15 @@
    ],
    "label": {
     "mode": "band",
-    "at": 60
+    "at": 60,
+    "pieces": {
+     "2": {
+      "at": [
+       251,
+       146
+      ]
+     }
+    }
    },
    "sides": [
     [
@@ -975,14 +1006,22 @@
    "wall": "P3",
    "face": [
     181.5,
-    99,
+    102.0,
     235.5,
-    99
+    102.0
    ],
    "label": {
     "mode": "band",
     "at": 192.75,
-    "size": 2.0
+    "size": 2.0,
+    "pieces": {
+     "2": {
+      "at": [
+       224,
+       110.0
+      ]
+     }
+    }
    },
    "sides": [
     [
@@ -1055,7 +1094,16 @@
    "label": {
     "mode": "band",
     "at": 202.5,
-    "size": 2.8
+    "size": 2.8,
+    "pieces": {
+     "1": {
+      "at": [
+       13.5,
+       165.5
+      ],
+      "anchor": "start"
+     }
+    }
    },
    "sides": [
     [
@@ -1492,15 +1540,15 @@
    "swing": {
     "hinge": [
      234,
-     99
+     102.0
     ],
     "leaf": [
      234,
-     69
+     72.0
     ],
     "closed": [
      204,
-     99
+     102.0
     ],
     "sweep": 1
    }
@@ -2098,10 +2146,10 @@
       33
      ],
      "rect": [
+      26,
+      200,
       44,
-      157.5,
-      62,
-      175
+      217.5
      ]
     }
    ],
@@ -2109,8 +2157,8 @@
     {
      "t": "basin",
      "at": [
-      53,
-      166
+      35,
+      209
      ],
      "size": 2.8
     }
@@ -2129,10 +2177,10 @@
       16
      ],
      "rect": [
-      26,
-      190.5,
       44,
-      217.5
+      157.5,
+      62,
+      184.5
      ]
     }
    ],
@@ -2140,8 +2188,8 @@
     {
      "t": "WC",
      "at": [
-      35,
-      204
+      53,
+      171
      ],
      "size": 3
     }
@@ -2436,99 +2484,9 @@
      ],
      "c": [
       228.0,
-      253.5
+      247.5
      ],
      "r": 30.0
-    },
-    {
-     "shape": "rect",
-     "fill": "#b9a888",
-     "z": [
-      0,
-      18
-     ],
-     "rect": [
-      254.641,
-      265.5,
-      270.641,
-      281.5
-     ],
-     "only3d": true
-    },
-    {
-     "shape": "rect",
-     "fill": "#b9a888",
-     "z": [
-      0,
-      18
-     ],
-     "rect": [
-      220.0,
-      285.5,
-      236.0,
-      301.5
-     ],
-     "only3d": true
-    },
-    {
-     "shape": "rect",
-     "fill": "#b9a888",
-     "z": [
-      0,
-      18
-     ],
-     "rect": [
-      185.359,
-      265.5,
-      201.359,
-      281.5
-     ],
-     "only3d": true
-    },
-    {
-     "shape": "rect",
-     "fill": "#b9a888",
-     "z": [
-      0,
-      18
-     ],
-     "rect": [
-      185.359,
-      225.5,
-      201.359,
-      241.5
-     ],
-     "only3d": true
-    },
-    {
-     "shape": "rect",
-     "fill": "#b9a888",
-     "z": [
-      0,
-      18
-     ],
-     "rect": [
-      220.0,
-      205.5,
-      236.0,
-      221.5
-     ],
-     "only3d": true
-    },
-    {
-     "shape": "rect",
-     "fill": "#b9a888",
-     "z": [
-      0,
-      18
-     ],
-     "rect": [
-      254.641,
-      225.5,
-      270.641,
-      241.5
-     ],
-     "only3d": true
     }
    ],
    "labels": [
@@ -2536,7 +2494,7 @@
      "t": "TABLE ø5'-0\"",
      "at": [
       228.0,
-      251.5
+      245.5
      ],
      "size": 3,
      "weight": "bold"
@@ -2545,7 +2503,7 @@
      "t": "round, 6 seats",
      "at": [
       228.0,
-      256.0
+      250.0
      ],
      "size": 2.7
     }
@@ -2823,9 +2781,9 @@
       20
      ],
      "rect": [
-      282.0,
+      282,
       307.5,
-      336.0,
+      336,
       325.5
      ]
     },
@@ -2837,9 +2795,9 @@
       60
      ],
      "rect": [
-      287.0,
+      287,
       323.0,
-      331.0,
+      331,
       324.5
      ],
      "only3d": true
@@ -2849,7 +2807,7 @@
     {
      "t": "TV UNIT 4'-6\" × 1'-6\"",
      "at": [
-      309.0,
+      309,
       316.5
      ],
      "size": 2.8
@@ -3226,9 +3184,9 @@
    {
     "o": "v",
     "a": 9,
-    "b": 99,
+    "b": 102.0,
     "at": 230,
-    "label": "7'-6\"",
+    "label": "7'-9\"",
     "style": "room",
     "size": 3.6
    },
@@ -3243,10 +3201,10 @@
    },
    {
     "o": "v",
-    "a": 103.5,
+    "a": 106.5,
     "b": 153,
     "at": 228,
-    "label": "4'-1½\"",
+    "label": "3'-10½\"",
     "style": "room",
     "size": 2.8
    },
@@ -3334,18 +3292,18 @@
    {
     "o": "v",
     "a": 157.5,
-    "b": 223.5,
+    "b": 217.5,
     "at": 228.0,
-    "label": "5'-6\" to MB-S / B2-S line",
+    "label": "5'-0\" to MB-S / B2-S line",
     "style": "clear",
     "size": 3
    },
    {
     "o": "v",
-    "a": 283.5,
+    "a": 277.5,
     "b": 325.5,
     "at": 228.0,
-    "label": "3'-6\" to DL-S",
+    "label": "4'-0\" to DL-S",
     "style": "clear",
     "size": 3
    },
@@ -3353,7 +3311,7 @@
     "o": "h",
     "a": 156.0,
     "b": 198.0,
-    "at": 253.5,
+    "at": 247.5,
     "label": "3'-6\" to KT-E",
     "style": "clear",
     "size": 3
@@ -3635,7 +3593,7 @@
    },
    {
     "o": "h",
-    "a": 336.0,
+    "a": 336,
     "b": 354,
     "at": 316.5,
     "label": "1'-6\"",
@@ -3645,21 +3603,21 @@
   ],
   "texts": [
    {
-    "t": "3'-4\" pooja to table",
+    "t": "3'-9\" pooja to table",
     "at": [
-     199.783,
-     296.362
+     200.317,
+     293.668
     ],
     "size": 2.7,
     "weight": "bold",
     "color": "#3c7d77",
-    "rot": -59.036
+    "rot": -61.39
    },
    {
     "t": "chairs ø9'-0\"",
     "at": [
      246.0,
-     304.5
+     298.5
     ],
     "size": 2.7
    },
@@ -3746,42 +3704,6 @@
     "size": 3.4,
     "weight": "bold",
     "color": "#a9533f"
-   },
-   {
-    "t": "P1-2 · 0'-3\"",
-    "at": [
-     168,
-     146
-    ],
-    "size": 2.3,
-    "weight": "bold"
-   },
-   {
-    "t": "P2-2 · 0'-3\"",
-    "at": [
-     251,
-     146
-    ],
-    "size": 2.3,
-    "weight": "bold"
-   },
-   {
-    "t": "P4-1 · 0'-3\"",
-    "at": [
-     19,
-     149.5
-    ],
-    "size": 2.3,
-    "weight": "bold"
-   },
-   {
-    "t": "P3-2 · 0'-1½\"",
-    "at": [
-     224,
-     107
-    ],
-    "size": 2.3,
-    "weight": "bold"
    },
    {
     "t": "D1",
@@ -3919,6 +3841,17 @@
     "anchor": "end"
    },
    {
+    "t": "4'-1½\" table to coffee table",
+    "at": [
+     281.73,
+     234.667
+    ],
+    "size": 2.7,
+    "weight": "bold",
+    "color": "#3c7d77",
+    "rot": -10.886
+   },
+   {
     "t": "E1 10\" × 10\" · sill 7'-4\"",
     "at": [
      -3.5,
@@ -3928,17 +3861,6 @@
     "weight": "bold",
     "color": "#1f5a85",
     "rot": -90
-   },
-   {
-    "t": "4'-3\" table to coffee table",
-    "at": [
-     281.484,
-     236.6
-    ],
-    "size": 2.7,
-    "weight": "bold",
-    "color": "#3c7d77",
-    "rot": -15.068
    }
   ],
   "lines": [
@@ -3949,8 +3871,8 @@
       313.5
      ],
      [
-      212.565,
-      279.225
+      213.634,
+      273.837
      ]
     ],
     "style": "clear"
@@ -3971,8 +3893,8 @@
    {
     "pts": [
      [
-      256.968,
-      245.701
+      257.46,
+      241.835
      ],
      [
       306,
@@ -3998,7 +3920,7 @@
    {
     "c": [
      228.0,
-     253.5
+     247.5
     ],
     "r": 54.0,
     "stroke": "#888",
@@ -4034,7 +3956,7 @@
    ],
    [
     "Dining",
-    "11'-0\" × 14'-0\" (SW) · round table ø5'-0\", 6 seats · 3'-6\" to DL-S (Wall A) and KT-E (P6) · 5'-6\" to the MB-S / B2-S line at O1"
+    "11'-0\" × 14'-0\" (SW) · round table ø5'-0\", 6 seats · 4'-0\" to DL-S (Wall A), 3'-6\" to KT-E (P6) · 5'-0\" to the MB-S / B2-S line at O1"
    ],
    [
     "Pooja",
@@ -4054,7 +3976,7 @@
    ],
    [
     "Attached bath",
-    "7'-6\" × 5'-0\" along P4, off the master (D3) · basin, WC, shower · exhaust E1 10\" × 10\" at a 7'-4\" sill, under the mid landing"
+    "7'-6\" × 5'-0\" along P4, off the master (D3) · WC on P4, basin on P8, shower · exhaust E1 10\" × 10\" at a 7'-4\" sill, under the mid landing"
    ],
    [
     "External WC",
@@ -4062,11 +3984,11 @@
    ],
    [
     "Common bath",
-    "4'-6\" × 7'-6\" off the lobby (D4)"
+    "4'-6\" × 7'-9\" off the lobby (D4)"
    ],
    [
     "Lobby",
-    "4'-6\" × 4'-1½\" · bedroom doors D1, D2 · open to dining (O1)"
+    "4'-6\" × 3'-10½\" · bedroom doors D1, D2 · open to dining (O1)"
    ],
    [
     "Stair block",
@@ -4086,7 +4008,7 @@
    ],
    [
     "1st floor",
-    "not drawn for this option yet (the main layout has layout_floor1.json)"
+    "independent 2BHK on these walls (see 2bhk_extended_floor1.svg); the sheds become its balconies and back terrace"
    ]
   ],
   "wall_notes": [
@@ -4096,6 +4018,7 @@
   ],
   "assumptions": [
    "Extended option: the house is 2'-0\" deeper (27'-10½\"). The kitchen and the dining + living room take it; bedrooms, baths and lobby are unchanged. Wall A with all on it, the dining table and the stair block sit 2'-0\" further south.",
+   "Attached bath: WC on P4 beside the shower, basin on P8. Common bath 7'-9\" (P3 3\" into the lobby, which is 3'-10½\"); bedroom doors D1, D2 unchanged, 3'-6\" wide.",
    "Ceiling 11'-0\" clear (given); 5\" slab assumed, so floor to floor 11'-5\".",
    "Doors 7'-0\" high. Window heads 7'-0\"; sills 3'-0\", kitchen 3'-6\" (above the counter).",
    "Exhausts E2 (2'-0\" wide) and E3 (1'-6\"): 1'-6\" high at a 5'-6\" sill. E1 10\" × 10\" at a 7'-4\" sill, top 8'-2\", about 4\" under the mid landing outside.",
@@ -4184,9 +4107,9 @@
    "id": "J5",
    "rect": [
     177,
-    99,
+    102.0,
     181.5,
-    103.5
+    106.5
    ],
    "walls": [
     "P1",
@@ -4201,9 +4124,9 @@
    "id": "J6",
    "rect": [
     235.5,
-    99,
+    102.0,
     240,
-    103.5
+    106.5
    ],
    "walls": [
     "P2",

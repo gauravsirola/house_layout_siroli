@@ -1,4 +1,4 @@
-"""One-time script: create layout_floor1.json (the 1st floor) from layout.json.
+"""One-time script: create regular/layout_floor1.json (the 1st floor) from regular/layout.json.
 
 The 1st floor is an independent 2BHK stacked on the ground-floor walls:
 - the same rooms, doors and windows, except bedroom 2's window W4 becomes door D7 onto the NE balcony,
@@ -19,11 +19,11 @@ import copy, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from layoutlib import ROOT, load, fi
 
-OUT = os.path.join(ROOT, "layout_floor1.json")
+OUT = os.path.join(ROOT, "regular", "layout_floor1.json")
 if os.path.exists(OUT) and "--force" not in sys.argv:
     sys.exit(f"{OUT} exists; pass --force to overwrite it")
 
-G = load(os.path.join(ROOT, "layout.json"))
+G = load(os.path.join(ROOT, "regular", "layout.json"))
 R = G["levels"]["riser"]
 HX, HY = 417, 310.5                                   # house outer corner (SE)
 inside = lambda x, y: 0 <= x <= HX and 0 <= y <= HY

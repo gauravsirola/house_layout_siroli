@@ -7,14 +7,14 @@
 4. room labels (W × D) match the space between walls (openings without a wall, like O1, count as a boundary);
    rooms sharing one space add up to it; a size label on a fixture (the shower) matches that fixture;
 5. furniture labels (A × B) match the piece as drawn.
-Usage: python scripts/check_dims.py [layout.json] -> prints a report; exit code 1 if anything does not add up."""
+Usage: python scripts/check_dims.py [regular/layout.json] -> prints a report; exit code 1 if anything does not add up."""
 import heapq, os, re, sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from layoutlib import ROOT, load, fi
 
-PATH = os.path.join(ROOT, sys.argv[1] if len(sys.argv) > 1 else "layout.json")
+PATH = os.path.join(ROOT, sys.argv[1] if len(sys.argv) > 1 else "regular/layout.json")
 L = load(PATH)
 TOL = 0.26                                       # labels are rounded to ½"
 FT = re.compile(r"(\d+)'-(\d+)(½)?\"")

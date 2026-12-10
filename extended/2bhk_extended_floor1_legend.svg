@@ -1,0 +1,633 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 4176" width="1000" height="4176" font-family="Helvetica, Arial, sans-serif">
+<title>2BHK plan legend</title>
+<rect width="1000" height="4176" fill="#fafaf8"/>
+<text x="28" y="44" font-size="22" font-weight="bold" fill="#222">1st floor · extended (27'-10½" deep) · independent 2BHK · stair continues to the roof</text>
+<text x="28" y="74" font-size="13" font-weight="bold" fill="#222">Level</text>
+<text x="156" y="74" font-size="12.5" font-weight="normal" fill="#222">1st floor +11'-5" above ground · ceiling 11'-0" · roof top +22'-10" above ground</text>
+<text x="28" y="96" font-size="13" font-weight="bold" fill="#222">Unit</text>
+<text x="156" y="96" font-size="12.5" font-weight="normal" fill="#222">independent 2BHK on the ground-floor walls: the same rooms (extended: kitchen and dining + living 14'-0" deep), kitchen</text>
+<text x="156" y="113" font-size="12.5" font-weight="normal" fill="#222">over kitchen, baths over baths</text>
+<text x="28" y="135" font-size="13" font-weight="bold" fill="#222">Entry</text>
+<text x="156" y="135" font-size="12.5" font-weight="normal" fill="#222">ground stair to the 1F landing → walkway over the store → entry landing → SE balcony → main door MD into the living room</text>
+<text x="28" y="157" font-size="13" font-weight="bold" fill="#222">Balconies</text>
+<text x="156" y="157" font-size="12.5" font-weight="normal" fill="#222">4'-0" on the SE and NE sides (3'-7½" clear inside 4½" × 3'-0" walls), on the ground-floor sheds; the SE one is also the</text>
+<text x="156" y="174" font-size="12.5" font-weight="normal" fill="#222">entry walk</text>
+<text x="28" y="196" font-size="13" font-weight="bold" fill="#222">Back terrace</text>
+<text x="156" y="196" font-size="12.5" font-weight="normal" fill="#222">2'-0" on the NW and SW sides behind the bedrooms, walled on the shed edge (1'-7½" clear) · joins the NE balcony</text>
+<text x="28" y="218" font-size="13" font-weight="bold" fill="#222">Bedroom 2</text>
+<text x="156" y="218" font-size="12.5" font-weight="normal" fill="#222">door D7 (3'-0", glazed) onto the NE balcony where the ground floor has window W4</text>
+<text x="28" y="240" font-size="13" font-weight="bold" fill="#222">Stair to roof</text>
+<text x="156" y="240" font-size="12.5" font-weight="normal" fill="#222">B2 12 treads over flight B · M2 +6'-5½" · C2 9 treads back over the walkway · T2 + roof walk W2 · 3'-6" wide · headroom ≥</text>
+<text x="156" y="257" font-size="12.5" font-weight="normal" fill="#222">7'-5½"</text>
+<text x="28" y="279" font-size="13" font-weight="bold" fill="#222">Mumty</text>
+<text x="156" y="279" font-size="12.5" font-weight="normal" fill="#222">S1 and S2 rise to a mumty roof 8'-0" above the roof · door D8 onto the roof</text>
+<text x="28" y="301" font-size="13" font-weight="bold" fill="#222">Roof</text>
+<text x="156" y="301" font-size="12.5" font-weight="normal" fill="#222">5" slab with sheds as on the ground floor (4'-0" SE + NE, 2'-0" NW + SW) · terrace parapet 4½" × 3'-0" on the shed edges</text>
+<rect x="22" y="311" width="956" height="68" fill="#f6e7df" stroke="#a9533f" stroke-width="1"/>
+<text x="32" y="331" font-size="16" font-weight="bold" fill="#a9533f">Staircase region: 166 sq ft</text>
+<text x="278" y="331" font-size="12.5" font-weight="bold" fill="#222">11'-9" (E-W) × 19'-4½" (N-S) overall, L-shaped</text>
+<text x="32" y="349" font-size="11.5" font-weight="normal" fill="#222">stair tower, 1F landing, walkway and entry landing over the ground-floor stair block; the mumty covers the tower</text>
+<text x="32" y="367" font-size="11.5" font-weight="normal" fill="#555">made up of: 1F landing + walkway 41.6 · Entry landing 29.2 · Stair to the roof (flight B2) 42.0 · Stair well 38.5 · walls 14.4 sq ft</text>
+<text x="28" y="407" font-size="19" font-weight="bold" fill="#222">Walls (thickness × length)</text>
+<text x="28" y="433" font-size="13" font-weight="bold" fill="#222">Wall</text>
+<text x="90" y="433" font-size="13" font-weight="bold" fill="#222">Thickness × length</text>
+<text x="228" y="433" font-size="13" font-weight="bold" fill="#222">Solid length</text>
+<text x="338" y="433" font-size="13" font-weight="bold" fill="#222">Runs / separates · openings</text>
+<line x1="28" y1="439" x2="972" y2="439" stroke="#bbb" stroke-width="0.8"/>
+<rect x="22" y="441" width="956" height="48" fill="#f3f1ec"/>
+<text x="28" y="457" font-size="13" font-weight="bold" fill="#222">Wall A</text>
+<text x="90" y="457" font-size="13" font-weight="normal" fill="#222">9" × 34'-9"</text>
+<text x="228" y="457" font-size="13" font-weight="normal" fill="#222">21'-9"</text>
+<text x="338" y="457" font-size="13" font-weight="normal" fill="#222">S side (1F main door off the SE balcony), outer face</text>
+<text x="338" y="472" font-size="11.5" font-weight="normal" fill="#555">W1 4'-0", W2 5'-0", MD 4'-0"</text>
+<text x="338" y="486" font-size="11.5" font-weight="normal" fill="#555">pieces: A-1 8'-1½", A-2 5'-7½", A-3 6'-9", A-4 1'-3"</text>
+<text x="28" y="505" font-size="13" font-weight="bold" fill="#222">Wall B</text>
+<text x="90" y="505" font-size="13" font-weight="normal" fill="#222">9" × 27'-10½"</text>
+<text x="228" y="505" font-size="13" font-weight="normal" fill="#222">19'-10½"</text>
+<text x="338" y="505" font-size="13" font-weight="normal" fill="#222">E side, outer face</text>
+<text x="338" y="520" font-size="11.5" font-weight="normal" fill="#555">D7 3'-0", W3 5'-0"</text>
+<text x="338" y="534" font-size="11.5" font-weight="normal" fill="#555">pieces: B-1 5'-3", B-2 9'-4½", B-3 5'-3"</text>
+<rect x="22" y="537" width="956" height="48" fill="#f3f1ec"/>
+<text x="28" y="553" font-size="13" font-weight="bold" fill="#222">Wall C</text>
+<text x="90" y="553" font-size="13" font-weight="normal" fill="#222">9" × 34'-9"</text>
+<text x="228" y="553" font-size="13" font-weight="normal" fill="#222">32'-9"</text>
+<text x="338" y="553" font-size="13" font-weight="normal" fill="#222">N side, outer face</text>
+<text x="338" y="568" font-size="11.5" font-weight="normal" fill="#555">E2 2'-0"</text>
+<text x="338" y="582" font-size="11.5" font-weight="normal" fill="#555">pieces: C-1 16'-4½", C-2 16'-4½"</text>
+<text x="28" y="601" font-size="13" font-weight="bold" fill="#222">Wall D</text>
+<text x="90" y="601" font-size="13" font-weight="normal" fill="#222">9" × 27'-10½"</text>
+<text x="228" y="601" font-size="13" font-weight="normal" fill="#222">20'-10½"</text>
+<text x="338" y="601" font-size="13" font-weight="normal" fill="#222">W side (stair tower outside), outer face</text>
+<text x="338" y="616" font-size="11.5" font-weight="normal" fill="#555">W5 5'-0", E1 2'-0"</text>
+<text x="338" y="630" font-size="11.5" font-weight="normal" fill="#555">pieces: D-1 4'-3", D-2 4'-4½", D-3 12'-3"</text>
+<rect x="22" y="633" width="956" height="48" fill="#f3f1ec"/>
+<text x="28" y="649" font-size="13" font-weight="bold" fill="#222">P1</text>
+<text x="90" y="649" font-size="13" font-weight="normal" fill="#222">4½" × 12'-0"</text>
+<text x="228" y="649" font-size="13" font-weight="normal" fill="#222">8'-6"</text>
+<text x="338" y="649" font-size="13" font-weight="normal" fill="#222">Wall C to P4: master | common bath, lobby</text>
+<text x="338" y="664" font-size="11.5" font-weight="normal" fill="#555">D1 3'-6"</text>
+<text x="338" y="678" font-size="11.5" font-weight="normal" fill="#555">pieces: P1-1 8'-3", P1-2 0'-3"</text>
+<text x="28" y="697" font-size="13" font-weight="bold" fill="#222">P2</text>
+<text x="90" y="697" font-size="13" font-weight="normal" fill="#222">4½" × 12'-0"</text>
+<text x="228" y="697" font-size="13" font-weight="normal" fill="#222">8'-6"</text>
+<text x="338" y="697" font-size="13" font-weight="normal" fill="#222">Wall C to P4: common bath, lobby | bedroom 2</text>
+<text x="338" y="712" font-size="11.5" font-weight="normal" fill="#555">D2 3'-6"</text>
+<text x="338" y="726" font-size="11.5" font-weight="normal" fill="#555">pieces: P2-1 8'-3", P2-2 0'-3"</text>
+<rect x="22" y="729" width="956" height="48" fill="#f3f1ec"/>
+<text x="28" y="745" font-size="13" font-weight="bold" fill="#222">P3</text>
+<text x="90" y="745" font-size="13" font-weight="normal" fill="#222">4½" × 4'-6"</text>
+<text x="228" y="745" font-size="13" font-weight="normal" fill="#222">2'-0"</text>
+<text x="338" y="745" font-size="13" font-weight="normal" fill="#222">P1 to P2: common bath | lobby</text>
+<text x="338" y="760" font-size="11.5" font-weight="normal" fill="#555">D4 2'-6"</text>
+<text x="338" y="774" font-size="11.5" font-weight="normal" fill="#555">pieces: P3-1 1'-10½", P3-2 0'-1½"</text>
+<text x="28" y="793" font-size="13" font-weight="bold" fill="#222">P4</text>
+<text x="90" y="793" font-size="13" font-weight="normal" fill="#222">4½" × 14'-4½"</text>
+<text x="228" y="793" font-size="13" font-weight="normal" fill="#222">11'-10½"</text>
+<text x="338" y="793" font-size="13" font-weight="normal" fill="#222">Wall D to O1: master | attached bath, kitchen</text>
+<text x="338" y="808" font-size="11.5" font-weight="normal" fill="#555">D3 2'-6"</text>
+<text x="338" y="822" font-size="11.5" font-weight="normal" fill="#555">pieces: P4-1 0'-3", P4-2 11'-7½"</text>
+<rect x="22" y="825" width="956" height="48" fill="#f3f1ec"/>
+<text x="28" y="841" font-size="13" font-weight="bold" fill="#222">P5</text>
+<text x="90" y="841" font-size="13" font-weight="normal" fill="#222">4½" × 5'-0"</text>
+<text x="228" y="841" font-size="13" font-weight="normal" fill="#222">5'-0"</text>
+<text x="338" y="841" font-size="13" font-weight="normal" fill="#222">P4 to P8: attached bath | kitchen</text>
+<text x="338" y="856" font-size="11.5" font-weight="normal" fill="#555">no openings</text>
+<text x="338" y="870" font-size="11.5" font-weight="normal" fill="#555">pieces: P5 5'-0"</text>
+<text x="28" y="889" font-size="13" font-weight="bold" fill="#222">P6</text>
+<text x="90" y="889" font-size="13" font-weight="normal" fill="#222">4½" × 8'-3"</text>
+<text x="228" y="889" font-size="13" font-weight="normal" fill="#222">8'-3"</text>
+<text x="338" y="889" font-size="13" font-weight="normal" fill="#222">O2 to Wall A: kitchen | dining (extended 2'-0" to screen the kitchen work area)</text>
+<text x="338" y="904" font-size="11.5" font-weight="normal" fill="#555">no openings</text>
+<text x="338" y="918" font-size="11.5" font-weight="normal" fill="#555">pieces: P6 8'-3"</text>
+<rect x="22" y="921" width="956" height="48" fill="#f3f1ec"/>
+<text x="28" y="937" font-size="13" font-weight="bold" fill="#222">P7</text>
+<text x="90" y="937" font-size="13" font-weight="normal" fill="#222">4½" × 14'-4½"</text>
+<text x="228" y="937" font-size="13" font-weight="normal" fill="#222">14'-4½"</text>
+<text x="338" y="937" font-size="13" font-weight="normal" fill="#222">O1 to Wall B: bedroom 2 | living</text>
+<text x="338" y="952" font-size="11.5" font-weight="normal" fill="#555">no openings</text>
+<text x="338" y="966" font-size="11.5" font-weight="normal" fill="#555">pieces: P7 14'-4½"</text>
+<text x="28" y="985" font-size="13" font-weight="bold" fill="#222">P8</text>
+<text x="90" y="985" font-size="13" font-weight="normal" fill="#222">4½" × 7'-10½"</text>
+<text x="228" y="985" font-size="13" font-weight="normal" fill="#222">7'-10½"</text>
+<text x="338" y="985" font-size="13" font-weight="normal" fill="#222">Wall D to the kitchen: attached bath | kitchen</text>
+<text x="338" y="1000" font-size="11.5" font-weight="normal" fill="#555">no openings</text>
+<text x="338" y="1014" font-size="11.5" font-weight="normal" fill="#555">pieces: P8 7'-10½"</text>
+<rect x="22" y="1017" width="956" height="48" fill="#f3f1ec"/>
+<text x="28" y="1033" font-size="13" font-weight="bold" fill="#222">S1</text>
+<text x="90" y="1033" font-size="13" font-weight="normal" fill="#222">4½" × 7'-4½"</text>
+<text x="228" y="1033" font-size="13" font-weight="normal" fill="#222">7'-4½"</text>
+<text x="338" y="1033" font-size="13" font-weight="normal" fill="#222">stair tower north face, Wall D to S2, up to the mumty roof (on beam BM-N)</text>
+<text x="338" y="1048" font-size="11.5" font-weight="normal" fill="#555">no openings</text>
+<text x="338" y="1062" font-size="11.5" font-weight="normal" fill="#555">pieces: S1 7'-4½"</text>
+<text x="28" y="1081" font-size="13" font-weight="bold" fill="#222">S2</text>
+<text x="90" y="1081" font-size="13" font-weight="normal" fill="#222">4½" × 16'-4½"</text>
+<text x="228" y="1081" font-size="13" font-weight="normal" fill="#222">16'-4½"</text>
+<text x="338" y="1081" font-size="13" font-weight="normal" fill="#222">stair tower west face, up to the mumty roof (on beam BM-W and the walkway slab)</text>
+<text x="338" y="1096" font-size="11.5" font-weight="normal" fill="#555">no openings</text>
+<text x="338" y="1110" font-size="11.5" font-weight="normal" fill="#555">pieces: S2 16'-4½"</text>
+<rect x="22" y="1113" width="956" height="48" fill="#f3f1ec"/>
+<text x="28" y="1129" font-size="13" font-weight="bold" fill="#222">S4</text>
+<text x="90" y="1129" font-size="13" font-weight="normal" fill="#222">4½" × 11'-7½"</text>
+<text x="228" y="1129" font-size="13" font-weight="normal" fill="#222">11'-7½"</text>
+<text x="338" y="1129" font-size="13" font-weight="normal" fill="#222">stair tower centre: flight B2 | flight C2, walkway (on beam BM-C); under the roof walk at the south end</text>
+<text x="338" y="1144" font-size="11.5" font-weight="normal" fill="#555">no openings</text>
+<text x="338" y="1158" font-size="11.5" font-weight="normal" fill="#555">pieces: S4 11'-7½"</text>
+<text x="28" y="1177" font-size="13" font-weight="bold" fill="#222">BW-SE</text>
+<text x="90" y="1177" font-size="13" font-weight="normal" fill="#222">4½" × 34'-4½"</text>
+<text x="228" y="1177" font-size="13" font-weight="normal" fill="#222">34'-4½"</text>
+<text x="338" y="1177" font-size="13" font-weight="normal" fill="#222">SE balcony wall, on the ground-floor shed edge</text>
+<text x="338" y="1192" font-size="11.5" font-weight="normal" fill="#555">no openings</text>
+<text x="338" y="1206" font-size="11.5" font-weight="normal" fill="#555">pieces: BW-SE 34'-4½"</text>
+<rect x="22" y="1209" width="956" height="48" fill="#f3f1ec"/>
+<text x="28" y="1225" font-size="13" font-weight="bold" fill="#222">BW-NE</text>
+<text x="90" y="1225" font-size="13" font-weight="normal" fill="#222">4½" × 33'-10½"</text>
+<text x="228" y="1225" font-size="13" font-weight="normal" fill="#222">33'-10½"</text>
+<text x="338" y="1225" font-size="13" font-weight="normal" fill="#222">NE balcony wall, on the ground-floor shed edge</text>
+<text x="338" y="1240" font-size="11.5" font-weight="normal" fill="#555">no openings</text>
+<text x="338" y="1254" font-size="11.5" font-weight="normal" fill="#555">pieces: BW-NE 33'-10½"</text>
+<text x="28" y="1273" font-size="13" font-weight="bold" fill="#222">BW-NW</text>
+<text x="90" y="1273" font-size="13" font-weight="normal" fill="#222">4½" × 40'-4½"</text>
+<text x="228" y="1273" font-size="13" font-weight="normal" fill="#222">40'-4½"</text>
+<text x="338" y="1273" font-size="13" font-weight="normal" fill="#222">back terrace wall behind the bedrooms, on the NW shed edge</text>
+<text x="338" y="1288" font-size="11.5" font-weight="normal" fill="#555">no openings</text>
+<text x="338" y="1302" font-size="11.5" font-weight="normal" fill="#555">pieces: BW-NW 40'-4½"</text>
+<rect x="22" y="1305" width="956" height="48" fill="#f3f1ec"/>
+<text x="28" y="1321" font-size="13" font-weight="bold" fill="#222">BW-SW</text>
+<text x="90" y="1321" font-size="13" font-weight="normal" fill="#222">4½" × 14'-0"</text>
+<text x="228" y="1321" font-size="13" font-weight="normal" fill="#222">14'-0"</text>
+<text x="338" y="1321" font-size="13" font-weight="normal" fill="#222">back terrace wall, on the SW shed edge, to the stair tower</text>
+<text x="338" y="1336" font-size="11.5" font-weight="normal" fill="#555">no openings</text>
+<text x="338" y="1350" font-size="11.5" font-weight="normal" fill="#555">pieces: BW-SW 14'-0"</text>
+<text x="28" y="1367" font-size="12" font-weight="normal" fill="#555" font-style="italic">S1, S2, S4: stair tower walls, 4½", up to the mumty roof; S4 drops to the roof slab under the roof walk.</text>
+<text x="28" y="1385" font-size="12" font-weight="normal" fill="#555" font-style="italic">BW-SE, BW-NE, BW-NW, BW-SW: balcony and back-terrace walls on the ground-floor shed edges, 3'-0" high.</text>
+<text x="28" y="1403" font-size="12" font-weight="normal" fill="#555" font-style="italic">Outer walls measured along the outer face; inner walls end to end between the walls they meet.</text>
+<text x="28" y="1421" font-size="12" font-weight="normal" fill="#555" font-style="italic">Pieces: the solid wall between openings, named &lt;wall&gt;-&lt;n&gt;; outer pieces include the corners.</text>
+<text x="28" y="1473" font-size="19" font-weight="bold" fill="#222">Room walls (one name per wall: own thickness × own length)</text>
+<text x="28" y="1499" font-size="13" font-weight="bold" fill="#222">Wall</text>
+<text x="90" y="1499" font-size="13" font-weight="bold" fill="#222">Part of</text>
+<text x="156" y="1499" font-size="13" font-weight="bold" fill="#222">Thickness × length</text>
+<text x="276" y="1499" font-size="13" font-weight="bold" fill="#222">Rooms on its two sides</text>
+<text x="628" y="1499" font-size="13" font-weight="bold" fill="#222">Openings</text>
+<line x1="28" y1="1505" x2="972" y2="1505" stroke="#bbb" stroke-width="0.8"/>
+<rect x="22" y="1505" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="1520" font-size="12.5" font-weight="bold" fill="#6b4fa0">1MB-N</text>
+<text x="90" y="1520" font-size="12.5" font-weight="normal" fill="#222">Wall C</text>
+<text x="156" y="1520" font-size="12.5" font-weight="normal" fill="#222">9" × 13'-9"</text>
+<text x="276" y="1520" font-size="12.5" font-weight="normal" fill="#222">Master bedroom  |  back terrace</text>
+<text x="628" y="1520" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<text x="28" y="1541" font-size="12.5" font-weight="bold" fill="#6b4fa0">1MB-E</text>
+<text x="90" y="1541" font-size="12.5" font-weight="normal" fill="#222">P1</text>
+<text x="156" y="1541" font-size="12.5" font-weight="normal" fill="#222">4½" × 12'-0"</text>
+<text x="276" y="1541" font-size="12.5" font-weight="normal" fill="#222">Master bedroom  |  Common bath, Lobby</text>
+<text x="628" y="1541" font-size="12.5" font-weight="normal" fill="#222">D1 3'-6" × 7'-0"</text>
+<text x="90" y="1558" font-size="11.5" font-weight="normal" fill="#555">pieces: 1MB-E-1 8'-3"  ·  [D1 3'-6"]  ·  1MB-E-2 0'-3"</text>
+<rect x="22" y="1564" width="956" height="38" fill="#f3f1ec"/>
+<text x="28" y="1579" font-size="12.5" font-weight="bold" fill="#6b4fa0">1MB-S</text>
+<text x="90" y="1579" font-size="12.5" font-weight="normal" fill="#222">P4</text>
+<text x="156" y="1579" font-size="12.5" font-weight="normal" fill="#222">4½" × 14'-0"</text>
+<text x="276" y="1579" font-size="12.5" font-weight="normal" fill="#222">Master bedroom  |  Attached bath, Kitchen, Dining + living</text>
+<text x="628" y="1579" font-size="12.5" font-weight="normal" fill="#222">D3 2'-6" × 7'-0"</text>
+<text x="90" y="1596" font-size="11.5" font-weight="normal" fill="#555">pieces: 1MB-S-1 0'-3"  ·  [D3 2'-6"]  ·  1MB-S-2 11'-3"</text>
+<text x="28" y="1617" font-size="12.5" font-weight="bold" fill="#6b4fa0">1MB-W</text>
+<text x="90" y="1617" font-size="12.5" font-weight="normal" fill="#222">Wall D</text>
+<text x="156" y="1617" font-size="12.5" font-weight="normal" fill="#222">9" × 12'-0"</text>
+<text x="276" y="1617" font-size="12.5" font-weight="normal" fill="#222">Master bedroom  |  back terrace (SW), stair tower</text>
+<text x="628" y="1617" font-size="12.5" font-weight="normal" fill="#222">W5 5'-0" × 4'-0"</text>
+<text x="90" y="1634" font-size="11.5" font-weight="normal" fill="#555">pieces: 1MB-W-1 3'-6"  ·  [W5 5'-0"]  ·  1MB-W-2 3'-6"</text>
+<rect x="22" y="1640" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="1655" font-size="12.5" font-weight="bold" fill="#6b4fa0">1B2-N</text>
+<text x="90" y="1655" font-size="12.5" font-weight="normal" fill="#222">Wall C</text>
+<text x="156" y="1655" font-size="12.5" font-weight="normal" fill="#222">9" × 13'-9"</text>
+<text x="276" y="1655" font-size="12.5" font-weight="normal" fill="#222">Bedroom 2  |  back terrace</text>
+<text x="628" y="1655" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<text x="28" y="1676" font-size="12.5" font-weight="bold" fill="#6b4fa0">1B2-E</text>
+<text x="90" y="1676" font-size="12.5" font-weight="normal" fill="#222">Wall B</text>
+<text x="156" y="1676" font-size="12.5" font-weight="normal" fill="#222">9" × 12'-0"</text>
+<text x="276" y="1676" font-size="12.5" font-weight="normal" fill="#222">Bedroom 2  |  NE balcony</text>
+<text x="628" y="1676" font-size="12.5" font-weight="normal" fill="#222">D7 3'-0" × 7'-0"</text>
+<text x="90" y="1693" font-size="11.5" font-weight="normal" fill="#555">pieces: 1B2-E-1 4'-6"  ·  [D7 3'-0"]  ·  1B2-E-2 4'-6"</text>
+<rect x="22" y="1699" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="1714" font-size="12.5" font-weight="bold" fill="#6b4fa0">1B2-S</text>
+<text x="90" y="1714" font-size="12.5" font-weight="normal" fill="#222">P7</text>
+<text x="156" y="1714" font-size="12.5" font-weight="normal" fill="#222">4½" × 14'-0"</text>
+<text x="276" y="1714" font-size="12.5" font-weight="normal" fill="#222">Bedroom 2  |  Dining + living</text>
+<text x="628" y="1714" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<text x="28" y="1735" font-size="12.5" font-weight="bold" fill="#6b4fa0">1B2-W</text>
+<text x="90" y="1735" font-size="12.5" font-weight="normal" fill="#222">P2</text>
+<text x="156" y="1735" font-size="12.5" font-weight="normal" fill="#222">4½" × 12'-0"</text>
+<text x="276" y="1735" font-size="12.5" font-weight="normal" fill="#222">Bedroom 2  |  Common bath, Lobby</text>
+<text x="628" y="1735" font-size="12.5" font-weight="normal" fill="#222">D2 3'-6" × 7'-0"</text>
+<text x="90" y="1752" font-size="11.5" font-weight="normal" fill="#555">pieces: 1B2-W-1 8'-3"  ·  [D2 3'-6"]  ·  1B2-W-2 0'-3"</text>
+<rect x="22" y="1758" width="956" height="38" fill="#f3f1ec"/>
+<text x="28" y="1773" font-size="12.5" font-weight="bold" fill="#6b4fa0">1CB-N</text>
+<text x="90" y="1773" font-size="12.5" font-weight="normal" fill="#222">Wall C</text>
+<text x="156" y="1773" font-size="12.5" font-weight="normal" fill="#222">9" × 4'-6"</text>
+<text x="276" y="1773" font-size="12.5" font-weight="normal" fill="#222">Common bath  |  back terrace</text>
+<text x="628" y="1773" font-size="12.5" font-weight="normal" fill="#222">E2 2'-0" × 1'-6"</text>
+<text x="90" y="1790" font-size="11.5" font-weight="normal" fill="#555">pieces: 1CB-N-1 1'-3"  ·  [E2 2'-0"]  ·  1CB-N-2 1'-3"</text>
+<text x="28" y="1811" font-size="12.5" font-weight="bold" fill="#6b4fa0">1CB-S</text>
+<text x="90" y="1811" font-size="12.5" font-weight="normal" fill="#222">P3</text>
+<text x="156" y="1811" font-size="12.5" font-weight="normal" fill="#222">4½" × 4'-6"</text>
+<text x="276" y="1811" font-size="12.5" font-weight="normal" fill="#222">Common bath  |  Lobby</text>
+<text x="628" y="1811" font-size="12.5" font-weight="normal" fill="#222">D4 2'-6" × 7'-0"</text>
+<text x="90" y="1828" font-size="11.5" font-weight="normal" fill="#555">pieces: 1CB-S-1 1'-10½"  ·  [D4 2'-6"]  ·  1CB-S-2 0'-1½"</text>
+<rect x="22" y="1834" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="1849" font-size="12.5" font-weight="bold" fill="#6b4fa0">1AB-E</text>
+<text x="90" y="1849" font-size="12.5" font-weight="normal" fill="#222">P5</text>
+<text x="156" y="1849" font-size="12.5" font-weight="normal" fill="#222">4½" × 5'-0"</text>
+<text x="276" y="1849" font-size="12.5" font-weight="normal" fill="#222">Attached bath  |  Kitchen</text>
+<text x="628" y="1849" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<text x="28" y="1870" font-size="12.5" font-weight="bold" fill="#6b4fa0">1AB-S</text>
+<text x="90" y="1870" font-size="12.5" font-weight="normal" fill="#222">P8</text>
+<text x="156" y="1870" font-size="12.5" font-weight="normal" fill="#222">4½" × 7'-6"</text>
+<text x="276" y="1870" font-size="12.5" font-weight="normal" fill="#222">Attached bath  |  Kitchen</text>
+<text x="628" y="1870" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<rect x="22" y="1876" width="956" height="38" fill="#f3f1ec"/>
+<text x="28" y="1891" font-size="12.5" font-weight="bold" fill="#6b4fa0">1AB-W</text>
+<text x="90" y="1891" font-size="12.5" font-weight="normal" fill="#222">Wall D</text>
+<text x="156" y="1891" font-size="12.5" font-weight="normal" fill="#222">9" × 5'-0"</text>
+<text x="276" y="1891" font-size="12.5" font-weight="normal" fill="#222">Attached bath  |  stair tower (flight B2)</text>
+<text x="628" y="1891" font-size="12.5" font-weight="normal" fill="#222">E1 2'-0" × 1'-6"</text>
+<text x="90" y="1908" font-size="11.5" font-weight="normal" fill="#555">pieces: 1AB-W-1 0'-6"  ·  [E1 2'-0"]  ·  1AB-W-2 2'-6"</text>
+<text x="28" y="1929" font-size="12.5" font-weight="bold" fill="#6b4fa0">1KT-E</text>
+<text x="90" y="1929" font-size="12.5" font-weight="normal" fill="#222">P6</text>
+<text x="156" y="1929" font-size="12.5" font-weight="normal" fill="#222">4½" × 8'-3"</text>
+<text x="276" y="1929" font-size="12.5" font-weight="normal" fill="#222">Kitchen  |  Dining + living</text>
+<text x="628" y="1929" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<rect x="22" y="1935" width="956" height="38" fill="#f3f1ec"/>
+<text x="28" y="1950" font-size="12.5" font-weight="bold" fill="#6b4fa0">1KT-S</text>
+<text x="90" y="1950" font-size="12.5" font-weight="normal" fill="#222">Wall A</text>
+<text x="156" y="1950" font-size="12.5" font-weight="normal" fill="#222">9" × 11'-7½"</text>
+<text x="276" y="1950" font-size="12.5" font-weight="normal" fill="#222">Kitchen  |  entry landing, SE balcony</text>
+<text x="628" y="1950" font-size="12.5" font-weight="normal" fill="#222">W1 4'-0" × 3'-6"</text>
+<text x="90" y="1967" font-size="11.5" font-weight="normal" fill="#555">pieces: 1KT-S-1 7'-1½"  ·  [W1 4'-0"]  ·  1KT-S-2 0'-6"</text>
+<text x="28" y="1988" font-size="12.5" font-weight="bold" fill="#6b4fa0">1KT-W</text>
+<text x="90" y="1988" font-size="12.5" font-weight="normal" fill="#222">Wall D</text>
+<text x="156" y="1988" font-size="12.5" font-weight="normal" fill="#222">9" × 8'-7½"</text>
+<text x="276" y="1988" font-size="12.5" font-weight="normal" fill="#222">Kitchen  |  stair tower (flight B2)</text>
+<text x="628" y="1988" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<rect x="22" y="1994" width="956" height="38" fill="#f3f1ec"/>
+<text x="28" y="2009" font-size="12.5" font-weight="bold" fill="#6b4fa0">1DL-E</text>
+<text x="90" y="2009" font-size="12.5" font-weight="normal" fill="#222">Wall B</text>
+<text x="156" y="2009" font-size="12.5" font-weight="normal" fill="#222">9" × 14'-0"</text>
+<text x="276" y="2009" font-size="12.5" font-weight="normal" fill="#222">Dining + living  |  NE balcony</text>
+<text x="628" y="2009" font-size="12.5" font-weight="normal" fill="#222">W3 5'-0" × 4'-0"</text>
+<text x="90" y="2026" font-size="11.5" font-weight="normal" fill="#555">pieces: 1DL-E-1 4'-6"  ·  [W3 5'-0"]  ·  1DL-E-2 4'-6"</text>
+<text x="28" y="2047" font-size="12.5" font-weight="bold" fill="#6b4fa0">1DL-S</text>
+<text x="90" y="2047" font-size="12.5" font-weight="normal" fill="#222">Wall A</text>
+<text x="156" y="2047" font-size="12.5" font-weight="normal" fill="#222">9" × 20'-9"</text>
+<text x="276" y="2047" font-size="12.5" font-weight="normal" fill="#222">Dining + living  |  SE balcony</text>
+<text x="628" y="2047" font-size="12.5" font-weight="normal" fill="#222">W2 5'-0" × 4'-0", MD 4'-0" × 7'-0"</text>
+<text x="90" y="2064" font-size="11.5" font-weight="normal" fill="#555">pieces: 1DL-S-1 4'-9"  ·  [W2 5'-0"]  ·  1DL-S-2 6'-9"  ·  [MD 4'-0"]  ·  1DL-S-3 0'-3"</text>
+<rect x="22" y="2070" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="2085" font-size="12.5" font-weight="bold" fill="#6b4fa0">1ST-N</text>
+<text x="90" y="2085" font-size="12.5" font-weight="normal" fill="#222">S1</text>
+<text x="156" y="2085" font-size="12.5" font-weight="normal" fill="#222">4½" × 7'-4½"</text>
+<text x="276" y="2085" font-size="12.5" font-weight="normal" fill="#222">Staircase (landing M2)  |  outside</text>
+<text x="628" y="2085" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<text x="28" y="2106" font-size="12.5" font-weight="bold" fill="#6b4fa0">1ST-W</text>
+<text x="90" y="2106" font-size="12.5" font-weight="normal" fill="#222">S2</text>
+<text x="156" y="2106" font-size="12.5" font-weight="normal" fill="#222">4½" × 16'-0"</text>
+<text x="276" y="2106" font-size="12.5" font-weight="normal" fill="#222">Staircase (C2), 1F landing, walkway  |  outside</text>
+<text x="628" y="2106" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<rect x="22" y="2112" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="2127" font-size="12.5" font-weight="bold" fill="#6b4fa0">1ST-C</text>
+<text x="90" y="2127" font-size="12.5" font-weight="normal" fill="#222">S4</text>
+<text x="156" y="2127" font-size="12.5" font-weight="normal" fill="#222">4½" × 11'-7½"</text>
+<text x="276" y="2127" font-size="12.5" font-weight="normal" fill="#222">Staircase (flight B2)  |  stair well, 1F landing, walkway</text>
+<text x="628" y="2127" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<text x="28" y="2148" font-size="12.5" font-weight="bold" fill="#6b4fa0">1BL-S</text>
+<text x="90" y="2148" font-size="12.5" font-weight="normal" fill="#222">BW-SE</text>
+<text x="156" y="2148" font-size="12.5" font-weight="normal" fill="#222">4½" × 34'-4½"</text>
+<text x="276" y="2148" font-size="12.5" font-weight="normal" fill="#222">SE balcony  |  outside</text>
+<text x="628" y="2148" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<rect x="22" y="2154" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="2169" font-size="12.5" font-weight="bold" fill="#6b4fa0">1BL-E</text>
+<text x="90" y="2169" font-size="12.5" font-weight="normal" fill="#222">BW-NE</text>
+<text x="156" y="2169" font-size="12.5" font-weight="normal" fill="#222">4½" × 33'-1½"</text>
+<text x="276" y="2169" font-size="12.5" font-weight="normal" fill="#222">NE balcony  |  outside</text>
+<text x="628" y="2169" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<text x="28" y="2190" font-size="12.5" font-weight="bold" fill="#6b4fa0">1BT-N</text>
+<text x="90" y="2190" font-size="12.5" font-weight="normal" fill="#222">BW-NW</text>
+<text x="156" y="2190" font-size="12.5" font-weight="normal" fill="#222">4½" × 40'-0"</text>
+<text x="276" y="2190" font-size="12.5" font-weight="normal" fill="#222">Back terrace, NE balcony  |  outside</text>
+<text x="628" y="2190" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<rect x="22" y="2196" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="2211" font-size="12.5" font-weight="bold" fill="#6b4fa0">1BT-W</text>
+<text x="90" y="2211" font-size="12.5" font-weight="normal" fill="#222">BW-SW</text>
+<text x="156" y="2211" font-size="12.5" font-weight="normal" fill="#222">4½" × 14'-0"</text>
+<text x="276" y="2211" font-size="12.5" font-weight="normal" fill="#222">Back terrace  |  outside</text>
+<text x="628" y="2211" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<text x="28" y="2233" font-size="12" font-weight="normal" fill="#555" font-style="italic">One name per wall. A wall shared by two rooms keeps one name (bedroom first, then bath, kitchen, dining, stair block);</text>
+<text x="28" y="2251" font-size="12" font-weight="normal" fill="#555" font-style="italic">the rooms on both sides are listed. Length runs along the named room's face, between the corner / junction blocks.</text>
+<text x="28" y="2269" font-size="12" font-weight="normal" fill="#555" font-style="italic">Names start with 1 on this floor (1MB-N is the 1st-floor master bedroom's north wall).</text>
+<text x="28" y="2321" font-size="19" font-weight="bold" fill="#222">Corner and junction pieces (where walls meet)</text>
+<text x="28" y="2347" font-size="13" font-weight="bold" fill="#222">Piece</text>
+<text x="88" y="2347" font-size="13" font-weight="bold" fill="#222">Size (E-W × N-S)</text>
+<text x="218" y="2347" font-size="13" font-weight="bold" fill="#222">Walls meeting</text>
+<text x="388" y="2347" font-size="13" font-weight="bold" fill="#222">Corner of</text>
+<line x1="28" y1="2353" x2="972" y2="2353" stroke="#bbb" stroke-width="0.8"/>
+<rect x="22" y="2353" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="2368" font-size="12.5" font-weight="bold" fill="#b07a12">1J1</text>
+<text x="88" y="2368" font-size="12.5" font-weight="normal" fill="#222">1'-0" × 9"</text>
+<text x="218" y="2368" font-size="12.5" font-weight="normal" fill="#222">Wall C + Wall D</text>
+<text x="388" y="2368" font-size="12.5" font-weight="normal" fill="#222">Master bedroom</text>
+<text x="28" y="2389" font-size="12.5" font-weight="bold" fill="#b07a12">1J2</text>
+<text x="88" y="2389" font-size="12.5" font-weight="normal" fill="#222">4½" × 9"</text>
+<text x="218" y="2389" font-size="12.5" font-weight="normal" fill="#222">P1 + Wall C</text>
+<text x="388" y="2389" font-size="12.5" font-weight="normal" fill="#222">Common bath, Master bedroom</text>
+<rect x="22" y="2395" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="2410" font-size="12.5" font-weight="bold" fill="#b07a12">1J3</text>
+<text x="88" y="2410" font-size="12.5" font-weight="normal" fill="#222">4½" × 9"</text>
+<text x="218" y="2410" font-size="12.5" font-weight="normal" fill="#222">P2 + Wall C</text>
+<text x="388" y="2410" font-size="12.5" font-weight="normal" fill="#222">Bedroom 2, Common bath</text>
+<text x="28" y="2431" font-size="12.5" font-weight="bold" fill="#b07a12">1J4</text>
+<text x="88" y="2431" font-size="12.5" font-weight="normal" fill="#222">1'-0" × 9"</text>
+<text x="218" y="2431" font-size="12.5" font-weight="normal" fill="#222">Wall B + Wall C</text>
+<text x="388" y="2431" font-size="12.5" font-weight="normal" fill="#222">Bedroom 2</text>
+<rect x="22" y="2437" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="2452" font-size="12.5" font-weight="bold" fill="#b07a12">1J5</text>
+<text x="88" y="2452" font-size="12.5" font-weight="normal" fill="#222">4½" × 4½"</text>
+<text x="218" y="2452" font-size="12.5" font-weight="normal" fill="#222">P1 + P3</text>
+<text x="388" y="2452" font-size="12.5" font-weight="normal" fill="#222">Common bath, Lobby</text>
+<text x="28" y="2473" font-size="12.5" font-weight="bold" fill="#b07a12">1J6</text>
+<text x="88" y="2473" font-size="12.5" font-weight="normal" fill="#222">4½" × 4½"</text>
+<text x="218" y="2473" font-size="12.5" font-weight="normal" fill="#222">P2 + P3</text>
+<text x="388" y="2473" font-size="12.5" font-weight="normal" fill="#222">Common bath, Lobby</text>
+<rect x="22" y="2479" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="2494" font-size="12.5" font-weight="bold" fill="#b07a12">1J9</text>
+<text x="88" y="2494" font-size="12.5" font-weight="normal" fill="#222">9" × 4½"</text>
+<text x="218" y="2494" font-size="12.5" font-weight="normal" fill="#222">P4 + Wall D</text>
+<text x="388" y="2494" font-size="12.5" font-weight="normal" fill="#222">Attached bath, Master bedroom</text>
+<text x="28" y="2515" font-size="12.5" font-weight="bold" fill="#b07a12">1J10</text>
+<text x="88" y="2515" font-size="12.5" font-weight="normal" fill="#222">4½" × 4½"</text>
+<text x="218" y="2515" font-size="12.5" font-weight="normal" fill="#222">P4 + P5</text>
+<text x="388" y="2515" font-size="12.5" font-weight="normal" fill="#222">Attached bath, Kitchen</text>
+<rect x="22" y="2521" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="2536" font-size="12.5" font-weight="bold" fill="#b07a12">1J11</text>
+<text x="88" y="2536" font-size="12.5" font-weight="normal" fill="#222">4½" × 4½"</text>
+<text x="218" y="2536" font-size="12.5" font-weight="normal" fill="#222">P1 + P4</text>
+<text x="388" y="2536" font-size="12.5" font-weight="normal" fill="#222">Dining + living, Lobby, Master bedroom</text>
+<text x="28" y="2557" font-size="12.5" font-weight="bold" fill="#b07a12">1J12</text>
+<text x="88" y="2557" font-size="12.5" font-weight="normal" fill="#222">4½" × 4½"</text>
+<text x="218" y="2557" font-size="12.5" font-weight="normal" fill="#222">P2 + P7</text>
+<text x="388" y="2557" font-size="12.5" font-weight="normal" fill="#222">Bedroom 2, Dining + living, Lobby</text>
+<rect x="22" y="2563" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="2578" font-size="12.5" font-weight="bold" fill="#b07a12">1J13</text>
+<text x="88" y="2578" font-size="12.5" font-weight="normal" fill="#222">9" × 4½"</text>
+<text x="218" y="2578" font-size="12.5" font-weight="normal" fill="#222">P7 + Wall B</text>
+<text x="388" y="2578" font-size="12.5" font-weight="normal" fill="#222">Bedroom 2, Dining + living</text>
+<text x="28" y="2599" font-size="12.5" font-weight="bold" fill="#b07a12">1J16</text>
+<text x="88" y="2599" font-size="12.5" font-weight="normal" fill="#222">9" × 4½"</text>
+<text x="218" y="2599" font-size="12.5" font-weight="normal" fill="#222">P8 + Wall D</text>
+<text x="388" y="2599" font-size="12.5" font-weight="normal" fill="#222">Attached bath, Kitchen</text>
+<rect x="22" y="2605" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="2620" font-size="12.5" font-weight="bold" fill="#b07a12">1J17</text>
+<text x="88" y="2620" font-size="12.5" font-weight="normal" fill="#222">4½" × 4½"</text>
+<text x="218" y="2620" font-size="12.5" font-weight="normal" fill="#222">P5 + P8</text>
+<text x="388" y="2620" font-size="12.5" font-weight="normal" fill="#222">Attached bath, Kitchen</text>
+<text x="28" y="2641" font-size="12.5" font-weight="bold" fill="#b07a12">1J18</text>
+<text x="88" y="2641" font-size="12.5" font-weight="normal" fill="#222">1'-0" × 9"</text>
+<text x="218" y="2641" font-size="12.5" font-weight="normal" fill="#222">Wall A + Wall D</text>
+<text x="388" y="2641" font-size="12.5" font-weight="normal" fill="#222">Kitchen, Entry landing</text>
+<rect x="22" y="2647" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="2662" font-size="12.5" font-weight="bold" fill="#b07a12">1J19</text>
+<text x="88" y="2662" font-size="12.5" font-weight="normal" fill="#222">4½" × 9"</text>
+<text x="218" y="2662" font-size="12.5" font-weight="normal" fill="#222">P6 + Wall A</text>
+<text x="388" y="2662" font-size="12.5" font-weight="normal" fill="#222">Dining + living, Kitchen</text>
+<text x="28" y="2683" font-size="12.5" font-weight="bold" fill="#b07a12">1J20</text>
+<text x="88" y="2683" font-size="12.5" font-weight="normal" fill="#222">1'-0" × 9"</text>
+<text x="218" y="2683" font-size="12.5" font-weight="normal" fill="#222">Wall A + Wall B</text>
+<text x="388" y="2683" font-size="12.5" font-weight="normal" fill="#222">Dining + living</text>
+<rect x="22" y="2689" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="2704" font-size="12.5" font-weight="bold" fill="#b07a12">1J21</text>
+<text x="88" y="2704" font-size="12.5" font-weight="normal" fill="#222">4½" × 4½"</text>
+<text x="218" y="2704" font-size="12.5" font-weight="normal" fill="#222">S1 + S2</text>
+<text x="388" y="2704" font-size="12.5" font-weight="normal" fill="#222">Staircase</text>
+<text x="28" y="2725" font-size="12.5" font-weight="bold" fill="#b07a12">1J22</text>
+<text x="88" y="2725" font-size="12.5" font-weight="normal" fill="#222">4½" × 4½"</text>
+<text x="218" y="2725" font-size="12.5" font-weight="normal" fill="#222">BW-NW + BW-NE</text>
+<text x="388" y="2725" font-size="12.5" font-weight="normal" fill="#222">Balcony, Back terrace</text>
+<rect x="22" y="2731" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="2746" font-size="12.5" font-weight="bold" fill="#b07a12">1J24</text>
+<text x="88" y="2746" font-size="12.5" font-weight="normal" fill="#222">4½" × 4½"</text>
+<text x="218" y="2746" font-size="12.5" font-weight="normal" fill="#222">BW-NW + BW-SW</text>
+<text x="388" y="2746" font-size="12.5" font-weight="normal" fill="#222">Back terrace</text>
+<text x="28" y="2767" font-size="12.5" font-weight="bold" fill="#b07a12">1J23</text>
+<text x="88" y="2767" font-size="12.5" font-weight="normal" fill="#222">4½" × 4½"</text>
+<text x="218" y="2767" font-size="12.5" font-weight="normal" fill="#222">BW-SE + BW-NE</text>
+<text x="388" y="2767" font-size="12.5" font-weight="normal" fill="#222">Balcony</text>
+<text x="28" y="2789" font-size="12" font-weight="normal" fill="#555" font-style="italic">Each block is counted once; room-wall lengths above are clear faces and do not include these blocks.</text>
+<text x="28" y="2841" font-size="19" font-weight="bold" fill="#222">Sheds (roof slab carried out past the outer walls)</text>
+<text x="28" y="2867" font-size="13" font-weight="bold" fill="#222">Shed</text>
+<text x="98" y="2867" font-size="13" font-weight="bold" fill="#222">Faces</text>
+<text x="152" y="2867" font-size="13" font-weight="bold" fill="#222">Along</text>
+<text x="208" y="2867" font-size="13" font-weight="bold" fill="#222">Projection × length</text>
+<text x="368" y="2867" font-size="13" font-weight="bold" fill="#222">Area</text>
+<text x="452" y="2867" font-size="13" font-weight="bold" fill="#222">Covers</text>
+<line x1="28" y1="2873" x2="972" y2="2873" stroke="#bbb" stroke-width="0.8"/>
+<rect x="22" y="2873" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="2888" font-size="12.5" font-weight="bold" fill="#4a6378">SH1-SE</text>
+<text x="98" y="2888" font-size="12.5" font-weight="normal" fill="#222">SE</text>
+<text x="152" y="2888" font-size="12.5" font-weight="normal" fill="#222">A</text>
+<text x="208" y="2888" font-size="12.5" font-weight="normal" fill="#222">4'-0" × 34'-0"</text>
+<text x="368" y="2888" font-size="12.5" font-weight="normal" fill="#222">136.0 sq ft</text>
+<text x="452" y="2888" font-size="12.5" font-weight="normal" fill="#222">over the SE balcony and the entry landing, from the mumty</text>
+<text x="28" y="2909" font-size="12.5" font-weight="bold" fill="#4a6378">SH1-NE</text>
+<text x="98" y="2909" font-size="12.5" font-weight="normal" fill="#222">NE</text>
+<text x="152" y="2909" font-size="12.5" font-weight="normal" fill="#222">B</text>
+<text x="208" y="2909" font-size="12.5" font-weight="normal" fill="#222">4'-0" × 33'-10½"</text>
+<text x="368" y="2909" font-size="12.5" font-weight="normal" fill="#222">135.5 sq ft</text>
+<text x="452" y="2909" font-size="12.5" font-weight="normal" fill="#222">over the NE balcony, wraps both corners</text>
+<rect x="22" y="2915" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="2930" font-size="12.5" font-weight="bold" fill="#4a6378">SH1-NW</text>
+<text x="98" y="2930" font-size="12.5" font-weight="normal" fill="#222">NW</text>
+<text x="152" y="2930" font-size="12.5" font-weight="normal" fill="#222">C</text>
+<text x="208" y="2930" font-size="12.5" font-weight="normal" fill="#222">2'-0" × 36'-9"</text>
+<text x="368" y="2930" font-size="12.5" font-weight="normal" fill="#222">73.5 sq ft</text>
+<text x="452" y="2930" font-size="12.5" font-weight="normal" fill="#222">over the back terrace, wraps the west corner</text>
+<text x="28" y="2951" font-size="12.5" font-weight="bold" fill="#4a6378">SH1-SW</text>
+<text x="98" y="2951" font-size="12.5" font-weight="normal" fill="#222">SW</text>
+<text x="152" y="2951" font-size="12.5" font-weight="normal" fill="#222">D</text>
+<text x="208" y="2951" font-size="12.5" font-weight="normal" fill="#222">2'-0" × 12'-4½"</text>
+<text x="368" y="2951" font-size="12.5" font-weight="normal" fill="#222">24.8 sq ft</text>
+<text x="452" y="2951" font-size="12.5" font-weight="normal" fill="#222">over the back terrace, house corner to the stair tower</text>
+<text x="28" y="2973" font-size="12" font-weight="normal" fill="#555" font-style="italic">5" slab, underside +11'-0", top +11'-5", part of the terrace. Length includes the corners. Total 369.8 sq ft.</text>
+<text x="28" y="2991" font-size="12" font-weight="normal" fill="#555" font-style="italic">Terrace parapet 4½" × 3'-0" high on the shed edges: PT1-NW, PT1-NE, PT1-SE, PT1-SW, PT1-S.</text>
+<text x="28" y="3009" font-size="12" font-weight="normal" fill="#555" font-style="italic">It closes against the mumty at the stair tower; PT1-S guards the roof edge beside the mumty.</text>
+<text x="28" y="3027" font-size="12" font-weight="normal" fill="#555" font-style="italic">Mumty (stair headroom room on the roof): walls MT-E, MT-S from +11'-5" to +19'-5", roof slab 5"; door D8 onto the roof. S1 and S2 rise to the mumty roof as its north and west walls.</text>
+<text x="28" y="3045" font-size="12" font-weight="normal" fill="#555" font-style="italic">N/E/S/W in the drawings are plan directions (plan north = up). True north is 45° clockwise of plan north: Wall A faces SE, Wall B NE, Wall C NW, Wall D SW.</text>
+<text x="28" y="3097" font-size="19" font-weight="bold" fill="#222">Doors and windows</text>
+<text x="28" y="3123" font-size="13" font-weight="bold" fill="#222">Tag</text>
+<text x="74" y="3123" font-size="13" font-weight="bold" fill="#222">Wall</text>
+<text x="140" y="3123" font-size="13" font-weight="bold" fill="#222">Room</text>
+<text x="400" y="3123" font-size="13" font-weight="bold" fill="#222">W × H</text>
+<text x="518" y="3123" font-size="13" font-weight="bold" fill="#222">Sill</text>
+<text x="576" y="3123" font-size="13" font-weight="bold" fill="#222">Position</text>
+<line x1="28" y1="3129" x2="972" y2="3129" stroke="#bbb" stroke-width="0.8"/>
+<rect x="22" y="3129" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="3144" font-size="12.5" font-weight="bold" fill="#222">MD</text>
+<text x="74" y="3144" font-size="12.5" font-weight="normal" fill="#222">A</text>
+<text x="140" y="3144" font-size="12.5" font-weight="normal" fill="#222">Living (1F main door)</text>
+<text x="400" y="3144" font-size="12.5" font-weight="normal" fill="#222">4'-0" × 7'-0"</text>
+<text x="518" y="3144" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<text x="576" y="3144" font-size="12.5" font-weight="normal" fill="#222">0'-6" from Wall B, off the SE balcony</text>
+<text x="28" y="3165" font-size="12.5" font-weight="bold" fill="#222">D1</text>
+<text x="74" y="3165" font-size="12.5" font-weight="normal" fill="#222">P1</text>
+<text x="140" y="3165" font-size="12.5" font-weight="normal" fill="#222">Master bedroom</text>
+<text x="400" y="3165" font-size="12.5" font-weight="normal" fill="#222">3'-6" × 7'-0"</text>
+<text x="518" y="3165" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<text x="576" y="3165" font-size="12.5" font-weight="normal" fill="#222">0'-3" from P4</text>
+<rect x="22" y="3171" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="3186" font-size="12.5" font-weight="bold" fill="#222">D2</text>
+<text x="74" y="3186" font-size="12.5" font-weight="normal" fill="#222">P2</text>
+<text x="140" y="3186" font-size="12.5" font-weight="normal" fill="#222">Bedroom 2</text>
+<text x="400" y="3186" font-size="12.5" font-weight="normal" fill="#222">3'-6" × 7'-0"</text>
+<text x="518" y="3186" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<text x="576" y="3186" font-size="12.5" font-weight="normal" fill="#222">0'-3" from P7</text>
+<text x="28" y="3207" font-size="12.5" font-weight="bold" fill="#222">D3</text>
+<text x="74" y="3207" font-size="12.5" font-weight="normal" fill="#222">P4</text>
+<text x="140" y="3207" font-size="12.5" font-weight="normal" fill="#222">Attached bath</text>
+<text x="400" y="3207" font-size="12.5" font-weight="normal" fill="#222">2'-6" × 7'-0"</text>
+<text x="518" y="3207" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<text x="576" y="3207" font-size="12.5" font-weight="normal" fill="#222">0'-3" from Wall D</text>
+<rect x="22" y="3213" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="3228" font-size="12.5" font-weight="bold" fill="#222">D4</text>
+<text x="74" y="3228" font-size="12.5" font-weight="normal" fill="#222">P3</text>
+<text x="140" y="3228" font-size="12.5" font-weight="normal" fill="#222">Common bath</text>
+<text x="400" y="3228" font-size="12.5" font-weight="normal" fill="#222">2'-6" × 7'-0"</text>
+<text x="518" y="3228" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<text x="576" y="3228" font-size="12.5" font-weight="normal" fill="#222">0'-1½" from P2</text>
+<text x="28" y="3249" font-size="12.5" font-weight="bold" fill="#222">O1</text>
+<text x="74" y="3249" font-size="12.5" font-weight="normal" fill="#222">P4 / P7</text>
+<text x="140" y="3249" font-size="12.5" font-weight="normal" fill="#222">Lobby ↔ dining</text>
+<text x="400" y="3249" font-size="12.5" font-weight="normal" fill="#222">4'-6" opening</text>
+<text x="518" y="3249" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<text x="576" y="3249" font-size="12.5" font-weight="normal" fill="#222">full lobby width, P1 to P2</text>
+<rect x="22" y="3255" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="3270" font-size="12.5" font-weight="bold" fill="#222">O2</text>
+<text x="74" y="3270" font-size="12.5" font-weight="normal" fill="#222">P4 / P6</text>
+<text x="140" y="3270" font-size="12.5" font-weight="normal" fill="#222">Kitchen ↔ dining</text>
+<text x="400" y="3270" font-size="12.5" font-weight="normal" fill="#222">5'-9" opening</text>
+<text x="518" y="3270" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<text x="576" y="3270" font-size="12.5" font-weight="normal" fill="#222">against P4</text>
+<text x="28" y="3291" font-size="12.5" font-weight="bold" fill="#222">W1</text>
+<text x="74" y="3291" font-size="12.5" font-weight="normal" fill="#222">A</text>
+<text x="140" y="3291" font-size="12.5" font-weight="normal" fill="#222">Kitchen window</text>
+<text x="400" y="3291" font-size="12.5" font-weight="normal" fill="#222">4'-0" × 3'-6"</text>
+<text x="518" y="3291" font-size="12.5" font-weight="normal" fill="#222">3'-6"</text>
+<text x="576" y="3291" font-size="12.5" font-weight="normal" fill="#222">0'-6" from P6</text>
+<rect x="22" y="3297" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="3312" font-size="12.5" font-weight="bold" fill="#222">W2</text>
+<text x="74" y="3312" font-size="12.5" font-weight="normal" fill="#222">A</text>
+<text x="140" y="3312" font-size="12.5" font-weight="normal" fill="#222">Dining window</text>
+<text x="400" y="3312" font-size="12.5" font-weight="normal" fill="#222">5'-0" × 4'-0"</text>
+<text x="518" y="3312" font-size="12.5" font-weight="normal" fill="#222">3'-0"</text>
+<text x="576" y="3312" font-size="12.5" font-weight="normal" fill="#222">centred between pooja and TV unit, 1'-9" each side</text>
+<text x="28" y="3333" font-size="12.5" font-weight="bold" fill="#222">W3</text>
+<text x="74" y="3333" font-size="12.5" font-weight="normal" fill="#222">B</text>
+<text x="140" y="3333" font-size="12.5" font-weight="normal" fill="#222">Living window</text>
+<text x="400" y="3333" font-size="12.5" font-weight="normal" fill="#222">5'-0" × 4'-0"</text>
+<text x="518" y="3333" font-size="12.5" font-weight="normal" fill="#222">3'-0"</text>
+<text x="576" y="3333" font-size="12.5" font-weight="normal" fill="#222">centred, 4'-6" each side</text>
+<rect x="22" y="3339" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="3354" font-size="12.5" font-weight="bold" fill="#222">W5</text>
+<text x="74" y="3354" font-size="12.5" font-weight="normal" fill="#222">D</text>
+<text x="140" y="3354" font-size="12.5" font-weight="normal" fill="#222">Master bedroom window</text>
+<text x="400" y="3354" font-size="12.5" font-weight="normal" fill="#222">5'-0" × 4'-0"</text>
+<text x="518" y="3354" font-size="12.5" font-weight="normal" fill="#222">3'-0"</text>
+<text x="576" y="3354" font-size="12.5" font-weight="normal" fill="#222">centred, 3'-6" each side</text>
+<text x="28" y="3375" font-size="12.5" font-weight="bold" fill="#222">E1</text>
+<text x="74" y="3375" font-size="12.5" font-weight="normal" fill="#222">D</text>
+<text x="140" y="3375" font-size="12.5" font-weight="normal" fill="#222">Attached bath exhaust</text>
+<text x="400" y="3375" font-size="12.5" font-weight="normal" fill="#222">2'-0" × 1'-6"</text>
+<text x="518" y="3375" font-size="12.5" font-weight="normal" fill="#222">8'-0"</text>
+<text x="576" y="3375" font-size="12.5" font-weight="normal" fill="#222">into the stair tower; 8'-0" sill so it clears the B2 treads and landing M2</text>
+<rect x="22" y="3381" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="3396" font-size="12.5" font-weight="bold" fill="#222">E2</text>
+<text x="74" y="3396" font-size="12.5" font-weight="normal" fill="#222">C</text>
+<text x="140" y="3396" font-size="12.5" font-weight="normal" fill="#222">Common bath exhaust</text>
+<text x="400" y="3396" font-size="12.5" font-weight="normal" fill="#222">2'-0" × 1'-6"</text>
+<text x="518" y="3396" font-size="12.5" font-weight="normal" fill="#222">5'-6"</text>
+<text x="576" y="3396" font-size="12.5" font-weight="normal" fill="#222">centred, 1'-3" each side</text>
+<text x="28" y="3417" font-size="12.5" font-weight="bold" fill="#222">D7</text>
+<text x="74" y="3417" font-size="12.5" font-weight="normal" fill="#222">B</text>
+<text x="140" y="3417" font-size="12.5" font-weight="normal" fill="#222">Bedroom 2 → NE balcony</text>
+<text x="400" y="3417" font-size="12.5" font-weight="normal" fill="#222">3'-0" × 7'-0"</text>
+<text x="518" y="3417" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<text x="576" y="3417" font-size="12.5" font-weight="normal" fill="#222">glazed, where the ground floor has W4; opens out</text>
+<rect x="22" y="3423" width="956" height="21" fill="#f3f1ec"/>
+<text x="28" y="3438" font-size="12.5" font-weight="bold" fill="#222">D8</text>
+<text x="74" y="3438" font-size="12.5" font-weight="normal" fill="#222">MT-E</text>
+<text x="140" y="3438" font-size="12.5" font-weight="normal" fill="#222">Mumty → roof terrace</text>
+<text x="400" y="3438" font-size="12.5" font-weight="normal" fill="#222">2'-6" × 7'-0"</text>
+<text x="518" y="3438" font-size="12.5" font-weight="normal" fill="#222">—</text>
+<text x="576" y="3438" font-size="12.5" font-weight="normal" fill="#222">east wall of the mumty, from the roof walk W2</text>
+<text x="28" y="3472" font-size="19" font-weight="bold" fill="#222">Dimensions</text>
+<line x1="28" y1="3500" x2="80" y2="3500" stroke="#a9533f" stroke-width="1.6"/>
+<line x1="24" y1="3504" x2="32" y2="3496" stroke="#a9533f" stroke-width="1.4"/>
+<line x1="76" y1="3504" x2="84" y2="3496" stroke="#a9533f" stroke-width="1.4"/>
+<text x="94" y="3504" font-size="12.5" font-weight="normal" fill="#222">wall to wall (clear, face to face)</text>
+<line x1="28" y1="3522" x2="80" y2="3522" stroke="#3c7d77" stroke-width="1.6" stroke-dasharray="4,3"/>
+<line x1="24" y1="3526" x2="32" y2="3518" stroke="#3c7d77" stroke-width="1.4"/>
+<line x1="76" y1="3526" x2="84" y2="3518" stroke="#3c7d77" stroke-width="1.4"/>
+<text x="94" y="3526" font-size="12.5" font-weight="normal" fill="#222">wall to furniture (clear)</text>
+<line x1="28" y1="3544" x2="80" y2="3544" stroke="#333" stroke-width="1.6"/>
+<line x1="24" y1="3548" x2="32" y2="3540" stroke="#333" stroke-width="1.4"/>
+<line x1="76" y1="3548" x2="84" y2="3540" stroke="#333" stroke-width="1.4"/>
+<text x="94" y="3548" font-size="12.5" font-weight="normal" fill="#222">furniture sizes (each side of the L sofa)</text>
+<line x1="28" y1="3566" x2="80" y2="3566" stroke="#a9533f" stroke-width="1.6"/>
+<line x1="24" y1="3570" x2="32" y2="3562" stroke="#a9533f" stroke-width="1.4"/>
+<line x1="76" y1="3570" x2="84" y2="3562" stroke="#a9533f" stroke-width="1.4"/>
+<text x="94" y="3570" font-size="12.5" font-weight="normal" fill="#222">openings without a door (O1, O2)</text>
+<line x1="28" y1="3588" x2="80" y2="3588" stroke="#555" stroke-width="1.6"/>
+<line x1="24" y1="3592" x2="32" y2="3584" stroke="#555" stroke-width="1.4"/>
+<line x1="76" y1="3592" x2="84" y2="3584" stroke="#555" stroke-width="1.4"/>
+<text x="94" y="3592" font-size="12.5" font-weight="normal" fill="#222">outside chains: long dimensions only (room clear sizes, overalls)</text>
+<line x1="28" y1="3610" x2="80" y2="3610" stroke="#777" stroke-width="1.6" stroke-dasharray="4,3"/>
+<line x1="24" y1="3614" x2="32" y2="3606" stroke="#777" stroke-width="1.4"/>
+<line x1="76" y1="3614" x2="84" y2="3606" stroke="#777" stroke-width="1.4"/>
+<text x="94" y="3614" font-size="12.5" font-weight="normal" fill="#222">what is overhead (flight C, top landing, roofed end)</text>
+<line x1="28" y1="3632" x2="80" y2="3632" stroke="#1d1d1d" stroke-width="1.6"/>
+<line x1="24" y1="3636" x2="32" y2="3628" stroke="#1d1d1d" stroke-width="1.4"/>
+<line x1="76" y1="3636" x2="84" y2="3628" stroke="#1d1d1d" stroke-width="1.4"/>
+<text x="94" y="3636" font-size="12.5" font-weight="normal" fill="#222">overall dimensions</text>
+<text x="28" y="3670" font-size="19" font-weight="bold" fill="#222">Symbols</text>
+<rect x="28" y="3686" width="52" height="10" fill="#1d1d1d"/>
+<text x="94" y="3694" font-size="12.5" font-weight="normal" fill="#222">9" outer / 4½" inner wall</text>
+<rect x="28" y="3712" width="52" height="10" fill="#fbfbfb" stroke="#555" stroke-width="0.8"/>
+<line x1="28" y1="3715.3333333333335" x2="80" y2="3715.3333333333335" stroke="#666" stroke-width="0.6"/>
+<line x1="28" y1="3718.6666666666665" x2="80" y2="3718.6666666666665" stroke="#666" stroke-width="0.6"/>
+<text x="94" y="3720" font-size="12.5" font-weight="normal" fill="#222">window (W)</text>
+<rect x="28" y="3738" width="52" height="10" fill="#fbfbfb" stroke="#555" stroke-width="0.8" stroke-dasharray="3,2"/>
+<text x="94" y="3746" font-size="12.5" font-weight="normal" fill="#222">exhaust (E), dashed on Wall C</text>
+<line x1="28" y1="3774" x2="48" y2="3774" stroke="#333" stroke-width="1.4"/>
+<path d="M28,3754 A20,20 0 0 1 48,3774" fill="none" stroke="#777" stroke-width="0.8" stroke-dasharray="3,2"/>
+<line x1="28" y1="3754" x2="28" y2="3774" stroke="#333" stroke-width="0.6"/>
+<text x="94" y="3772" font-size="12.5" font-weight="normal" fill="#222">door swing (hinge at the pivot)</text>
+<rect x="28" y="3790" width="52" height="10" fill="none" stroke="#777" stroke-width="0.8" stroke-dasharray="4,2.5"/>
+<text x="94" y="3798" font-size="12.5" font-weight="normal" fill="#222">upper level above (landings, flight C)</text>
+<rect x="28" y="3813" width="52" height="14" fill="#1d1d1d"/>
+<text x="32" y="3824" font-size="11" font-weight="bold" fill="#fff">MB-N</text>
+<text x="94" y="3824" font-size="12.5" font-weight="normal" fill="#222">room wall name · own thickness × own length (white, in the wall strip)</text>
+<rect x="28" y="3839" width="52" height="14" fill="#1d1d1d"/>
+<text x="32" y="3850" font-size="11" font-weight="bold" fill="#ffd88a">J1</text>
+<text x="94" y="3850" font-size="12.5" font-weight="normal" fill="#222">corner / junction piece name and size (amber, in the block)</text>
+<rect x="28" y="3865" width="52" height="14" fill="#fbfbfb" stroke="#555" stroke-width="0.8"/>
+<text x="32" y="3876" font-size="11" font-weight="bold" fill="#1f5a85">W5</text>
+<text x="94" y="3876" font-size="12.5" font-weight="normal" fill="#222">window / exhaust tag · width × height (blue, in the window)</text>
+<rect x="28" y="3891" width="52" height="14" fill="#e3e9ee"/>
+<path d="M28,3891 H80 V3905" fill="none" stroke="#4a6378" stroke-width="0.9" stroke-dasharray="4,2"/>
+<text x="32" y="3902" font-size="10" font-weight="bold" fill="#4a6378">SH-NE</text>
+<text x="94" y="3902" font-size="12.5" font-weight="normal" fill="#222">shed overhead: roof slab projection (tinted, dashed outer edge)</text>
+<text x="28" y="3952" font-size="19" font-weight="bold" fill="#222">Assumed (not on the source image)</text>
+<text x="28" y="3982" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Extended option: the house is 2'-0" deeper (27'-10½"). The kitchen and the dining + living room take it; bedrooms, baths and lobby are unchanged. Wall A with all on it, the dining table and the stair block sit 2'-0" further south.</text>
+<text x="28" y="4002" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Attached bath: WC on P4 beside the shower, basin on P8. Common bath 7'-9" (P3 3" into the lobby, which is 3'-10½"); bedroom doors D1, D2 unchanged, 3'-6" wide.</text>
+<text x="28" y="4022" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Dining table ø5'-0", 6 seats; TV unit 1'-6" clear of the main door, as on the ground floor.</text>
+<text x="28" y="4042" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Walls stacked on the ground-floor walls; rooms, doors and windows repeat the ground floor except D7 and E1.</text>
+<text x="28" y="4062" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Attached-bath exhaust E1 at an 8'-0" sill so it clears the B2 treads; it opens into the stair tower.</text>
+<text x="28" y="4082" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Stair tower walls carried on beams BM-N, BM-W, BM-C at this level and piers PR-1, PR-2, so the ground stair keeps its railings.</text>
+<text x="28" y="4102" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Balconies and roof sheds are cantilevers with walls on their edges: slab and edge beams by the structural engineer.</text>
+<text x="28" y="4122" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">The ground floor's terrace parapets are left out once this floor is built; the balcony and back-terrace walls stand on the same shed edges instead.</text>
+<text x="28" y="4152" font-size="11" font-weight="normal" fill="#888">Generated from layout_extended_floor1.json · companion to 2bhk_extended_floor1.svg and 2bhk_extended_3d.html</text>
+</svg>

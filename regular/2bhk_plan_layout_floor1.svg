@@ -234,24 +234,37 @@
 <text x="24" y="326" font-size="2.6" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">ENTRY LANDING</text>
 <text x="24" y="330" font-size="2.1" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle">on the ground-floor canopy</text>
 <text x="93" y="4.5" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1MB-N · 9" × 13'-9"</text>
-<text x="179.25" y="60" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 179.25 60)">1MB-E · 4½" × 12'-0"</text>
-<text x="140" y="155.25" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1MB-S · 4½" × 14'-0"</text>
-<text x="4.5" y="132" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 4.5 132)">1MB-W · 9" × 12'-0"</text>
+<text x="179.25" y="54.0" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 179.25 54.0)">1MB-E-1 · 4½" × 8'-3"</text>
+<text x="168" y="146" font-size="2.0" font-weight="bold" fill="#6b4fa0" text-anchor="end" dominant-baseline="middle">1MB-E-2 · 0'-3"</text>
+<text x="19" y="149.5" font-size="2.0" font-weight="bold" fill="#6b4fa0" text-anchor="middle" dominant-baseline="middle">1MB-S-1 · 0'-3"</text>
+<text x="140.25" y="155.25" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1MB-S-2 · 4½" × 11'-3"</text>
+<text x="4.5" y="30.0" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 4.5 30.0)">1MB-W-1 · 9" × 3'-6"</text>
+<text x="4.5" y="132.0" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 4.5 132.0)">1MB-W-2 · 9" × 3'-6"</text>
 <text x="324" y="4.5" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1B2-N · 9" × 13'-9"</text>
-<text x="412.5" y="132" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 412.5 132)">1B2-E · 9" × 12'-0"</text>
+<text x="412.5" y="36.0" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 412.5 36.0)">1B2-E-1 · 9" × 4'-6"</text>
+<text x="412.5" y="126.0" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 412.5 126.0)">1B2-E-2 · 9" × 4'-6"</text>
 <text x="280" y="155.25" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1B2-S · 4½" × 14'-0"</text>
-<text x="237.75" y="60" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 237.75 60)">1B2-W · 4½" × 12'-0"</text>
-<text x="189" y="3.135" font-size="2.6" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1CB-N</text>
-<text x="189" y="5.865" font-size="2.6" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">9" × 4'-6"</text>
-<text x="192.75" y="101.25" font-size="2.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1CB-S · 4½" × 4'-6"</text>
+<text x="237.75" y="54.0" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 237.75 54.0)">1B2-W-1 · 4½" × 8'-3"</text>
+<text x="251" y="146" font-size="2.0" font-weight="bold" fill="#6b4fa0" text-anchor="start" dominant-baseline="middle">1B2-W-2 · 0'-3"</text>
+<text x="189.0" y="3.135" font-size="2.6" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1CB-N-1</text>
+<text x="189.0" y="5.865" font-size="2.6" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1'-3"</text>
+<text x="228.0" y="3.135" font-size="2.6" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1CB-N-2</text>
+<text x="228.0" y="5.865" font-size="2.6" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1'-3"</text>
+<text x="192.75" y="101.25" font-size="2.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1CB-S-1 · 1'-10½"</text>
+<text x="224" y="107" font-size="2.0" font-weight="bold" fill="#6b4fa0" text-anchor="middle" dominant-baseline="middle">1CB-S-2 · 0'-1½"</text>
 <text x="101.25" y="175" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 101.25 175)">1AB-E · 4½" × 5'-0"</text>
 <text x="33" y="219.75" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1AB-S · 4½" × 7'-6"</text>
-<text x="4.5" y="202.5" font-size="2.8" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 4.5 202.5)">1AB-W · 9" × 5'-0"</text>
+<text x="13.5" y="165.5" font-size="2.0" font-weight="bold" fill="#6b4fa0" text-anchor="start" dominant-baseline="middle">1AB-W-1 · 0'-6"</text>
+<text x="4.5" y="202.5" font-size="2.8" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 4.5 202.5)">1AB-W-2 · 2'-6"</text>
 <text x="153.75" y="264.0" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 153.75 264.0)">1KT-E · 4½" × 6'-3"</text>
-<text x="56" y="306.0" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1KT-S · 9" × 11'-7½"</text>
+<text x="54.75" y="306.0" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1KT-S-1 · 9" × 7'-1½"</text>
+<text x="148.5" y="298.3" font-size="2.0" font-weight="bold" fill="#6b4fa0" text-anchor="middle" dominant-baseline="middle">1KT-S-2 · 0'-6"</text>
 <text x="4.5" y="262" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 4.5 262)">1KT-W · 9" × 6'-7½"</text>
-<text x="412.5" y="178.5" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 412.5 178.5)">1DL-E · 9" × 12'-0"</text>
-<text x="313.5" y="306.0" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1DL-S · 9" × 20'-9"</text>
+<text x="412.5" y="178.5" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 412.5 178.5)">1DL-E-1 · 9" × 3'-6"</text>
+<text x="412.5" y="280.5" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 412.5 280.5)">1DL-E-2 · 9" × 3'-6"</text>
+<text x="184.5" y="306.0" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1DL-S-1 · 9" × 4'-9"</text>
+<text x="313.5" y="306.0" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1DL-S-2 · 9" × 6'-9"</text>
+<text x="403.5" y="298.3" font-size="2.0" font-weight="bold" fill="#6b4fa0" text-anchor="middle" dominant-baseline="middle">1DL-S-3 · 0'-3"</text>
 <text x="-24" y="126.75" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">1ST-N · 4½" × 7'-4½"</text>
 <text x="-90.75" y="300" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -90.75 300)">1ST-W · 4½" × 16'-0"</text>
 <text x="-44.25" y="286" font-size="2.3" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -44.25 286)">1ST-C · 4½" × 11'-7½"</text>
@@ -591,10 +604,6 @@
 <text x="-84.6" y="150.0" font-size="2.2" font-weight="bold" fill="#777" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 -84.6 150.0)">3'-6"</text>
 <text x="198.672" y="272.99" font-size="2.7" font-weight="bold" fill="#3c7d77" text-anchor="middle" dominant-baseline="middle" transform="rotate(-60.945 198.672 272.99)">3'-2" pooja to table</text>
 <text x="240" y="280.5" font-size="2.7" font-weight="normal" fill="#222" text-anchor="middle" dominant-baseline="middle">chairs ø8'-0"</text>
-<text x="168" y="146" font-size="2.3" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">P1-2 · 0'-3"</text>
-<text x="251" y="146" font-size="2.3" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">P2-2 · 0'-3"</text>
-<text x="19" y="149.5" font-size="2.3" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">P4-1 · 0'-3"</text>
-<text x="224" y="107" font-size="2.3" font-weight="bold" fill="#222" text-anchor="middle" dominant-baseline="middle">P3-2 · 0'-1½"</text>
 <text x="184" y="141" font-size="2.6" font-weight="normal" fill="#a9533f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 184 141)">D1</text>
 <text x="233" y="141" font-size="2.6" font-weight="normal" fill="#a9533f" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 233 141)">D2</text>
 <text x="27" y="160.5" font-size="2.6" font-weight="normal" fill="#a9533f" text-anchor="middle" dominant-baseline="middle">D3</text>

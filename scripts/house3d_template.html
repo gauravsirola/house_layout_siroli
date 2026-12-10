@@ -15,6 +15,11 @@
   #panel button { flex: 1; padding: 5px 0; border: 1px solid #bbb; background: #f7f7f7; border-radius: 6px; cursor: pointer; font-size: 12px; }
   #panel button:hover { background: #eaeaea; }
   #panel input[type=range] { width: 100%; }
+  #panel .seg { display: flex; margin: 4px 0 8px; border: 1px solid #bbb; border-radius: 7px; overflow: hidden; }
+  #panel .seg button { border: 0; border-radius: 0; background: #f7f7f7; }
+  #panel .seg button.on { background: #3d6b8e; color: #fff; }
+  #panel .grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; }
+  #panel .cap { font-size: 11px; color: #777; margin-top: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
   #cutval { float: right; color: #a9533f; font-weight: bold; }
   #hint { position: absolute; bottom: 10px; left: 12px; color: #555; font-size: 11.5px; background: rgba(255,255,255,0.8);
           padding: 4px 8px; border-radius: 6px; }
@@ -39,14 +44,16 @@
 <div id="panel">
   <h1 id="title">2BHK · 3D model</h1>
   <div class="sub" id="sub">Built from /*__LAYOUT_NAME__*/</div>
-  <label id="lUpper" style="display:none"><input type="checkbox" id="tUpper" checked> <span id="upperName">Floors above</span></label>
-  <label><input type="checkbox" id="tPlan" checked> Plan drawing on the ground floor</label>
-  <label><input type="checkbox" id="tFurn" checked> Furniture &amp; fixtures</label>
-  <label><input type="checkbox" id="tStair" checked> Staircase</label>
-  <label><input type="checkbox" id="tRoof" checked> Roof (slab, sheds, parapet)</label>
-  <label><input type="checkbox" id="tRooms" checked> Room names</label>
-  <label><input type="checkbox" id="tWalls" checked> Room wall names</label>
-  <label id="lMarks" style="display:none"><input type="checkbox" id="tMarks" checked> Heights (e.g. exhaust)</label>
+  <div class="cap">Look</div>
+  <div class="seg" id="look"><button data-v="real" class="on">Realistic</button><button data-v="plan">Plan drawing</button></div>
+  <div class="cap">Show</div>
+  <div class="grid">
+    <label><input type="checkbox" id="tFurn" checked> Furniture</label>
+    <label><input type="checkbox" id="tRoof" checked> Roof</label>
+    <label><input type="checkbox" id="tRooms" checked> Labels</label>
+    <label><input type="checkbox" id="tWalls"> Wall names</label>
+    <label id="lUpper" style="display:none"><input type="checkbox" id="tUpper" checked> <span id="upperName">1st floor</span></label>
+  </div>
   <div style="margin-top:8px">Cut height <span id="cutval"></span></div>
   <input type="range" id="cut" min="12" max="137" step="1" value="132">
   <div class="row" id="floorBtns"></div>
@@ -61,6 +68,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 // Data embedded by scripts/gen_3d.py. When the page is served over http (e.g. Live Server),
 // the live layout files next to this page are used instead.
@@ -104,6 +112,8 @@ renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
 document.body.appendChild(renderer.domElement);
 
 const labelRenderer = new CSS2DRenderer();
@@ -112,14 +122,25 @@ Object.assign(labelRenderer.domElement.style, { position: 'absolute', top: '0', 
 document.body.appendChild(labelRenderer.domElement);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xe9ecef);
+let REAL = true;                                   // realistic look (textures, sky, frames); off = the drawing look
+const FLAT_BG = new THREE.Color(0xe9ecef);
+const SKY = (() => {                               // sky: deeper blue overhead, pale at the horizon
+  const c = document.createElement('canvas'); c.width = 4; c.height = 512;
+  const x = c.getContext('2d'), gr = x.createLinearGradient(0, 0, 0, 512);
+  gr.addColorStop(0, '#5f97cf'); gr.addColorStop(0.55, '#a9cbe8'); gr.addColorStop(1, '#e8f0f5');
+  x.fillStyle = gr; x.fillRect(0, 0, 4, 512);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+const FOG = new THREE.Fog(0xdfe9f1, 140, 460);
+const ENV = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 // near plane 1 ft (not 0.1): keeps depth precision, so parts buried inside a wall (railing bars) do not show through it
 const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 1, 2000);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.minDistance = 4;
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9099, 1.1));
+const hemi = new THREE.HemisphereLight(0xffffff, 0x8a9099, 1.1);
+scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffffff, 1.6);
 sun.castShadow = true;
 sun.shadow.mapSize.set(4096, 4096);
@@ -158,26 +179,177 @@ function mat(color, opts = {}) {
   return matCache[key] ||= new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0.0, ...opts });
 }
 
+// ---- procedural textures (drawn on canvases, so the page needs no image files); ft = size of one repeat in feet
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function canvasTex(px, ft, draw) {
+  const c = document.createElement('canvas'); c.width = c.height = px;
+  draw(c.getContext('2d'), px);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  t.userData.ft = ft; return t;
+}
+function speckle(x, n, px, base, spread, size = 2) {
+  x.fillStyle = base; x.fillRect(0, 0, px, px);
+  for (let i = 0; i < n; i++) {
+    const v = Math.round((rnd() - 0.5) * spread);
+    x.fillStyle = `rgba(${v > 0 ? '255,255,255' : '0,0,0'},${Math.abs(v) / 255})`;
+    x.fillRect(rnd() * px, rnd() * px, size, size);
+  }
+}
+const TEX = {
+  plaster: canvasTex(256, 4, (x, px) => speckle(x, 5000, px, '#ffffff', 26)),
+  concrete: canvasTex(256, 6, (x, px) => speckle(x, 7000, px, '#f2f2f2', 40, 3)),
+  grass: canvasTex(512, 12, (x, px) => {
+    speckle(x, 0, px, '#6f9a4e', 0);
+    for (let i = 0; i < 14000; i++) {
+      const g = 110 + Math.round(rnd() * 70);
+      x.fillStyle = `rgb(${g - 50},${g},${Math.round(g * 0.45)})`; x.fillRect(rnd() * px, rnd() * px, 2, 3);
+    }
+  }),
+  tiles: canvasTex(512, 4, (x, px) => {                  // 2'-0" vitrified tiles, 2 × 2 per repeat
+    const n = 2, s = px / n;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const v = 240 + Math.round(rnd() * 12); x.fillStyle = `rgb(${v},${v},${v - 4})`; x.fillRect(i * s, j * s, s, s);
+    }
+    x.strokeStyle = '#b9b2a6'; x.lineWidth = 3;
+    for (let k = 0; k <= n; k++) { x.beginPath(); x.moveTo(k * s, 0); x.lineTo(k * s, px); x.moveTo(0, k * s); x.lineTo(px, k * s); x.stroke(); }
+  }),
+  bath: canvasTex(512, 2, (x, px) => {                   // 1'-0" anti-skid tiles
+    const n = 2, s = px / n;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const v = 228 + Math.round(rnd() * 14); x.fillStyle = `rgb(${v - 8},${v},${v + 6})`; x.fillRect(i * s, j * s, s, s);
+    }
+    x.strokeStyle = '#9fa9ad'; x.lineWidth = 4;
+    for (let k = 0; k <= n; k++) { x.beginPath(); x.moveTo(k * s, 0); x.lineTo(k * s, px); x.moveTo(0, k * s); x.lineTo(px, k * s); x.stroke(); }
+  }),
+  wood: canvasTex(512, 4, (x, px) => {                   // 6" planks
+    const rows = 8, h = px / rows;
+    for (let r = 0; r < rows; r++) {
+      let pos = -rnd() * px;
+      while (pos < px) {
+        const len = px * (0.45 + rnd() * 0.5), b = 150 + Math.round(rnd() * 40);
+        x.fillStyle = `rgb(${b},${Math.round(b * 0.68)},${Math.round(b * 0.42)})`; x.fillRect(pos, r * h, len, h);
+        for (let k = 0; k < 6; k++) {
+          x.strokeStyle = `rgba(80,45,20,${0.08 + rnd() * 0.1})`; x.lineWidth = 1;
+          const yy = r * h + rnd() * h; x.beginPath(); x.moveTo(pos, yy); x.lineTo(pos + len, yy + (rnd() - 0.5) * 4); x.stroke();
+        }
+        x.fillStyle = 'rgba(60,35,15,0.55)'; x.fillRect(pos, r * h, 2, h);
+        pos += len;
+      }
+      x.fillStyle = 'rgba(60,35,15,0.5)'; x.fillRect(0, r * h, px, 2);
+    }
+  }),
+  paving: canvasTex(512, 4, (x, px) => {                 // 2'-0" paving slabs
+    speckle(x, 6000, px, '#cfcac2', 36, 2);
+    x.strokeStyle = '#8f8a82'; x.lineWidth = 4;
+    for (let k = 0; k <= 2; k++) { x.beginPath(); x.moveTo(k * px / 2, 0); x.lineTo(k * px / 2, px); x.moveTo(0, k * px / 2); x.lineTo(px, k * px / 2); x.stroke(); }
+  }),
+  doorWood: canvasTex(256, 3, (x, px) => {
+    speckle(x, 0, px, '#ffffff', 0);
+    for (let i = 0; i < 90; i++) {
+      x.strokeStyle = `rgba(90,55,25,${0.05 + rnd() * 0.12})`; x.lineWidth = 1 + rnd() * 2;
+      const xx = rnd() * px; x.beginPath(); x.moveTo(xx, 0); x.bezierCurveTo(xx + 6, px / 3, xx - 6, px * 2 / 3, xx + 3, px); x.stroke();
+    }
+  }),
+};
+// materials with a drawing look (flat colour) and a realistic look (colour × texture); applyStyle() switches them all
+const DUAL = [];
+function dual(flat, real, tex, opts = {}) {
+  const m = new THREE.MeshStandardMaterial({ color: flat, roughness: 0.85, metalness: 0, ...opts });
+  m.userData = { flat, real, tex }; DUAL.push(m); return m;
+}
+const M = {
+  wallIn: dual('#f7f5ef', '#f2eee6', TEX.plaster, { roughness: 0.95 }),
+  wallOut: dual('#f3f0e8', '#e2cca6', TEX.plaster, { roughness: 0.95 }),
+  wallStair: dual('#ebe6dc', '#e2cca6', TEX.plaster, { roughness: 0.95 }),
+  plinth: dual('#9b9184', '#8e8273', TEX.concrete, { roughness: 0.9 }),
+  roof: dual('#d8d4cc', '#c8c3ba', TEX.concrete),
+  parapet: dual('#ece8df', '#e2cca6', TEX.plaster, { roughness: 0.95 }),
+  coping: dual('#d6d1c6', '#bdb6aa', TEX.concrete),
+  stair: dual('#cfcac0', '#d9d1c2', TEX.concrete, { roughness: 0.7 }),
+  landing: dual('#c6c0b4', '#d3cbbc', TEX.concrete, { roughness: 0.7 }),
+  column: dual('#d9d4ca', '#e2cca6', TEX.plaster),
+  door: dual('#a47a52', '#8b5a34', TEX.doorWood, { roughness: 0.6 }),
+  frame: dual('#7a5a3c', '#5e3f25', null, { roughness: 0.6 }),
+  winFrame: dual('#5b6168', '#4a5058', null, { roughness: 0.35, metalness: 0.5 }),
+  sill: dual('#d0cbc1', '#bcb3a4', TEX.concrete),
+  ground: dual('#d9dfd2', '#ffffff', TEX.grass, { roughness: 1 }),
+};
+const floorMat = {};                               // per room: tiles, wood in bedrooms, small tiles in baths
+function roomFloor(rm) {
+  const n = (rm.name || '').toLowerCase();
+  const tex = /bed|master/.test(n) ? TEX.wood : /bath|wc/.test(n) ? TEX.bath
+            : /store|stair|landing|walkway/.test(n) ? TEX.concrete : TEX.tiles;
+  const real = tex === TEX.wood ? '#ffffff' : tex === TEX.tiles ? '#fbf7ef' : tex === TEX.bath ? '#eef4f6' : '#d9d3c8';
+  return floorMat[rm.id + rm.color] ||= dual(rm.color, real, tex, { roughness: tex === TEX.tiles ? 0.35 : 0.8 });
+}
+function applyStyle() {
+  for (const m of DUAL) {
+    m.color.set(REAL ? m.userData.real : m.userData.flat);
+    m.map = REAL ? m.userData.tex : null; m.needsUpdate = true;
+  }
+  scene.background = REAL ? SKY : FLAT_BG;
+  scene.fog = REAL ? FOG : null;
+  scene.environment = REAL ? ENV : null;
+  hemi.color.set(REAL ? 0xdcecff : 0xffffff); hemi.groundColor.set(REAL ? 0x7d705b : 0x8a9099);
+  hemi.intensity = REAL ? 0.55 : 1.1;
+  sun.color.set(REAL ? 0xfff0d8 : 0xffffff); sun.intensity = REAL ? 2.3 : 1.6;
+  glass.opacity = REAL ? 0.32 : 0.35;
+}
+
+// world-scale texture coordinates on a box: one texture repeat = map.userData.ft feet, whatever the box size
+function worldUV(g, sx, sy, sz, ft) {
+  const uv = g.attributes.uv, dims = [[sz, sy], [sz, sy], [sx, sz], [sx, sz], [sx, sy], [sx, sy]];
+  for (let f = 0; f < 6; f++) for (let k = 0; k < 4; k++) {
+    const i = f * 4 + k; uv.setXY(i, uv.getX(i) * dims[f][0] / ft, uv.getY(i) * dims[f][1] / ft);
+  }
+  uv.needsUpdate = true;
+}
 function box(x1, y1, x2, y2, z1, z2, material, group, edges = false) {
   if (x2 - x1 <= 0.01 || y2 - y1 <= 0.01 || z2 - z1 <= 0.01) return null;
-  const g = new THREE.BoxGeometry((x2 - x1) * IN, (z2 - z1) * IN, (y2 - y1) * IN);
+  const sx = (x2 - x1) * IN, sy = (z2 - z1) * IN, sz = (y2 - y1) * IN;
+  const g = new THREE.BoxGeometry(sx, sy, sz);
+  const tex = (Array.isArray(material) ? material : [material]).map(m => m.userData && m.userData.tex).find(Boolean);
+  if (tex) worldUV(g, sx, sy, sz, tex.userData.ft);
   const m = new THREE.Mesh(g, material);
   m.position.copy(v3((x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2));
   m.castShadow = m.receiveShadow = true;
   group.add(m);
-  if (edges) {
+  if (edges) {                                     // outlines belong to the drawing look
     const e = new THREE.LineSegments(new THREE.EdgesGeometry(g),
       new THREE.LineBasicMaterial({ color: 0x8d877a, transparent: true, opacity: 0.55 }));
-    e.position.copy(m.position); group.add(e);
+    e.position.copy(m.position); e.userData.edge = true; e.visible = !REAL; group.add(e);
   }
   return m;
 }
+const realOnly = o => { o.userData.realOnly = true; o.visible = REAL; return o; };
 
 // ------------------------------------------------------------------ ground + plan underlay (ground floor only)
 {
-  const g = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), mat('#d9dfd2'));
+  const geo = new THREE.PlaneGeometry(400, 400);
+  const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 400 / 12, uv.getY(i) * 400 / 12);
+  const g = new THREE.Mesh(geo, M.ground);
   g.rotation.x = -Math.PI / 2; g.position.set(centre.x, -0.03, centre.z); g.receiveShadow = true;
   groundGroups.ground.add(g);
+  // a paved apron 4'-0" round the house and stair block, and a few trees, for the realistic look
+  const apron = dual('#d9dfd2', '#ffffff', TEX.paving, { roughness: 0.9 });
+  const ap = box(minX - 48, minY - 48, maxX + 48, maxY + 48, -1, 0.05, apron, groundGroups.ground);
+  realOnly(ap);
+  const trunk = mat('#6b4f36'), leaf = [mat('#4f7f3c', { flatShading: true }), mat('#5e8f45', { flatShading: true })];
+  const spots = [[maxX + 150, minY + 30], [maxX + 170, maxY - 40], [minX - 150, minY + 10], [(minX + maxX) / 2 + 60, minY - 170],
+                 [minX - 120, maxY + 90], [maxX + 160, maxY + 230]];
+  spots.forEach(([x, y], i) => {
+    const tree = realOnly(new THREE.Group());
+    const h = 84 + (i % 3) * 18;
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(5 * IN, 7 * IN, h * IN, 8), trunk);
+    t.position.copy(v3(x, y, h / 2)); t.castShadow = true; tree.add(t);
+    [[0, 0, h + 20, 44], [16, 8, h + 44, 34], [-14, -10, h + 40, 32]].forEach(([dx, dy, z, r], k) => {
+      const b = new THREE.Mesh(new THREE.IcosahedronGeometry(r * IN, 1), leaf[(i + k) % 2]);
+      b.position.copy(v3(x + dx, y + dy, z)); b.castShadow = true; tree.add(b);
+    });
+    groundGroups.ground.add(tree);
+  });
 }
 const [vx, vy, vw, vh] = L.meta.svg.viewBox;
 if (SVG) {
@@ -204,16 +376,29 @@ if (SVG) {
 // Rooms marked plan_only (e.g. the space over a stair well) are drawn on the plan but get no floor here.
 for (const F of floors)
   for (const rm of F.D.rooms) if (!rm.plan_only)
-    for (const [x1, y1, x2, y2] of rm.rects) box(x1, y1, x2, y2, 0, 0.3, mat(rm.color), F.g.floors);
+    for (const [x1, y1, x2, y2] of rm.rects) box(x1, y1, x2, y2, 0, 0.3, roomFloor(rm), F.g.floors);
 
 // ------------------------------------------------------------------ walls with openings
-const glass = new THREE.MeshStandardMaterial({ color: 0x9cc7e0, transparent: true, opacity: 0.35, roughness: 0.1 });
-const doorMat = mat('#a47a52');
+const glass = new THREE.MeshStandardMaterial({ color: 0x8fb3c8, transparent: true, opacity: 0.35, roughness: 0.05, metalness: 0.3 });
+const doorMat = M.door;
 const poche = mat('#2b2b2b');
 
-function wallMaterials(kind, cutting) {
-  const side = mat(kind === 'outer' ? '#f3f0e8' : kind === 'stair' ? '#ebe6dc' : '#f7f5ef');
-  return [side, side, cutting ? poche : side, side, side, side];     // +y face = cut surface
+// the house's middle, to tell an outer wall's outside face from its inside one
+const outerW = floors[0].D.walls.filter(w => w.kind === 'outer' && w.height > 60);
+const HX = (Math.min(...outerW.map(w => w.rect[0])) + Math.max(...outerW.map(w => w.rect[2]))) / 2;
+const HY = (Math.min(...outerW.map(w => w.rect[1])) + Math.max(...outerW.map(w => w.rect[3]))) / 2;
+// which box face (+x, -x, +y, -y, +z, -z) of a wall looks out of the house; -1 for none
+function outsideFace(w) {
+  if (w.kind !== 'outer') return -1;
+  const [x1, y1, x2, y2] = w.rect;
+  return w.axis === 'x' ? ((y1 + y2) / 2 > HY ? 4 : 5) : ((x1 + x2) / 2 > HX ? 0 : 1);
+}
+function wallMaterials(w, cutting) {
+  const inner = w.kind === 'stair' ? M.wallStair : M.wallIn;
+  const ms = [inner, inner, cutting ? poche : inner, inner, inner, inner];   // +y face = cut surface
+  const f = outsideFace(w);
+  if (f >= 0) ms[f] = M.wallOut;
+  return ms;
 }
 
 // Stair railings: 3'-0" balustrade following the nosing line / landing edge (vertical bars ~4" apart,
@@ -238,11 +423,35 @@ function railing(r, group, zmax = Infinity) {
   beam(ax, ay, az + 3, bx, by, bz + 3, 1.0, group);     // bottom rail
 }
 
+// aluminium frame round a window / exhaust (2" sections, a mullion on wide windows) and a sill outside it
+function frameOpening(w, s, e, z1, z2, withHead, mullion) {
+  const [x1, y1, x2, y2] = w.rect, t = 2, d = 1.5, g = this_g;
+  const along = (a, b, za, zb) => w.axis === 'x' ? box(a, (y1 + y2) / 2 - d, b, (y1 + y2) / 2 + d, za, zb, M.winFrame, g)
+                                                  : box((x1 + x2) / 2 - d, a, (x1 + x2) / 2 + d, b, za, zb, M.winFrame, g);
+  along(s, s + t, z1, z2); along(e - t, e, z1, z2); along(s, e, z1, z1 + t);
+  if (withHead) along(s, e, z2 - t, z2);
+  if (mullion) along((s + e) / 2 - 1, (s + e) / 2 + 1, z1, z2);
+  const f = outsideFace(w);
+  if (f < 0) return;                               // sill: 2" thick, 2" out from the outside face
+  if (f === 4) box(s - 2, y2, e + 2, y2 + 2, z1 - 2, z1, M.sill, g);
+  else if (f === 5) box(s - 2, y1 - 2, e + 2, y1, z1 - 2, z1, M.sill, g);
+  else if (f === 0) box(x2, s - 2, x2 + 2, e + 2, z1 - 2, z1, M.sill, g);
+  else box(x1 - 2, s - 2, x1, e + 2, z1 - 2, z1, M.sill, g);
+}
+// wooden door frame: two jambs and a head, the depth of the wall
+function doorFrame(w, s, e, head) {
+  const [x1, y1, x2, y2] = w.rect, t = 2.5, g = this_g;
+  const along = (a, b, za, zb) => w.axis === 'x' ? box(a, y1, b, y2, za, zb, M.frame, g) : box(x1, a, x2, b, za, zb, M.frame, g);
+  along(s, s + t, 0, head); along(e - t, e, 0, head); along(s, e, head - t, head);
+}
+let this_g = null;                                 // the group frames go in (set by buildWalls)
+
 // cut: height above this floor's level; isTop: no floor stands on this one (its only_if_top railings exist)
 function buildWalls(F, cut, isTop) {
   const D = F.D, g = F.g;
   g.walls.clear();
   g.rails.clear();
+  this_g = g.walls;
   // a railing shows when it is below the cut height. With a floor above: only_if_top ones are walled in,
   // only_if_upper ones appear, and clip_under_upper ones stop under that floor's beams (at this floor's ceiling).
   for (const r of D.railings || []) {
@@ -261,9 +470,17 @@ function buildWalls(F, cut, isTop) {
       for (let i = 0; i + 1 < cuts.length; i++) {
         const u = cuts[i], v = cuts[i + 1], hl = hAt((u + v) / 2);
         const zt = Math.min(z2, hl, cut); if (zt <= z1 || v - u < 0.01) continue;
-        const m = wallMaterials(w.kind, cut < hl);
+        const m = wallMaterials(w, cut < hl);
         if (w.axis === 'x') box(u, y1, v, y2, z1, zt, m, g.walls, true);
         else box(x1, u, x2, v, z1, zt, m, g.walls, true);
+        const f = outsideFace(w);                  // a 1'-3" stone plinth band at the foot of an outer wall, outside
+        if (REAL && z1 === 0 && f >= 0 && w.height > 60) {
+          const pz = Math.min(15, zt), o = 0.75;
+          if (f === 4) box(u, y2, v, y2 + o, 0, pz, M.plinth, g.walls);
+          else if (f === 5) box(u, y1 - o, v, y1, 0, pz, M.plinth, g.walls);
+          else if (f === 0) box(x2, u, x2 + o, v, 0, pz, M.plinth, g.walls);
+          else box(x1 - o, u, x1, v, 0, pz, M.plinth, g.walls);
+        }
       }
     };
     const railSpans = (w.railing_spans || []).map(span => ({ span, type: 'railing' }));
@@ -281,8 +498,9 @@ function buildWalls(F, cut, isTop) {
         if (zt > op.sill) {
           if (w.axis === 'x') { const m = (y1 + y2) / 2; box(s, m - 0.3, e, m + 0.3, op.sill, zt, glass, g.walls); }
           else { const m = (x1 + x2) / 2; box(m - 0.3, s, m + 0.3, e, op.sill, zt, glass, g.walls); }
+          if (REAL) frameOpening(w, s, e, op.sill, zt, head <= H, op.type === 'window' && e - s > 36);
         }
-      }
+      } else if (op.type === 'door' && REAL) doorFrame(w, s, e, Math.min(head, H));
       pos = e;
     }
     piece(pos, b, 0, H);
@@ -313,7 +531,7 @@ function wallLength(D, [x1, y1, x2, y2]) {
   }
   return b - a;
 }
-const stairMat = mat('#cfcac0'), landingMat = mat('#c6c0b4'), roofMat = mat('#d8d4cc'), parapetMat = mat('#ece8df');
+const stairMat = M.stair, landingMat = M.landing, roofMat = M.roof, parapetMat = M.parapet;
 
 for (const F of floors) {
   const D = F.D, g = F.g;
@@ -363,14 +581,19 @@ for (const F of floors) {
     box(...ld.rect, ld.solid ? 0 : top - SLAB, top, landingMat, g.stair, true);
   }
   for (const s of D.stair.slabs || []) box(...s.rect, s.z[0], s.z[1], landingMat, g.stair, true);
-  for (const c of D.columns || []) box(...c.rect, c.z[0], c.z[1], mat('#d9d4ca'), g.stair, true);
+  for (const c of D.columns || []) box(...c.rect, c.z[0], c.z[1], M.column, g.stair, true);
 
   // roof: slab + sheds; parapets marked only_if_top go in their own group (left out once a floor stands on this one)
   const T = D.terrace;
   if (T) {
     const [sz1, sz2] = T.slab.z;
     box(...T.slab.rect, sz1, sz2, roofMat, g.roof, true);
-    for (const p of T.parapets || []) box(...p.rect, p.z[0], p.z[1], parapetMat, p.only_if_top ? g.top : g.roof, true);
+    for (const p of T.parapets || []) {
+      const grp = p.only_if_top ? g.top : g.roof;
+      box(...p.rect, p.z[0], p.z[1], parapetMat, grp, true);
+      const [px1, py1, px2, py2] = p.rect;                    // coping: a 2" concrete cap, 1" proud each side
+      realOnly(box(px1 - 1, py1 - 1, px2 + 1, py2 + 1, p.z[1], p.z[1] + 2, M.coping, grp));
+    }
     for (const sh of T.sheds || []) {
       const [x1, y1, x2, y2] = sh.rect;
       box(x1, y1, x2, y2, sz1, sz2, roofMat, g.roof, true);
@@ -380,11 +603,11 @@ for (const F of floors) {
       const o = new CSS2DObject(div); o.position.copy(v3((x1 + x2) / 2, (y1 + y2) / 2, sz2 + 2)); g.roofLbl.add(o);
     }
     // mumty: stair headroom room on the roof; its door is an opening of this layout
-    const M = T.mumty;
-    if (M) {
-      const [mz1, mz2] = M.z;
-      const wm = wallMaterials('stair', false);
-      for (const w of M.walls) {
+    const MT = T.mumty;
+    if (MT) {
+      const [mz1, mz2] = MT.z;
+      const wm = wallMaterials({ kind: 'stair' }, false);
+      for (const w of MT.walls) {
         const [x1, y1, x2, y2] = w.rect;
         const [a, b] = w.axis === 'x' ? [x1, x2] : [y1, y2];
         const put = (s, e, z1, z2) => w.axis === 'x' ? box(s, y1, e, y2, z1, z2, wm, g.roof, true)
@@ -395,7 +618,7 @@ for (const F of floors) {
           put(a, s, mz1, mz2); put(s, e, mz1 + door.height, mz2); put(e, b, mz1, mz2);
         } else put(a, b, mz1, mz2);
       }
-      box(...M.roof.rect, M.roof.z[0], M.roof.z[1], roofMat, g.roof, true);
+      box(...MT.roof.rect, MT.roof.z[0], MT.roof.z[1], roofMat, g.roof, true);
     }
   }
 
@@ -431,12 +654,15 @@ for (const F of floors) {
 
 // ------------------------------------------------------------------ UI
 // CSS2D labels ignore their parent's visibility, so toggle every label as well as the group.
-function setVis(g, v) { g.visible = v; g.traverse(o => { o.visible = v; }); }
+function setVis(g, v) {
+  g.visible = v;
+  g.traverse(o => { o.visible = v && !(o.userData.edge && REAL) && !(o.userData.realOnly && !REAL); });
+}
 const $ = id => document.getElementById(id);
 const cut = $('cut'), cutval = $('cutval');
 if (UPPER.length) {
   $('lUpper').style.display = '';
-  $('upperName').textContent = UPPER.map(u => u.name).join(', ') + ' + roof';
+  $('upperName').textContent = UPPER.map(u => u.name).join(', ');
 }
 const stack = () => floors.filter(F => F.i === 0 || $('tUpper').checked);   // floors switched on
 // top of a floor's tallest part, above ground
@@ -464,21 +690,27 @@ function applyCut() {
     const roofOn = rel >= F.D.levels.ceiling && (!isTop || $('tRoof').checked);
     setVis(F.g.roof, roofOn);
     setVis(F.g.top, roofOn && isTop);
-    setVis(F.g.roofLbl, roofOn && isTop);
-    setVis(F.g.floors, F.i > 0 || !$('tPlan').checked);
+    setVis(F.g.roofLbl, roofOn && isTop && $('tRooms').checked);
+    setVis(F.g.floors, F.i > 0 || REAL);           // the plan drawing replaces the ground floor's own floors
     setVis(F.g.furn, $('tFurn').checked);
-    setVis(F.g.stair, $('tStair').checked);
-    setVis(F.g.rails, $('tStair').checked);
+    setVis(F.g.stair, true);
+    setVis(F.g.rails, true);
     setVis(F.g.rooms, $('tRooms').checked && F === here);
     setVis(F.g.rwalls, $('tWalls').checked && F === here);
-    setVis(F.g.marks, $('tMarks').checked);
+    setVis(F.g.marks, $('tRooms').checked);
   }
-  groundGroups.plan.visible = $('tPlan').checked;
+  groundGroups.plan.visible = !REAL;
 }
 cut.addEventListener('input', applyCut);
-for (const id of ['tPlan', 'tFurn', 'tStair', 'tRoof', 'tRooms', 'tWalls', 'tMarks']) $(id).addEventListener('change', applyCut);
-if (floors.some(F => (F.D.marks3d || []).length)) $('lMarks').style.display = '';
+for (const id of ['tFurn', 'tRoof', 'tRooms', 'tWalls']) $(id).addEventListener('change', applyCut);
 $('tUpper').addEventListener('change', () => { setCutMax(); applyCut(); });
+function setLook(v) {                              // Realistic, or Plan drawing (flat colours, outlines, the plan on the floor)
+  REAL = v === 'real';
+  for (const b of $('look').children) b.classList.toggle('on', b.dataset.v === v);
+  applyStyle(); setVis(groundGroups.ground, true); applyCut();
+}
+for (const b of $('look').children) b.onclick = () => setLook(b.dataset.v);
+applyStyle();
 // quick cuts: 7'-0" above each floor (to look in), and the whole house
 for (const F of floors) {
   const b = document.createElement('button'); b.textContent = F.i === 0 ? 'Ground' : F.name;
@@ -508,8 +740,9 @@ $('v3d').onclick = () => view('iso');
 $('vTop').onclick = () => view('top');
 $('vSouth').onclick = () => view('south');
 $('vWest').onclick = () => view('west');
-// URL options, e.g. ?view=west&cut=221&off=tRooms,tWalls (panel checkboxes to switch off)
+// URL options, e.g. ?view=west&cut=221&look=plan&off=tRooms (panel boxes to switch off: tFurn, tRoof, tRooms, tWalls, tUpper)
 const qs = new URLSearchParams(location.search);
+if (qs.get('look')) setLook(qs.get('look'));
 for (const id of (qs.get('off') || '').split(',')) if (id && $(id)) $(id).checked = false;
 if (qs.get('off')) { setCutMax(); applyCut(); }
 if (qs.get('cut')) { cut.value = qs.get('cut'); applyCut(); }

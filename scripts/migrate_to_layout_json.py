@@ -9,7 +9,7 @@ Units: inches. Origin: outer NW corner of the house. x grows east, y grows south
 import json, math, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "layout.json")
+OUT = os.path.join(ROOT, "regular/layout.json")
 if os.path.exists(OUT) and "--force" not in sys.argv:
     sys.exit("layout.json already exists; it is the source of truth now. Use --force to overwrite.")
 

@@ -5,7 +5,7 @@ import math, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from layoutlib import (ROOT, load, fi, thick, walls_by_id, wall_thickness, wall_extent, wall_openings, face_length,
-                       opening_size, wall_length, size_in, shed_size, shed_outline)
+                       opening_size, wall_length, size_in, shed_size, shed_outline, wall_parts)
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "2bhk_plan_layout.svg")
 L = load()
@@ -228,8 +228,12 @@ for rm in L["rooms"]:
 # room wall names: own thickness × own length (room face), written inside the wall's black strip.
 # label.mode "band": at = position along the wall; shift = offset across the strip (split strips);
 # lines = 2 stacks name over size for short strips. mode "in": just inside the room (frac/off).
+# A wall split by doors / windows / exhausts is labelled piece by piece (<wall>-1, <wall>-2 ...), each with its own
+# length, in its own stretch of the strip; a piece too short for that gets a small label just beside it, in the room
+# (label.pieces["<n>"] = {"at": [x, y], "anchor": ...} places it by hand).
 RWC = S.get("room_wall", "#6b4fa0")
 INWARD = {"N": (0, 1), "S": (0, -1), "E": (-1, 0), "W": (1, 0)}
+CH = 0.56                                         # text width per character, as a share of the font size
 for rw in L.get("room_walls", []):
     w = W[rw["wall"]]
     t = wall_thickness(w)
@@ -240,6 +244,48 @@ for rw in L.get("room_walls", []):
     fx1, fy1, fx2, fy2 = rw["face"]
     fa, fb = (min(fx1, fx2), max(fx1, fx2)) if fy1 == fy2 else (min(fy1, fy2), max(fy1, fy2))
     on_rail = any(s <= fa + 0.01 and fb <= e + 0.01 for s, e in w.get("railing_spans", []))
+    parts = wall_parts(L, rw)
+    pieces = [p for p in parts if p["kind"] == "piece"]
+    if lab["mode"] == "band" and not on_rail and len(parts) > 1:
+        x1, y1, x2, y2 = w["rect"]
+        size = lab.get("size", 3.0 if t >= 9 else 2.3)
+        mid = ((x1 + x2) / 2 if vertical else (y1 + y2) / 2) + lab.get("shift", 0)
+        dx, dy = INWARD[rw["side"]]
+        for p in pieces:
+            # write the label in the longest stretch of the piece clear of corner / junction blocks on this strip
+            cuts = []
+            for j in L.get("junctions", []):
+                jx1, jy1, jx2, jy2 = j["rect"]
+                (s0, e0), (t0, t1) = ((jy1, jy2), (jx1, jx2)) if vertical else ((jx1, jx2), (jy1, jy2))
+                lo_, hi_ = ((x1, x2) if vertical else (y1, y2))
+                if t0 < hi_ - 0.01 and t1 > lo_ + 0.01 and s0 < p["b"] - 0.01 and e0 > p["a"] + 0.01:
+                    cuts.append((max(s0, p["a"]), min(e0, p["b"])))
+            free, pos = [], p["a"]
+            for s0, e0 in sorted(cuts):
+                if s0 > pos: free.append((pos, s0))
+                pos = max(pos, e0)
+            if p["b"] > pos: free.append((pos, p["b"]))
+            fa_, fb_ = max(free or [(p["a"], p["b"])], key=lambda ab: ab[1] - ab[0])
+            ln = p["b"] - p["a"]; at = (fa_ + fb_) / 2; room = fb_ - fa_
+            size2 = min(size, t * 0.95 / 2.1)
+            options = [([f"{p['name']} · {thick(t)} × {fi(ln)}"], size), ([f"{p['name']} · {fi(ln)}"], size),
+                       ([p["name"], fi(ln)], size2)]
+            fit = next(((ls, sz) for ls, sz in options if max(map(len, ls)) * sz * CH <= room - 1.5), None)
+            if fit:
+                ls, sz = fit
+                for i, s_ in enumerate(ls):
+                    d = (i - (len(ls) - 1) / 2) * sz * 1.05
+                    x, y = (mid + d, at) if vertical else (at, mid + d)
+                    text(round(x, 3), round(y, 3), s_, sz, "bold", S["wall_label"], rot=-90 if vertical else 0)
+                continue
+            hand = lab.get("pieces", {}).get(str(p["n"]), {})
+            if vertical:
+                x, y = (fx1 + dx * 2.0, at); anchor = "end" if dx < 0 else "start"
+            else:
+                x, y = (at, fy1 + dy * 3.2); anchor = "middle"
+            x, y = hand.get("at", [x, y]); anchor = hand.get("anchor", anchor)
+            text(round(x, 3), round(y, 3), f"{p['name']} · {fi(ln)}", 2.0, "bold", RWC, anchor=anchor)
+        continue
     if on_rail:
         size_txt = f"{fi(wall_length(L, rw))} railing"
     if lab.get("compact"):

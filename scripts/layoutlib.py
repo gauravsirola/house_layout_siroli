@@ -1,9 +1,9 @@
-"""Shared helpers for reading layout.json (the single source of truth)."""
+"""Shared helpers for reading the layout files (regular/layout.json is the source of truth)."""
 import json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # LAYOUT_JSON (set by build_all.py --layout) selects an alternative layout, e.g. an option file.
-LAYOUT = os.path.join(ROOT, os.environ.get("LAYOUT_JSON", "layout.json"))
+LAYOUT = os.path.join(ROOT, os.environ.get("LAYOUT_JSON", "regular/layout.json"))
 
 
 def load(path=LAYOUT):
@@ -57,6 +57,12 @@ def face_length(rw):
 
 def wall_length(L, rw):
     """A room wall's own length: its face, less any corner/junction block overlapping either end of it."""
+    a, b = wall_span(L, rw)
+    return b - a
+
+
+def wall_span(L, rw):
+    """(start, end) of a room wall along its axis: its face, less corner/junction blocks at either end."""
     x1, y1, x2, y2 = rw["face"]
     horiz = y1 == y2
     a, b = (min(x1, x2), max(x1, x2)) if horiz else (min(y1, y2), max(y1, y2))
@@ -70,7 +76,29 @@ def wall_length(L, rw):
             a = e
         if s < b - 0.01 <= e:                    # overlaps the end
             b = s
-    return b - a
+    return a, b
+
+
+def wall_parts(L, rw):
+    """A room wall split at its doors, windows, exhausts and railings, in order along the wall:
+    [{"kind": "piece", "name", "a", "b"} | {"kind": "opening", "id", "a", "b"}].
+    Solid pieces are named <wall>-1, <wall>-2 ... when an opening splits the wall, else just <wall>."""
+    a, b = wall_span(L, rw)
+    ops = sorted((max(a, o["span"][0]), min(b, o["span"][1]), o) for o in face_openings(L, rw)
+                 if o["span"][1] > a + 0.01 and o["span"][0] < b - 0.01)
+    parts, pos = [], a
+    for s, e, o in ops:
+        if s - pos > 0.01:
+            parts.append({"kind": "piece", "a": pos, "b": s})
+        parts.append({"kind": "opening", "id": o["id"], "type": o["type"], "a": s, "b": e})
+        pos = max(pos, e)
+    if b - pos > 0.01:
+        parts.append({"kind": "piece", "a": pos, "b": b})
+    pieces = [p for p in parts if p["kind"] == "piece"]
+    for i, p in enumerate(pieces):
+        p["name"] = rw["id"] if not ops else f"{rw['id']}-{i + 1}"
+        p["n"] = i + 1
+    return parts
 
 
 def size_in(v):

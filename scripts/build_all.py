@@ -2,21 +2,23 @@
 The floors above come from the layout's meta.upper_floors (e.g. layout_floor1.json -> *_floor1.svg),
 found next to the layout file.
 Usage:
-  python scripts/build_all.py                                   # layout.json -> 2bhk_plan_layout.svg, ...
-  python scripts/build_all.py --layout layout_option_kitchen.json --suffix _option_kitchen
-  python scripts/build_all.py --layout extended/layout_extended.json --out-dir extended --name 2bhk_extended
+  python scripts/build_all.py                       # regular/layout.json -> regular/2bhk_plan_layout.svg, ...
+  python scripts/build_all.py --layout extended/layout_extended.json --name 2bhk_extended
       # -> extended/2bhk_extended.svg, extended/2bhk_extended_legend.svg, extended/2bhk_extended_3d.html
+Outputs go next to their layout file, unless --out-dir names another project subfolder.
 """
 import argparse, json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 ap = argparse.ArgumentParser()
-ap.add_argument("--layout", default="layout.json", help="layout file, relative to the project folder")
+ap.add_argument("--layout", default="regular/layout.json", help="layout file, relative to the project folder")
 ap.add_argument("--suffix", default="", help="added to every output file name")
-ap.add_argument("--out-dir", default="", help="project subfolder for the outputs (default: the project folder)")
+ap.add_argument("--out-dir", default=None, help="project subfolder for the outputs (default: the layout's folder)")
 ap.add_argument("--name", default="", help="base name: NAME.svg, NAME_legend.svg, NAME_3d.html")
 a = ap.parse_args()
+if a.out_dir is None:
+    a.out_dir = os.path.dirname(a.layout)
 
 
 def out(fn):
