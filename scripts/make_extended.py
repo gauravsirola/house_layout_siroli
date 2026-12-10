@@ -667,6 +667,7 @@ A["texts"].append({"t": f"E1 10\" × 10\" · sill {fi(e1['sill'])}", "at": [-3.5
                    "size": 2.0, "weight": "bold", "color": "#1f5a85", "rot": -90})
 
 pp = products_on_plan(G)
+OP["MD"]["height"] = 96                            # main door 8'-0" high (the other doors stay 7'-0")
 G["meta"]["title"] = f"2BHK EXTENDED · {fi(depth)} deep (kitchen + living +2'-0\")"
 G["meta"]["legend_title"] = f"2BHK extended · {fi(depth)} deep · dog-leg stair on Wall D"
 G["meta"]["upper_floors"] = [{"file": "layout_extended_floor1.json", "suffix": "_floor1", "name": "1st floor"}]
@@ -702,6 +703,8 @@ asm[:] = [("Table ø5'-0\", 6 seats; chair zone ø9'-0\" with chairs pulled out 
            "about 4\" under the mid landing outside." if s_.startswith("Exhausts E1, E2") else s_) for s_ in asm]
 asm[:0] = [EXT_NOTE, BATH_NOTE, KITCHEN_NOTE]
 legend_products(G, pp)
+G["legend"]["assumptions"] = [s_.replace("Doors 7'-0\" high.", "Doors 7'-0\" high; the main door MD 4'-0\" × 8'-0\".")
+                              for s_ in G["legend"]["assumptions"]]
 
 # ================================================================== 1st floor (stacked on the extended ground floor)
 F1 = copy.deepcopy(load(os.path.join(ROOT, "regular", "layout_floor1.json")))

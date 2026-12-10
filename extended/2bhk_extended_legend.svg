@@ -288,7 +288,7 @@
 <text x="90" y="2250" font-size="12.5" font-weight="normal" fill="#222">Wall A</text>
 <text x="156" y="2250" font-size="12.5" font-weight="normal" fill="#222">9" × 20'-9"</text>
 <text x="276" y="2250" font-size="12.5" font-weight="normal" fill="#222">Dining + living  |  outside</text>
-<text x="628" y="2250" font-size="12.5" font-weight="normal" fill="#222">W2 5'-0" × 4'-0", MD 4'-0" × 7'-0"</text>
+<text x="628" y="2250" font-size="12.5" font-weight="normal" fill="#222">W2 5'-0" × 4'-0", MD 4'-0" × 8'-0"</text>
 <text x="90" y="2267" font-size="11.5" font-weight="normal" fill="#555">pieces: DL-S-1 4'-9"  ·  [W2 5'-0"]  ·  DL-S-2 6'-9"  ·  [MD 4'-0"]  ·  DL-S-3 0'-3"</text>
 <rect x="22" y="2273" width="956" height="38" fill="#f3f1ec"/>
 <text x="28" y="2288" font-size="12.5" font-weight="bold" fill="#6b4fa0">EW-N</text>
@@ -490,7 +490,7 @@
 <text x="28" y="3404" font-size="12.5" font-weight="bold" fill="#222">MD</text>
 <text x="74" y="3404" font-size="12.5" font-weight="normal" fill="#222">A</text>
 <text x="140" y="3404" font-size="12.5" font-weight="normal" fill="#222">Living (entry)</text>
-<text x="400" y="3404" font-size="12.5" font-weight="normal" fill="#222">4'-0" × 7'-0"</text>
+<text x="400" y="3404" font-size="12.5" font-weight="normal" fill="#222">4'-0" × 8'-0"</text>
 <text x="518" y="3404" font-size="12.5" font-weight="normal" fill="#222">—</text>
 <text x="576" y="3404" font-size="12.5" font-weight="normal" fill="#222">0'-6" from Wall B</text>
 <text x="28" y="3425" font-size="12.5" font-weight="bold" fill="#222">D1</text>
@@ -659,7 +659,7 @@
 <text x="28" y="4304" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Attached bath: WC on P4 beside the shower, basin on P8. Common bath 7'-9" (P3 3" into the lobby, which is 3'-10½"), WC 8" clear of the basin; bedroom doors D1, D2 unchanged, 3'-6" wide.</text>
 <text x="28" y="4324" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Kitchen: hob and 90 cm chimney centred on W1, the chimney 2'-2" above the hob; its duct goes straight out through a board fitted in W1's upper part (glass stays below it). Wall cabinets assumed, 1'-1" deep, from 4'-6" to 7'-0", over K1 and over K2 up to W1.</text>
 <text x="28" y="4344" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Ceiling 11'-0" clear (given); 5" slab assumed, so floor to floor 11'-5".</text>
-<text x="28" y="4364" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Doors 7'-0" high. Window heads 7'-0"; sills 3'-0", kitchen 3'-6" (above the counter).</text>
+<text x="28" y="4364" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Doors 7'-0" high; the main door MD 4'-0" × 8'-0". Window heads 7'-0"; sills 3'-0", kitchen 3'-6" (above the counter).</text>
 <text x="28" y="4384" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Exhausts E2 (2'-0" wide) and E3 (1'-6"): 1'-6" high at a 5'-6" sill. E1 10" × 10" at a 7'-4" sill, top 8'-2", about 4" under the mid landing outside.</text>
 <text x="28" y="4404" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Table ø4'-10" (6 chairs nest under it); chair zone ø8'-10" with chairs pulled out 2'-0".</text>
 <text x="28" y="4424" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">King beds 6'-2" × 7'-3½", headboard included (the Solimo bed used in 3D).</text>
