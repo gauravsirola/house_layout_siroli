@@ -258,8 +258,10 @@ for f in L["furniture"]:
     circ = [p for p in f["parts"] if p.get("shape") == "circle" and not p.get("only3d") and p.get("r", 0) > 10]
     for t in f.get("labels", []):
         ls = all_lens(t["t"])
-        if circ and "ø" in t["t"] and ls:
-            (ok if abs(ls[0] - 2 * circ[0]["r"]) <= TOL else fail)(f"{f['id']}: '{t['t']}' vs ø{fi(2 * circ[0]['r'])}")
+        if circ and "ø" in t["t"] and ls:            # one ø per round part (a nesting pair has two)
+            dia = sorted(2 * c["r"] for c in circ)[-len(ls):]
+            (ok if len(ls) <= len(circ) and all(abs(a - b) <= TOL for a, b in zip(sorted(ls), dia)) else fail)(
+                f"{f['id']}: '{t['t']}' vs " + " + ".join(f"ø{fi(v)}" for v in reversed(dia)))
         elif len(ls) == 2 and "×" in t["t"] and rects:
             r = rects[0]["rect"]; size = sorted([r[2] - r[0], r[3] - r[1]])
             (ok if all(abs(a - b) <= TOL for a, b in zip(sorted(ls), size)) else fail)(

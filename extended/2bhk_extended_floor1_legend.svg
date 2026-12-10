@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 4196" width="1000" height="4196" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 4216" width="1000" height="4216" font-family="Helvetica, Arial, sans-serif">
 <title>2BHK plan legend</title>
-<rect width="1000" height="4196" fill="#fafaf8"/>
+<rect width="1000" height="4216" fill="#fafaf8"/>
 <text x="28" y="44" font-size="22" font-weight="bold" fill="#222">1st floor · extended (27'-10½" deep) · independent 2BHK · stair continues to the roof</text>
 <text x="28" y="74" font-size="13" font-weight="bold" fill="#222">Level</text>
 <text x="156" y="74" font-size="12.5" font-weight="normal" fill="#222">1st floor +11'-5" above ground · ceiling 11'-0" · roof top +22'-10" above ground</text>
@@ -15,7 +15,7 @@
 <text x="28" y="196" font-size="13" font-weight="bold" fill="#222">Back terrace</text>
 <text x="156" y="196" font-size="12.5" font-weight="normal" fill="#222">2'-0" on the NW and SW sides behind the bedrooms, walled on the shed edge (1'-7½" clear) · joins the NE balcony</text>
 <text x="28" y="218" font-size="13" font-weight="bold" fill="#222">Bedroom 2</text>
-<text x="156" y="218" font-size="12.5" font-weight="normal" fill="#222">door D7 (3'-0", glazed) onto the NE balcony where the ground floor has window W4</text>
+<text x="156" y="218" font-size="12.5" font-weight="normal" fill="#222">door D7 (3'-0", glazed) onto the NE balcony where the ground floor has window W4 · study desk in the SE corner</text>
 <text x="28" y="240" font-size="13" font-weight="bold" fill="#222">Stair to roof</text>
 <text x="156" y="240" font-size="12.5" font-weight="normal" fill="#222">B2 12 treads over flight B · M2 +6'-5½" · C2 9 treads back over the walkway · T2 + roof walk W2 · 3'-6" wide · headroom ≥</text>
 <text x="156" y="257" font-size="12.5" font-weight="normal" fill="#222">7'-5½"</text>
@@ -624,11 +624,12 @@
 <text x="28" y="3982" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Extended option: the house is 2'-0" deeper (27'-10½"). The kitchen and the dining + living room take it; bedrooms, baths and lobby are unchanged. Wall A with all on it, the dining table and the stair block sit 2'-0" further south.</text>
 <text x="28" y="4002" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Attached bath: WC on P4 beside the shower, basin on P8. Common bath 7'-9" (P3 3" into the lobby, which is 3'-10½"), WC 8" clear of the basin; bedroom doors D1, D2 unchanged, 3'-6" wide.</text>
 <text x="28" y="4022" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Kitchen: hob and 90 cm chimney centred on W1, the chimney 2'-2" above the hob; its duct goes straight out through a board fitted in W1's upper part (glass stays below it). Wall cabinets assumed, 1'-1" deep, from 4'-6" to 7'-0", over K1 and over K2 up to W1.</text>
-<text x="28" y="4042" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Dining table ø5'-0", 6 seats; TV unit 1'-6" clear of the main door, as on the ground floor.</text>
+<text x="28" y="4042" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Dining table ø4'-10" (6 chairs nest under it); TV unit 1'-3½" clear of the main door, as on the ground floor.</text>
 <text x="28" y="4062" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Walls stacked on the ground-floor walls; rooms, doors and windows repeat the ground floor except D7 and E1.</text>
 <text x="28" y="4082" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Attached-bath exhaust E1 at an 8'-0" sill so it clears the B2 treads; it opens into the stair tower.</text>
 <text x="28" y="4102" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Stair tower walls carried on beams BM-N, BM-W, BM-C at this level and piers PR-1, PR-2, so the ground stair keeps its railings.</text>
 <text x="28" y="4122" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Balconies and roof sheds are cantilevers with walls on their edges: slab and edge beams by the structural engineer.</text>
 <text x="28" y="4142" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">The ground floor's terrace parapets are left out once this floor is built; the balcony and back-terrace walls stand on the same shed edges instead.</text>
-<text x="28" y="4172" font-size="11" font-weight="normal" fill="#888">Generated from layout_extended_floor1.json · companion to 2bhk_extended_floor1.svg and 2bhk_extended_3d.html</text>
+<text x="28" y="4162" font-size="12.5" font-weight="normal" fill="#555" font-style="italic">Furniture is drawn at the sizes of the products used in 3D (scripts/amazon_catalog.json); wardrobes, kitchen units, wall cabinets and the bar unit are made to measure.</text>
+<text x="28" y="4192" font-size="11" font-weight="normal" fill="#888">Generated from layout_extended_floor1.json · companion to 2bhk_extended_floor1.svg and 2bhk_extended_3d.html</text>
 </svg>

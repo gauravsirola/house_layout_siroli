@@ -1757,10 +1757,10 @@
       22
      ],
      "rect": [
-      45,
+      44.0,
       9,
-      117,
-      90
+      118.0,
+      96.45
      ]
     },
     {
@@ -1771,10 +1771,10 @@
       42
      ],
      "rect": [
-      45,
+      44.0,
       9,
-      117,
-      15
+      118.0,
+      16
      ]
     },
     {
@@ -1787,9 +1787,9 @@
       26
      ],
      "rect": [
-      49,
-      18,
-      79,
+      49.0,
+      19,
+      79.0,
       33
      ]
     },
@@ -1803,9 +1803,9 @@
       26
      ],
      "rect": [
-      83,
-      18,
-      113,
+      83.0,
+      19,
+      113.0,
       33
      ]
     }
@@ -1814,17 +1814,17 @@
     {
      "t": "KING BED",
      "at": [
-      81,
-      52
+      81.0,
+      56.725
      ],
      "size": 3.3,
      "weight": "bold"
     },
     {
-     "t": "6'-0\" × 6'-9\"",
+     "t": "6'-2\" × 7'-3½\"",
      "at": [
-      81,
-      56.5
+      81.0,
+      61.225
      ],
      "size": 3
     }
@@ -1843,10 +1843,10 @@
       22
      ],
      "rect": [
-      300,
+      299.0,
       9,
-      372,
-      90
+      373.0,
+      96.45
      ]
     },
     {
@@ -1857,10 +1857,10 @@
       42
      ],
      "rect": [
-      300,
+      299.0,
       9,
-      372,
-      15
+      373.0,
+      16
      ]
     },
     {
@@ -1873,9 +1873,9 @@
       26
      ],
      "rect": [
-      304,
-      18,
-      334,
+      304.0,
+      19,
+      334.0,
       33
      ]
     },
@@ -1889,9 +1889,9 @@
       26
      ],
      "rect": [
-      338,
-      18,
-      368,
+      338.0,
+      19,
+      368.0,
       33
      ]
     }
@@ -1900,17 +1900,17 @@
     {
      "t": "KING BED",
      "at": [
-      336,
-      52
+      336.0,
+      56.725
      ],
      "size": 3.3,
      "weight": "bold"
     },
     {
-     "t": "6'-0\" × 6'-9\"",
+     "t": "6'-2\" × 7'-3½\"",
      "at": [
-      336,
-      56.5
+      336.0,
+      61.225
      ],
      "size": 3
     }
@@ -2086,9 +2086,9 @@
      ],
      "rect": [
       181.5,
-      53.5,
-      208.5,
-      69.0
+      54.26,
+      206.89,
+      68.24
      ]
     }
    ],
@@ -2096,8 +2096,8 @@
     {
      "t": "WC",
      "at": [
-      195,
-      61.3
+      194.19,
+      62.25
      ],
      "size": 3
     }
@@ -2117,9 +2117,9 @@
      ],
      "rect": [
       181.5,
-      77,
-      199.5,
-      99
+      76.24,
+      195.67,
+      94.36
      ]
     }
    ],
@@ -2127,8 +2127,8 @@
     {
      "t": "basin",
      "at": [
-      190.5,
-      88
+      188.58,
+      86.3
      ],
      "size": 2.8
     }
@@ -2147,9 +2147,9 @@
       33
      ],
      "rect": [
-      26,
-      200,
-      44,
+      25.94,
+      203.33,
+      44.06,
       217.5
      ]
     }
@@ -2158,8 +2158,8 @@
     {
      "t": "basin",
      "at": [
-      35,
-      209
+      35.0,
+      211.42
      ],
      "size": 2.8
     }
@@ -2178,10 +2178,10 @@
       16
      ],
      "rect": [
-      44,
+      46.01,
       157.5,
-      62,
-      184.5
+      59.99,
+      182.89
      ]
     }
    ],
@@ -2189,8 +2189,8 @@
     {
      "t": "WC",
      "at": [
-      53,
-      171
+      53.0,
+      171.19
      ],
      "size": 3
     }
@@ -2435,8 +2435,8 @@
      "rect": [
       103.5,
       157.5,
-      142.5,
-      187.5
+      139.41,
+      185.69
      ]
     }
    ],
@@ -2444,19 +2444,19 @@
     {
      "t": "FRIDGE",
      "at": [
-      123.0,
-      170
+      121.455,
+      170.595
      ],
      "size": 3,
      "weight": "bold"
     },
     {
-     "t": "3'-3\" × 2'-6\"",
+     "t": "3'-0\" × 2'-4\"",
      "at": [
-      123.0,
-      174.5
+      121.455,
+      175.095
      ],
-     "size": 2.6
+     "size": 2.4
     }
    ]
   },
@@ -2464,30 +2464,39 @@
    "id": "pooja",
    "parts": [
     {
-     "shape": "rect",
      "fill": "#f0d98a",
      "stroke": "#a89050",
      "sw": 0.35,
+     "shape": "rect",
      "z": [
       0,
-      36
+      54.33
      ],
      "rect": [
-      156,
-      313.5,
-      192,
+      162.0,
+      310.54,
+      189.56,
       325.5
      ]
     }
    ],
    "labels": [
     {
-     "t": "POOJA 3'-0\" × 1'-0\"",
+     "t": "MANDIR",
      "at": [
-      174,
-      319.5
+      175.78,
+      316.54
      ],
-     "size": 2.6
+     "size": 2.6,
+     "weight": "bold"
+    },
+    {
+     "t": "2'-3½\" × 1'-3\"",
+     "at": [
+      175.78,
+      320.54
+     ],
+     "size": 2.3
     }
    ]
   },
@@ -2501,32 +2510,32 @@
      "sw": 0.4,
      "z": [
       0,
-      30
+      32
      ],
      "c": [
-      228.0,
-      247.5
+      227.0,
+      246.5
      ],
-     "r": 30.0
+     "r": 29.0
     }
    ],
    "labels": [
     {
-     "t": "TABLE ø5'-0\"",
+     "t": "TABLE ø4'-10\"",
      "at": [
-      228.0,
-      245.5
+      227.0,
+      244.5
      ],
      "size": 3,
      "weight": "bold"
     },
     {
-     "t": "round, 6 seats",
+     "t": "6 chairs tuck under",
      "at": [
-      228.0,
-      250.0
+      227.0,
+      249.0
      ],
-     "size": 2.7
+     "size": 2.6
     }
    ]
   },
@@ -2544,7 +2553,7 @@
      ],
      "pts": [
       [
-       267.0,
+       286,
        157.5
       ],
       [
@@ -2553,196 +2562,195 @@
       ],
       [
        408,
-       241.5
+       233.5
       ],
       [
-       372,
-       241.5
+       376,
+       233.5
       ],
       [
-       372,
-       193.5
+       376,
+       189.5
       ],
       [
-       267.0,
-       193.5
+       318,
+       189.5
+      ],
+      [
+       318,
+       233.5
+      ],
+      [
+       286,
+       233.5
       ]
      ]
     },
     {
-     "shape": "path",
-     "stroke": "#8a826f",
-     "sw": 0.3,
-     "d": "M267,163.5 H402 V241.5"
-    },
-    {
-     "shape": "rect",
      "fill": "#cfc4a6",
-     "z": [
-      17,
-      32
-     ],
+     "shape": "rect",
      "rect": [
-      267.0,
+      286,
       157.5,
       408,
-      163.5
+      164.5
      ],
-     "only3d": true
-    },
-    {
-     "shape": "rect",
-     "fill": "#cfc4a6",
      "z": [
       17,
-      32
-     ],
-     "rect": [
-      402,
-      163.5,
-      408,
-      241.5
+      33
      ],
      "only3d": true
     },
     {
-     "shape": "line",
+     "fill": "#cfc4a6",
+     "shape": "rect",
+     "rect": [
+      286,
+      164.5,
+      293,
+      227.5
+     ],
+     "z": [
+      17,
+      33
+     ],
+     "only3d": true
+    },
+    {
+     "fill": "#cfc4a6",
+     "shape": "rect",
+     "rect": [
+      401,
+      164.5,
+      408,
+      227.5
+     ],
+     "z": [
+      17,
+      33
+     ],
+     "only3d": true
+    },
+    {
      "stroke": "#a39a82",
      "sw": 0.25,
+     "shape": "path",
+     "d": "M286,164.5 H408 M293,164.5 V227.5 M401,164.5 V227.5 M286,227.5 H318 M376,227.5 H408"
+    },
+    {
+     "stroke": "#a39a82",
+     "sw": 0.25,
+     "shape": "line",
      "pts": [
       [
-       288.0,
-       163.5
+       318,
+       164.5
       ],
       [
-       288.0,
-       193.5
+       318,
+       189.5
       ]
      ]
     },
     {
-     "shape": "line",
      "stroke": "#a39a82",
      "sw": 0.25,
+     "shape": "line",
      "pts": [
       [
-       309,
-       163.5
+       347.0,
+       164.5
       ],
       [
-       309,
-       193.5
+       347.0,
+       189.5
       ]
      ]
     },
     {
-     "shape": "line",
      "stroke": "#a39a82",
      "sw": 0.25,
+     "shape": "line",
      "pts": [
       [
-       330,
-       163.5
+       376,
+       164.5
       ],
       [
-       330,
-       193.5
+       376,
+       189.5
       ]
      ]
     },
     {
-     "shape": "line",
      "stroke": "#a39a82",
      "sw": 0.25,
+     "shape": "line",
      "pts": [
       [
-       351,
-       163.5
+       293,
+       208.5
       ],
       [
-       351,
-       193.5
+       318,
+       208.5
       ]
      ]
     },
     {
-     "shape": "line",
      "stroke": "#a39a82",
      "sw": 0.25,
-     "pts": [
-      [
-       372,
-       163.5
-      ],
-      [
-       372,
-       193.5
-      ]
-     ]
-    },
-    {
      "shape": "line",
-     "stroke": "#a39a82",
-     "sw": 0.25,
      "pts": [
       [
-       372,
-       217.5
+       376,
+       208.5
       ],
       [
-       402,
-       217.5
+       401,
+       208.5
       ]
      ]
     }
    ],
    "labels": [
     {
-     "t": "L SOFA",
+     "t": "U SOFA · 8 seats",
      "at": [
-      319.5,
-      178
-     ],
-     "size": 3
-    },
-    {
-     "t": "8'-9\" seat front",
-     "at": [
-      319.5,
-      189.5
+      347.0,
+      173.5
      ],
      "size": 3,
-     "weight": "bold",
-     "color": "#3c7d77"
+     "weight": "bold"
     },
     {
-     "t": "11'-9\" back on P7",
+     "t": "10'-2\" back on P7",
      "at": [
-      337.5,
-      160.5
+      347.0,
+      162.1
      ],
-     "size": 2.8,
+     "size": 2.6,
      "weight": "bold",
      "color": "#333"
     },
     {
-     "t": "4'-0\" seat front",
+     "t": "6'-4\"",
      "at": [
-      376,
-      217.5
+      289.6,
+      195.5
      ],
-     "size": 2.7,
+     "size": 2.5,
      "weight": "bold",
      "color": "#333",
      "rot": -90
     },
     {
-     "t": "7'-0\" back on Wall B",
+     "t": "6'-4\"",
      "at": [
-      405,
-      199.5
+      404.6,
+      195.5
      ],
-     "size": 2.7,
+     "size": 2.5,
      "weight": "bold",
      "color": "#333",
      "rot": -90
@@ -2753,39 +2761,53 @@
    "id": "coffee_table",
    "parts": [
     {
-     "shape": "rect",
      "fill": "#ddd3b8",
      "stroke": "#8a826f",
      "sw": 0.4,
+     "shape": "circle",
+     "c": [
+      347.0,
+      241.09
+     ],
+     "r": 11.02,
      "z": [
       0,
-      16
+      16.54
+     ]
+    },
+    {
+     "fill": "#ddd3b8",
+     "stroke": "#8a826f",
+     "sw": 0.4,
+     "shape": "circle",
+     "c": [
+      347.0,
+      227.08
      ],
-     "rect": [
-      300.0,
-      217.5,
-      348.0,
-      238.5
+     "r": 13.58,
+     "z": [
+      0,
+      18.11
      ]
     }
    ],
    "labels": [
     {
-     "t": "COFFEE TABLE",
+     "t": "CENTRE TABLES",
      "at": [
-      324.0,
-      226.5
+      347.0,
+      226.58499999999998
      ],
-     "size": 3,
+     "size": 2.1,
      "weight": "bold"
     },
     {
-     "t": "4'-0\" × 1'-9\"",
+     "t": "ø2'-3\" + ø1'-10\"",
      "at": [
-      324.0,
-      231.0
+      347.0,
+      229.885
      ],
-     "size": 2.7
+     "size": 2.0
     }
    ]
   },
@@ -2802,9 +2824,9 @@
       20
      ],
      "rect": [
-      282,
-      307.5,
-      336,
+      279.47,
+      310.93,
+      338.53,
       325.5
      ]
     },
@@ -2812,26 +2834,34 @@
      "shape": "rect",
      "fill": "#222222",
      "z": [
-      30,
-      60
+      27.23,
+      60.22
      ],
      "rect": [
-      287,
-      323.0,
-      331,
-      324.5
+      280.38,
+      321.98,
+      337.62,
+      324.25
      ],
      "only3d": true
     }
    ],
    "labels": [
     {
-     "t": "TV UNIT 4'-6\" × 1'-6\"",
+     "t": "TV UNIT 4'-11\" × 1'-2½\"",
      "at": [
-      309,
-      316.5
+      309.0,
+      317.71500000000003
      ],
-     "size": 2.8
+     "size": 2.5
+    },
+    {
+     "t": "65\" TV on the wall above",
+     "at": [
+      309.0,
+      321.21500000000003
+     ],
+     "size": 2.1
     }
    ]
   },
@@ -2849,8 +2879,8 @@
      ],
      "rect": [
       -88.5,
-      352.5,
-      -64.5,
+      352.88,
+      -71.18,
       376.5
      ]
     }
@@ -2859,19 +2889,19 @@
     {
      "t": "WM",
      "at": [
-      -76.5,
-      362.5
+      -79.84,
+      363.69
      ],
-     "size": 3,
+     "size": 2.6,
      "weight": "bold"
     },
     {
-     "t": "2'-0\" × 2'-0\"",
+     "t": "1'-5½\" × 1'-11½\"",
      "at": [
-      -76.5,
-      367.5
+      -79.84,
+      368.19
      ],
-     "size": 2.2
+     "size": 2
     }
    ]
   },
@@ -2903,6 +2933,126 @@
       166.5
      ],
      "size": 3
+    }
+   ]
+  },
+  {
+   "id": "bar_unit",
+   "parts": [
+    {
+     "shape": "rect",
+     "fill": "#dccbb0",
+     "stroke": "#8a826f",
+     "sw": 0.35,
+     "z": [
+      0,
+      36
+     ],
+     "rect": [
+      140.91,
+      157.5,
+      180.0,
+      173.5
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "t": "BAR",
+     "at": [
+      160.45499999999998,
+      163.6
+     ],
+     "size": 2.8,
+     "weight": "bold"
+    },
+    {
+     "t": "3'-3\" × 1'-4\"",
+     "at": [
+      160.45499999999998,
+      167.6
+     ],
+     "size": 2.2
+    },
+    {
+     "t": "glass shelves over",
+     "at": [
+      160.45499999999998,
+      171.3
+     ],
+     "size": 1.8,
+     "color": "#777"
+    }
+   ]
+  },
+  {
+   "id": "study_desk",
+   "parts": [
+    {
+     "shape": "rect",
+     "fill": "#d6d0c4",
+     "stroke": "#8a826f",
+     "sw": 0.35,
+     "z": [
+      0,
+      29.53
+     ],
+     "rect": [
+      368.63,
+      129.38,
+      408,
+      153
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "t": "STUDY DESK",
+     "at": [
+      388.31496062992125,
+      139.3779527559055
+     ],
+     "size": 2.4,
+     "weight": "bold"
+    },
+    {
+     "t": "3'-3½\" × 1'-11½\"",
+     "at": [
+      388.31496062992125,
+      143.3779527559055
+     ],
+     "size": 2.1
+    }
+   ]
+  },
+  {
+   "id": "study_chair",
+   "back3d": "N",
+   "parts": [
+    {
+     "shape": "circle",
+     "fill": "#e4e0d8",
+     "stroke": "#8a826f",
+     "sw": 0.3,
+     "c": [
+      388.31,
+      122.38
+     ],
+     "r": 12.6,
+     "z": [
+      0,
+      47.24
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "t": "chair",
+     "at": [
+      388.31496062992125,
+      123.37795275590551
+     ],
+     "size": 2.2
     }
    ]
   }
@@ -3142,54 +3292,54 @@
    {
     "o": "h",
     "a": 9,
-    "b": 45,
+    "b": 44.0,
     "at": 45,
-    "label": "3'-0\"",
+    "label": "2'-11\"",
     "style": "clear",
     "size": 3
    },
    {
     "o": "h",
-    "a": 117,
+    "a": 118.0,
     "b": 153,
     "at": 45,
-    "label": "3'-0\"",
+    "label": "2'-11\"",
     "style": "clear",
     "size": 3
    },
    {
     "o": "h",
     "a": 264,
-    "b": 300,
+    "b": 299.0,
     "at": 45,
-    "label": "3'-0\"",
+    "label": "2'-11\"",
     "style": "clear",
     "size": 3
    },
    {
     "o": "h",
-    "a": 372,
+    "a": 373.0,
     "b": 408,
     "at": 45,
-    "label": "3'-0\"",
+    "label": "2'-11\"",
     "style": "clear",
     "size": 3
    },
    {
     "o": "v",
-    "a": 90,
+    "a": 96.45,
     "b": 147,
     "at": 64,
-    "label": "4'-9\" bed to TV",
+    "label": "4'-2½\" bed to TV",
     "style": "clear",
     "size": 2.8
    },
    {
     "o": "v",
-    "a": 90,
+    "a": 96.45,
     "b": 147,
     "at": 366,
-    "label": "4'-9\" bed to TV",
+    "label": "4'-2½\" bed to TV",
     "style": "clear",
     "size": 2.8
    },
@@ -3278,7 +3428,7 @@
     "o": "v",
     "a": 157.5,
     "b": 226.5,
-    "at": 164,
+    "at": 166,
     "label": "O2 5'-9\" opening",
     "style": "room",
     "size": 3
@@ -3314,17 +3464,17 @@
     "o": "v",
     "a": 157.5,
     "b": 217.5,
-    "at": 228.0,
+    "at": 227.0,
     "label": "5'-0\" to MB-S / B2-S line",
     "style": "clear",
     "size": 3
    },
    {
     "o": "v",
-    "a": 277.5,
+    "a": 275.5,
     "b": 325.5,
-    "at": 228.0,
-    "label": "4'-0\" to DL-S",
+    "at": 227.0,
+    "label": "4'-2\" to DL-S",
     "style": "clear",
     "size": 3
    },
@@ -3332,7 +3482,7 @@
     "o": "h",
     "a": 156.0,
     "b": 198.0,
-    "at": 247.5,
+    "at": 246.5,
     "label": "3'-6\" to KT-E",
     "style": "clear",
     "size": 3
@@ -3358,54 +3508,54 @@
    {
     "o": "v",
     "a": 157.5,
-    "b": 193.5,
-    "at": 271.5,
-    "label": "3'-0\"",
+    "b": 189.5,
+    "at": 322,
+    "label": "2'-8\"",
     "style": "furn",
     "size": 2.8
    },
    {
     "o": "v",
-    "a": 193.5,
-    "b": 307.5,
-    "at": 297,
-    "label": "9'-6\" sofa to TV",
+    "a": 189.5,
+    "b": 310.93,
+    "at": 330.42,
+    "label": "10'-1½\" sofa to TV",
     "style": "clear",
     "size": 2.8
    },
    {
     "o": "v",
-    "a": 238.5,
-    "b": 307.5,
-    "at": 311,
-    "label": "5'-9\" table to TV",
+    "a": 252.11,
+    "b": 310.93,
+    "at": 353.0,
+    "label": "4'-11\" table to TV",
     "style": "clear",
     "size": 2.8
    },
    {
     "o": "v",
-    "a": 193.5,
-    "b": 217.5,
-    "at": 316,
+    "a": 189.5,
+    "b": 213.5,
+    "at": 347.0,
     "label": "2'-0\"",
     "style": "clear",
     "size": 2.8
    },
    {
     "o": "h",
-    "a": 348.0,
-    "b": 372,
-    "at": 222,
-    "label": "2'-0\"",
+    "a": 360.58,
+    "b": 376,
+    "at": 227.08499999999998,
+    "label": "1'-3½\"",
     "style": "clear",
     "size": 2.8
    },
    {
     "o": "h",
-    "a": 372,
+    "a": 376,
     "b": 408,
-    "at": 238,
-    "label": "3'-0\"",
+    "at": 237.5,
+    "label": "2'-8\"",
     "style": "furn",
     "size": 2.8
    },
@@ -3604,50 +3754,66 @@
    },
    {
     "o": "v",
-    "a": 187.5,
+    "a": 185.69,
     "b": 226.5,
     "at": 153,
-    "ext": 142.5,
-    "label": "3'-3\"",
+    "ext": 139.41,
+    "label": "3'-5\"",
     "style": "clear",
     "size": 2.6
    },
    {
     "o": "h",
-    "a": 336,
+    "a": 338.53,
     "b": 354,
     "at": 316.5,
-    "label": "1'-6\"",
+    "label": "1'-3½\"",
     "style": "clear",
     "size": 2.4
    },
    {
     "o": "v",
-    "a": 69.0,
-    "b": 77,
+    "a": 68.24,
+    "b": 76.24,
     "at": 195,
     "label": "0'-8\"",
     "style": "clear",
     "size": 2.2
+   },
+   {
+    "o": "h",
+    "a": 156.0,
+    "b": 162.0,
+    "at": 313.54,
+    "label": "0'-6\"",
+    "style": "clear",
+    "size": 2.2
+   },
+   {
+    "o": "v",
+    "a": 233.5,
+    "b": 310.93,
+    "at": 302.0,
+    "label": "6'-5½\" sofa to TV unit",
+    "style": "clear",
+    "size": 2.6
+   },
+   {
+    "o": "v",
+    "a": 173.5,
+    "b": 226.5,
+    "at": 160,
+    "label": "4'-5\" clear",
+    "style": "clear",
+    "size": 2.3
    }
   ],
   "texts": [
    {
-    "t": "3'-9\" pooja to table",
+    "t": "chairs ø8'-10\"",
     "at": [
-     200.317,
-     293.668
-    ],
-    "size": 2.7,
-    "weight": "bold",
-    "color": "#3c7d77",
-    "rot": -61.39
-   },
-   {
-    "t": "chairs ø9'-0\"",
-    "at": [
-     246.0,
-     298.5
+     245.0,
+     296.5
     ],
     "size": 2.7
    },
@@ -3871,17 +4037,6 @@
     "anchor": "end"
    },
    {
-    "t": "3'-6½\" table to coffee table",
-    "at": [
-     278.884,
-     238.639
-    ],
-    "size": 2.7,
-    "weight": "bold",
-    "color": "#3c7d77",
-    "rot": -7.125
-   },
-   {
     "t": "wall cabinets above",
     "at": [
      15.5,
@@ -3910,22 +4065,31 @@
     "weight": "bold",
     "color": "#1f5a85",
     "rot": -90
+   },
+   {
+    "t": "3'-9\" mandir to table",
+    "at": [
+     203.12,
+     289.776
+    ],
+    "size": 2.7,
+    "weight": "bold",
+    "color": "#3c7d77",
+    "rot": -59.688
+   },
+   {
+    "t": "2'-7½\" table to sofa",
+    "at": [
+     271.198,
+     234.438
+    ],
+    "size": 2.7,
+    "weight": "bold",
+    "color": "#3c7d77",
+    "rot": -12.426
    }
   ],
   "lines": [
-   {
-    "pts": [
-     [
-      192,
-      313.5
-     ],
-     [
-      213.634,
-      273.837
-     ]
-    ],
-    "style": "clear"
-   },
    {
     "pts": [
      [
@@ -3942,12 +4106,168 @@
    {
     "pts": [
      [
-      257.768,
-      243.779
+      9,
+      222
      ],
      [
-      300.0,
-      238.5
+      22,
+      222
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      22,
+      222
+     ],
+     [
+      22,
+      325.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      22,
+      325.5
+     ],
+     [
+      9,
+      325.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      9,
+      325.5
+     ],
+     [
+      9,
+      222
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      22,
+      312.5
+     ],
+     [
+      97.5,
+      312.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      97.5,
+      312.5
+     ],
+     [
+      97.5,
+      325.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      97.5,
+      325.5
+     ],
+     [
+      22,
+      325.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      22,
+      325.5
+     ],
+     [
+      22,
+      312.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      103.78346456692913,
+      308.7283464566929
+     ],
+     [
+      139.21653543307087,
+      308.7283464566929
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      139.21653543307087,
+      308.7283464566929
+     ],
+     [
+      139.21653543307087,
+      325.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      139.21653543307087,
+      325.5
+     ],
+     [
+      103.78346456692913,
+      325.5
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      103.78346456692913,
+      325.5
+     ],
+     [
+      103.78346456692913,
+      308.7283464566929
+     ]
+    ],
+    "style": "upper"
+   },
+   {
+    "pts": [
+     [
+      212.363,
+      271.535
+     ],
+     [
+      189.56,
+      310.54
      ]
     ],
     "style": "clear"
@@ -3955,158 +4275,15 @@
    {
     "pts": [
      [
-      9,
-      222
+      255.321,
+      240.26
      ],
      [
-      22,
-      222
+      286,
+      233.5
      ]
     ],
-    "style": "upper"
-   },
-   {
-    "pts": [
-     [
-      22,
-      222
-     ],
-     [
-      22,
-      325.5
-     ]
-    ],
-    "style": "upper"
-   },
-   {
-    "pts": [
-     [
-      22,
-      325.5
-     ],
-     [
-      9,
-      325.5
-     ]
-    ],
-    "style": "upper"
-   },
-   {
-    "pts": [
-     [
-      9,
-      325.5
-     ],
-     [
-      9,
-      222
-     ]
-    ],
-    "style": "upper"
-   },
-   {
-    "pts": [
-     [
-      22,
-      312.5
-     ],
-     [
-      97.5,
-      312.5
-     ]
-    ],
-    "style": "upper"
-   },
-   {
-    "pts": [
-     [
-      97.5,
-      312.5
-     ],
-     [
-      97.5,
-      325.5
-     ]
-    ],
-    "style": "upper"
-   },
-   {
-    "pts": [
-     [
-      97.5,
-      325.5
-     ],
-     [
-      22,
-      325.5
-     ]
-    ],
-    "style": "upper"
-   },
-   {
-    "pts": [
-     [
-      22,
-      325.5
-     ],
-     [
-      22,
-      312.5
-     ]
-    ],
-    "style": "upper"
-   },
-   {
-    "pts": [
-     [
-      103.78346456692913,
-      308.7283464566929
-     ],
-     [
-      139.21653543307087,
-      308.7283464566929
-     ]
-    ],
-    "style": "upper"
-   },
-   {
-    "pts": [
-     [
-      139.21653543307087,
-      308.7283464566929
-     ],
-     [
-      139.21653543307087,
-      325.5
-     ]
-    ],
-    "style": "upper"
-   },
-   {
-    "pts": [
-     [
-      139.21653543307087,
-      325.5
-     ],
-     [
-      103.78346456692913,
-      325.5
-     ]
-    ],
-    "style": "upper"
-   },
-   {
-    "pts": [
-     [
-      103.78346456692913,
-      325.5
-     ],
-     [
-      103.78346456692913,
-      308.7283464566929
-     ]
-    ],
-    "style": "upper"
+    "style": "clear"
    }
   ],
   "paths": [
@@ -4124,10 +4301,10 @@
   "circles": [
    {
     "c": [
-     228.0,
-     247.5
+     227.0,
+     246.5
     ],
-    "r": 54.0,
+    "r": 53.0,
     "stroke": "#888",
     "sw": 0.25,
     "dash": "1.5,1"
@@ -4157,19 +4334,19 @@
    ],
    [
     "Living",
-    "10'-0\" × 14'-0\" (SE) · L sofa 11'-9\" × 7'-0\", 7-8 seats · coffee table 2'-0\" from the sofa · TV unit 4'-6\", 1'-6\" clear of the main door"
+    "10'-0\" × 14'-0\" (SE) · U sofa 10'-2\" × 6'-4\", 8 seats · two round nesting centre tables, 2'-0\" from the back seats · TV unit 4'-11\" with a 65\" TV on the wall, 1'-3½\" clear of the main door"
    ],
    [
     "Dining",
-    "11'-0\" × 14'-0\" (SW) · round table ø5'-0\", 6 seats · 4'-0\" to DL-S (Wall A), 3'-6\" to KT-E (P6) · 5'-0\" to the MB-S / B2-S line at O1"
+    "11'-0\" × 14'-0\" (SW) · round sheesham table ø4'-10\", 6 chairs nest under it · 4'-2\" to DL-S (Wall A), 3'-6\" to KT-E (P6) · 5'-0\" to the MB-S / B2-S line at O1 · bar unit 3'-3\" on P4 beside the fridge"
    ],
    [
     "Pooja",
-    "3'-0\" × 1'-0\" on Wall A in the corner with P6, facing north · in 3D a Chicwoodz Sheesham mandir, 70 × 38 × 138 cm"
+    "3'-0\" × 1'-0\" on Wall A in the corner with P6, facing north, 6\" off P6 · in 3D a Chicwoodz Sheesham mandir, 70 × 38 × 138 cm"
    ],
    [
     "Kitchen",
-    "L, 124 sq ft · K1 sink on Wall D, K2 4-burner hob between the corner and W1 under a 90 cm chimney, wall cabinets over both counters · fridge 3'-3\" wide in the P4 / P5 corner, back on MB-S · O2 5'-9\" to dining, P6 8'-3\" screens the hob"
+    "L, 124 sq ft · K1 sink on Wall D, K2 4-burner hob between the corner and W1 under a 90 cm chimney, wall cabinets over both counters · fridge 3'-0\" wide in the P4 / P5 corner, back on MB-S · O2 5'-9\" to dining, P6 8'-3\" screens the hob"
    ],
    [
     "Master",
@@ -4177,7 +4354,7 @@
    ],
    [
     "Bedroom 2",
-    "14'-0\" × 12'-0\" (NE) · king bed, head on Wall C"
+    "14'-0\" × 12'-0\" (NE) · king bed, head on Wall C · study desk in the SE corner"
    ],
    [
     "Attached bath",
@@ -4228,12 +4405,13 @@
    "Ceiling 11'-0\" clear (given); 5\" slab assumed, so floor to floor 11'-5\".",
    "Doors 7'-0\" high. Window heads 7'-0\"; sills 3'-0\", kitchen 3'-6\" (above the counter).",
    "Exhausts E2 (2'-0\" wide) and E3 (1'-6\"): 1'-6\" high at a 5'-6\" sill. E1 10\" × 10\" at a 7'-4\" sill, top 8'-2\", about 4\" under the mid landing outside.",
-   "Table ø5'-0\", 6 seats; chair zone ø9'-0\" with chairs pulled out 2'-0\".",
-   "King beds 6'-0\" × 6'-9\" incl. a 6\" headboard (the image showed 6'-6\" × 5'-0\").",
+   "Table ø4'-10\" (6 chairs nest under it); chair zone ø8'-10\" with chairs pulled out 2'-0\".",
+   "King beds 6'-2\" × 7'-3½\", headboard included (the Solimo bed used in 3D).",
    "Terrace access: walkway + canopy slabs 5\" at +11'-0\" on S2, S3, S4 and Wall A, with one 9\" × 9\" column C1 at the entry corner; 8'-6\" headroom over L1.",
    "Sheds: the 5\" roof slab carried out as a cantilever, top level with the terrace, with the terrace parapet on its edge; slab and edge beam to be sized by the structural engineer.",
    "SE shed starts at the entry canopy (no railing between them); SW shed stops at the stair block, where the parapet steps in to Wall D.",
-   "Fridge 3'-3\" (39\") wide × 2'-6\" deep, back against P4 (wall MB-S), side against P5."
+   "Fridge 3'-0\" × 2'-4\" (the Samsung side-by-side used in 3D), back against P4 (wall MB-S), side against P5.",
+   "Furniture is drawn at the sizes of the products used in 3D (scripts/amazon_catalog.json); wardrobes, kitchen units, wall cabinets and the bar unit are made to measure."
   ],
   "room_wall_notes": [
    "One name per wall. A wall shared by two rooms keeps one name (bedroom first, then bath, kitchen, dining, stair block);",

@@ -398,6 +398,217 @@ def kitchen_fixtures(L):
     return mid, chim_z
 
 
+# ------------------------------------------------------------------ plan furniture at the real products' sizes
+def legend_products(L, pp):
+    """legend lines that quote furniture sizes, at the products' sizes"""
+    w, d = pp["sofa"]; b = pp["beds"]; fr = pp["fridge"]
+    S = dict(L["legend"]["summary"])
+    if "Living" in S:
+        set_summary(L, "Living", f"10'-0\" × 14'-0\" (SE) · U sofa {fi(w)} × {fi(d)}, 8 seats · two round nesting centre tables, "
+                                 f"2'-0\" from the back seats · TV unit 4'-11\" with a 65\" TV on the wall, {fi(pp['md'] - pp['tv'])} "
+                                 "clear of the main door")
+    if "Dining" in S:
+        set_summary(L, "Dining", f"11'-0\" × 14'-0\" (SW) · round sheesham table ø{fi(pp['table'])}, 6 chairs nest under it · "
+                                 f"{fi(pp['dl'])} to DL-S (Wall A), 3'-6\" to KT-E (P6) · 5'-0\" to the MB-S / B2-S line at O1 · "
+                                 f"bar unit {fi(pp['bar'])} on P4 beside the fridge")
+    if "Kitchen" in S:
+        set_summary(L, "Kitchen", re.sub(r"fridge [^ ]+ wide", f"fridge {fi(fr[2] - fr[0])} wide", S["Kitchen"]))
+    if "Bedroom 2" in S:
+        set_summary(L, "Bedroom 2", S["Bedroom 2"] + " · study desk in the SE corner")
+    if "Pooja" in S:
+        set_summary(L, "Pooja", S["Pooja"].replace("facing north", "facing north, 6\" off P6", 1))
+    out = []
+    for a in L["legend"]["assumptions"]:
+        if a.startswith("King beds"):
+            a = f"King beds {fi(b[2] - b[0])} × {fi(b[3] - b[1])}, headboard included (the Solimo bed used in 3D)."
+        elif a.startswith("Fridge"):
+            a = (f"Fridge {fi(fr[2] - fr[0])} × {fi(fr[3] - fr[1])} (the Samsung side-by-side used in 3D), back against P4 "
+                 "(wall MB-S), side against P5.")
+        elif a.startswith("Table ø"):
+            a = f"Table ø{fi(pp['table'])} (6 chairs nest under it); chair zone ø{fi(pp['table'] + 48)} with chairs pulled out 2'-0\"."
+        out.append(a)
+    out.append("Furniture is drawn at the sizes of the products used in 3D (scripts/amazon_catalog.json); wardrobes, kitchen "
+               "units, wall cabinets and the bar unit are made to measure.")
+    L["legend"]["assumptions"] = out
+
+
+def set_summary(L, key, value):
+    L["legend"]["summary"] = [[k, value if k == key else v] for k, v in L["legend"]["summary"]]
+
+
+def products_on_plan(L):
+    """The plan's furniture redrawn at the sizes of the products used in 3D (scripts/amazon_catalog.json), with the
+    distances that depend on them. Also: the mandir 6" off P6, a bar unit beside the fridge, and a study desk and chair
+    in the south-east corner of bedroom 2."""
+    from furnish3d import furnish, size, wall_face
+    A = L["annotations"]; F = {f["id"]: f for f in L["furniture"]}
+    dims = A["dims"]
+    style = lambda f, **kw: {k: v for k, v in f["parts"][0].items() if k in ("fill", "stroke", "sw")} | kw
+    # mandir: its own size, 6" off P6 (KT-E), back on Wall A
+    mw, md, mh = size("mandir")
+    pj = F["pooja"]
+    pj["parts"] = [style(pj, shape="rect", z=[0, round(mh, 2)], rect=[KTE_X + 6, WALL_A_IN - md, KTE_X + 6 + mw, WALL_A_IN])]
+    mr = [round(v, 2) for v in pj["parts"][0]["rect"]]; pj["parts"][0]["rect"] = mr
+    pj["labels"] = [{"t": "MANDIR", "at": [(mr[0] + mr[2]) / 2, mr[1] + 6], "size": 2.6, "weight": "bold"},
+                    {"t": f"{fi(mw)} × {fi(md)}", "at": [(mr[0] + mr[2]) / 2, mr[1] + 10], "size": 2.3}]
+    dims.append({"o": "h", "a": KTE_X, "b": mr[0], "at": mr[1] + 3, "label": fi(mr[0] - KTE_X), "style": "clear", "size": 2.2})
+    M = {}
+    for m in furnish(L)["models"]:
+        M.setdefault(m["piece"], []).append(m)
+    # beds
+    for bid in ("bed_master", "bed_2"):
+        if bid not in M:
+            continue
+        x1, y1, x2, y2 = M[bid][0]["rect"]; cx = (x1 + x2) / 2; old = F[bid]["parts"][0]["rect"]; P_ = F[bid]["parts"]
+        P_[0]["rect"] = [x1, y1, x2, y2]; P_[1]["rect"] = [x1, y1, x2, y1 + 7]
+        P_[2]["rect"] = [x1 + 5, y1 + 10, cx - 2, y1 + 24]; P_[3]["rect"] = [cx + 2, y1 + 10, x2 - 5, y1 + 24]
+        F[bid]["labels"] = [{"t": "KING BED", "at": [cx, (y1 + y2) / 2 + 4], "size": 3.3, "weight": "bold"},
+                            {"t": f"{fi(x2 - x1)} × {fi(y2 - y1)}", "at": [cx, (y1 + y2) / 2 + 8.5], "size": 3}]
+        for d in dims:
+            if d["o"] == "h" and d["at"] == 45 and d["b"] == old[0]:
+                d["b"] = x1; d["label"] = fi(d["b"] - d["a"])
+            elif d["o"] == "h" and d["at"] == 45 and d["a"] == old[2]:
+                d["a"] = x2; d["label"] = fi(d["b"] - d["a"])
+            elif d["label"].endswith("bed to TV") and old[0] <= d["at"] <= old[2] + 1:
+                d["a"] = y2; d["label"] = f"{fi(d['b'] - d['a'])} bed to TV"
+    # fridge, washing machine, WCs, basins (the common bath keeps 8" between WC and basin)
+    for pid, name in (("fridge", "FRIDGE"), ("wm", "WM")):
+        if pid not in M:
+            continue
+        x1, y1, x2, y2 = M[pid][0]["rect"]; old = F[pid]["parts"][0]["rect"]
+        F[pid]["parts"][0]["rect"] = [x1, y1, x2, y2]
+        F[pid]["labels"] = [{"t": name, "at": [(x1 + x2) / 2, (y1 + y2) / 2 - 1], "size": 3 if pid == "fridge" else 2.6, "weight": "bold"},
+                            {"t": f"{fi(x2 - x1)} × {fi(y2 - y1)}", "at": [(x1 + x2) / 2, (y1 + y2) / 2 + 3.5], "size": 2.4 if pid == "fridge" else 2}]
+        if pid == "fridge":
+            for d in dims:
+                if d.get("ext") == old[2] and d["a"] == old[3]:
+                    d["a"] = y2; d["ext"] = x2; d["label"] = fi(d["b"] - d["a"])
+    for pid in ("ab_wc", "ab_basin", "cb_wc", "cb_basin"):
+        if pid in M:
+            r = list(M[pid][0]["rect"])
+            if pid == "cb_basin":
+                wc = F["cb_wc"]["parts"][0]["rect"]; ln_ = r[3] - r[1]; r = [r[0], wc[3] + 8, r[2], wc[3] + 8 + ln_]
+            F[pid]["parts"][0]["rect"] = [round(v, 2) for v in r]
+            F[pid]["labels"][0]["at"] = [round((r[0] + r[2]) / 2, 2), round((r[1] + r[3]) / 2 + 1, 2)]
+    for d in dims:
+        if d["label"] == "0'-8\"" and d["at"] == 195:
+            d["a"] = F["cb_wc"]["parts"][0]["rect"][3]; d["b"] = F["cb_basin"]["parts"][0]["rect"][1]
+    # TV unit, with the 65" TV on the wall over it
+    unit = next(m for m in M["tv_living"] if m["type"] == "tv_unit"); tv = next(m for m in M["tv_living"] if m["type"] == "tv")
+    TV = F["tv_living"]; old = TV["parts"][0]["rect"]; ur = unit["rect"]
+    TV["parts"][0]["rect"] = ur; TV["parts"][1]["rect"] = tv["rect"]; TV["parts"][1]["z"] = [tv["z0"], round(tv["z0"] + tv["h"], 2)]
+    TV["labels"] = [{"t": f"TV UNIT {fi(ur[2] - ur[0])} × {fi(ur[3] - ur[1])}", "at": [(ur[0] + ur[2]) / 2, (ur[1] + ur[3]) / 2 - 0.5], "size": 2.5},
+                    {"t": "65\" TV on the wall above", "at": [(ur[0] + ur[2]) / 2, (ur[1] + ur[3]) / 2 + 3], "size": 2.1}]
+    md_w = [o for o in L["openings"] if o["id"] == "MD"][0]["span"][0]
+    for d in dims:
+        if d["o"] == "h" and d["a"] == old[2] and d["b"] == md_w:
+            d["a"] = ur[2]; d["label"] = fi(d["b"] - d["a"])
+    # the U sofa
+    s = M["l_sofa"][0]; x1, y1, x2, y2 = s["rect"]; D = s["depth"]; cx = (x1 + x2) / 2; SF = F["l_sofa"]
+    base = SF["parts"][0]; back_style = {"fill": "#cfc4a6"}; seam = {"stroke": "#a39a82", "sw": 0.25}
+    al = (y2 - 6 - y1 - D) / 2
+    SF["parts"] = [dict(base, pts=[[x1, y1], [x2, y1], [x2, y2], [x2 - D, y2], [x2 - D, y1 + D], [x1 + D, y1 + D], [x1 + D, y2], [x1, y2]])]
+    SF["parts"] += [dict(back_style, shape="rect", rect=r, z=[17, round(s["h"], 2)], only3d=True)
+                    for r in ([x1, y1, x2, y1 + 7], [x1, y1 + 7, x1 + 7, y2 - 6], [x2 - 7, y1 + 7, x2, y2 - 6])]
+    SF["parts"] += [dict(seam, shape="path", d=f"M{x1},{y1 + 7} H{x2} M{x1 + 7},{y1 + 7} V{y2 - 6} M{x2 - 7},{y1 + 7} V{y2 - 6} "
+                                             f"M{x1},{y2 - 6} H{x1 + D} M{x2 - D},{y2 - 6} H{x2}")]
+    SF["parts"] += [dict(seam, shape="line", pts=p) for p in
+                    ([[x1 + D, y1 + 7], [x1 + D, y1 + D]], [[cx, y1 + 7], [cx, y1 + D]], [[x2 - D, y1 + 7], [x2 - D, y1 + D]],
+                     [[x1 + 7, y1 + D + al], [x1 + D, y1 + D + al]], [[x2 - D, y1 + D + al], [x2 - 7, y1 + D + al]])]
+    SF["labels"] = [{"t": "U SOFA · 8 seats", "at": [cx, y1 + 16], "size": 3, "weight": "bold"},
+                    {"t": f"{fi(x2 - x1)} back on P7", "at": [cx, y1 + 4.6], "size": 2.6, "weight": "bold", "color": "#333"},
+                    {"t": f"{fi(y2 - y1)}", "at": [x1 + 3.6, (y1 + y2) / 2], "size": 2.5, "weight": "bold", "color": "#333", "rot": -90},
+                    {"t": f"{fi(y2 - y1)}", "at": [x2 - 3.4, (y1 + y2) / 2], "size": 2.5, "weight": "bold", "color": "#333", "rot": -90}]
+    # round nesting centre tables in the U
+    tabs = sorted(M["coffee_table"], key=lambda m: -(m["rect"][2] - m["rect"][0]))
+    (b1, b2) = [m["rect"] for m in tabs]
+    rb, rs = (b1[2] - b1[0]) / 2, (b2[2] - b2[0]) / 2; cb = [(b1[0] + b1[2]) / 2, (b1[1] + b1[3]) / 2]; cs = [(b2[0] + b2[2]) / 2, (b2[1] + b2[3]) / 2]
+    CT = F["coffee_table"]; cst = style(CT)
+    CT["parts"] = [dict(cst, shape="circle", c=[round(v, 2) for v in cs], r=round(rs, 2), z=[0, round(tabs[1]["h"], 2)]),
+                   dict(cst, shape="circle", c=[round(v, 2) for v in cb], r=round(rb, 2), z=[0, round(tabs[0]["h"], 2)])]
+    CT["labels"] = [{"t": "CENTRE TABLES", "at": [cb[0], cb[1] - 0.5], "size": 2.1, "weight": "bold"},
+                    {"t": f"ø{fi(2 * rb)} + ø{fi(2 * rs)}", "at": [cb[0], cb[1] + 2.8], "size": 2.0}]
+    keep = []
+    for d in dims:
+        if d["o"] == "v" and d["label"] == "2'-0\"" and d["at"] == 316:            # back seats to the centre table
+            d.update(a=y1 + D, b=b1[1], at=cb[0])
+        elif d["o"] == "h" and d["label"] == "2'-0\"" and d["at"] == 222:          # centre table to the arm's seats
+            d.update(a=b1[2], b=x2 - D, at=cb[1], label=fi(x2 - D - b1[2]))
+        elif d["label"].endswith("table to TV"):
+            d.update(a=b2[3], b=ur[1], at=cb[0] + 6, label=f"{fi(ur[1] - b2[3])} table to TV")
+        elif d["label"].endswith("sofa to TV"):
+            d.update(a=y1 + D, b=ur[1], at=b1[0] - 3, label=f"{fi(ur[1] - y1 - D)} sofa to TV")
+        keep.append(d)
+    keep.append({"o": "v", "a": y2, "b": ur[1], "at": x1 + D / 2, "label": f"{fi(ur[1] - y2)} sofa to TV unit", "style": "clear", "size": 2.6})
+    for d in keep:                                 # the sofa's own seat depths (were the L's 3'-0")
+        if d["o"] == "v" and d["a"] == 157.5 and d["b"] == 193.5:
+            d.update(b=y1 + D, at=x1 + D + 4, label=fi(D))
+        elif d["o"] == "h" and d["a"] == 372 and d["b"] == 408:
+            d.update(a=x2 - D, b=x2, at=y2 + 4, label=fi(D))
+    A["dims"] = dims = keep
+    # dining: the SONA table (ø4'-10"), still 3'-6" from KT-E and 5'-0" from the MB-S / B2-S line
+    t = M["dining_table"][0]; tr = (t["rect"][2] - t["rect"][0]) / 2
+    tcx, tcy = KTE_X + 42 + tr, 157.5 + 60 + tr
+    TB = F["dining_table"]; TB["parts"][0].update(c=[tcx, tcy], r=round(tr, 2), z=[0, round(t["h"], 2)])
+    TB["labels"] = [{"t": f"TABLE ø{fi(2 * tr)}", "at": [tcx, tcy - 2], "size": 3, "weight": "bold"},
+                    {"t": "6 chairs tuck under", "at": [tcx, tcy + 2.5], "size": 2.6}]
+    for d in dims:
+        if d["label"].endswith("to MB-S / B2-S line"):
+            d.update(at=tcx, a=157.5, b=tcy - tr, label=f"{fi(tcy - tr - 157.5)} to MB-S / B2-S line")
+        elif d["label"].endswith("to DL-S"):
+            d.update(at=tcx, a=tcy + tr, b=WALL_A_IN, label=f"{fi(WALL_A_IN - tcy - tr)} to DL-S")
+        elif d["label"].endswith("to KT-E"):
+            d.update(at=tcy, a=KTE_X, b=tcx - tr, label=f"{fi(tcx - tr - KTE_X)} to KT-E")
+    for c in A["circles"]:
+        c["c"] = [tcx, tcy]; c["r"] = tr + 24
+    for tx in A["texts"]:
+        if tx["t"].startswith("chairs ø"):
+            tx["t"] = f"chairs ø{fi(2 * (tr + 24))}"; tx["at"] = [tcx + 18, tcy + tr + 21]
+    def diagonal(px_, py_, text):                  # from the table's edge toward a point, labelled along the line
+        vx, vy = px_ - tcx, py_ - tcy; dist = math.hypot(vx, vy)
+        qx, qy = tcx + tr * vx / dist, tcy + tr * vy / dist
+        A["lines"].append({"pts": [[round(qx, 3), round(qy, 3)], [round(px_, 3), round(py_, 3)]], "style": "clear"})
+        rot = math.degrees(math.atan2(py_ - qy, px_ - qx))
+        rot = rot - 180 if rot > 90 else rot + 180 if rot < -90 else rot      # keep the text the right way up
+        A["texts"].append({"t": f"{fi(dist - tr)} {text}", "at": [round((qx + px_) / 2 - 2.5 * math.sin(math.radians(rot)), 3),
+                           round((qy + py_) / 2 - 2.5 * math.cos(math.radians(rot)), 3)],
+                           "size": 2.7, "weight": "bold", "color": "#3c7d77", "rot": round(rot, 3)})
+    A["lines"] = [ln for ln in A["lines"] if not (ln.get("style") == "clear" and len(ln["pts"]) == 2 and
+                  (ln["pts"][0] == [192, WALL_A_IN - 12] or ln["pts"][1] == [300.0, 238.5]))]
+    A["texts"] = [tx for tx in A["texts"] if not ("pooja to table" in tx["t"] or "table to coffee table" in tx["t"])]
+    diagonal(mr[2], mr[1], "mandir to table")
+    diagonal(x1, y2, "table to sofa")
+    # bar unit beside the fridge, on P4 (MB-S), up to the lobby opening O1: base cabinet + glass shelves over it
+    fr = F["fridge"]["parts"][0]["rect"]; o1 = [d for d in dims if d["label"].startswith("O1 ")]
+    bx1, bx2 = fr[2] + 1.5, (o1[0]["a"] if o1 else 181.5) - 1.5
+    L["furniture"].append({"id": "bar_unit", "parts": [{"shape": "rect", "fill": "#dccbb0", "stroke": "#8a826f", "sw": 0.35,
+                           "z": [0, 36], "rect": [bx1, 157.5, bx2, 173.5]}],
+                           "labels": [{"t": "BAR", "at": [(bx1 + bx2) / 2, 163.6], "size": 2.8, "weight": "bold"},
+                                      {"t": f"{fi(bx2 - bx1)} × 1'-4\"", "at": [(bx1 + bx2) / 2, 167.6], "size": 2.2},
+                                      {"t": "glass shelves over", "at": [(bx1 + bx2) / 2, 171.3], "size": 1.8, "color": "#777"}]})
+    dims.append({"o": "v", "a": 173.5, "b": 226.5, "at": 160, "label": f"{fi(226.5 - 173.5)} clear", "style": "clear", "size": 2.3})
+    for d in dims:                                 # O2's own dimension moves off the bar, into the opening below it
+        if d["label"].startswith("O2 "):
+            d["at"] = 166
+    # study desk and chair in bedroom 2's south-east corner: window light from the left, clear of the curtains
+    if "bed_2" in M:
+        b = M["bed_2"][0]["rect"]; bx, by = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+        east = wall_face(L, bx, by, "E")[0]; south = wall_face(L, bx, by, "S")[0]
+        dw, dd, dh = size("desk_neo"); cw, cd_, ch = size("chair_c104")
+        dr = [east - dw, south - dd, east, south]; dcx = (dr[0] + dr[2]) / 2
+        L["furniture"].append({"id": "study_desk", "parts": [{"shape": "rect", "fill": "#d6d0c4", "stroke": "#8a826f", "sw": 0.35,
+                               "z": [0, round(dh, 2)], "rect": [round(v, 2) for v in dr]}],
+                               "labels": [{"t": "STUDY DESK", "at": [dcx, dr[1] + 10], "size": 2.4, "weight": "bold"},
+                                          {"t": f"{fi(dw)} × {fi(dd)}", "at": [dcx, dr[1] + 14], "size": 2.1}]})
+        ccy = dr[1] - 7
+        L["furniture"].append({"id": "study_chair", "back3d": "N",
+                               "parts": [{"shape": "circle", "fill": "#e4e0d8", "stroke": "#8a826f", "sw": 0.3,
+                                          "c": [round(dcx, 2), round(ccy, 2)], "r": round(cw / 2, 2), "z": [0, round(ch, 2)]}],
+                               "labels": [{"t": "chair", "at": [dcx, ccy + 1], "size": 2.2}]})
+    return {"tv": ur[2], "md": md_w, "sofa": (x2 - x1, y2 - y1), "table": 2 * tr, "dl": WALL_A_IN - tcy - tr,
+            "fridge": fr, "bar": bx2 - bx1, "beds": M["bed_master"][0]["rect"]}
+
+
 def summary_sub(L, subs):
     summ = dict(L["legend"]["summary"])
     for key, a_, b_ in subs:
@@ -455,6 +666,7 @@ G["marks3d"] = [{"at": [-2, mid], "z": [0, e1["sill"], e1["sill"] + e1["height"]
 A["texts"].append({"t": f"E1 10\" × 10\" · sill {fi(e1['sill'])}", "at": [-3.5, mid],
                    "size": 2.0, "weight": "bold", "color": "#1f5a85", "rot": -90})
 
+pp = products_on_plan(G)
 G["meta"]["title"] = f"2BHK EXTENDED · {fi(depth)} deep (kitchen + living +2'-0\")"
 G["meta"]["legend_title"] = f"2BHK extended · {fi(depth)} deep · dog-leg stair on Wall D"
 G["meta"]["upper_floors"] = [{"file": "layout_extended_floor1.json", "suffix": "_floor1", "name": "1st floor"}]
@@ -489,6 +701,7 @@ asm[:] = [("Table ø5'-0\", 6 seats; chair zone ø9'-0\" with chairs pulled out 
            "Exhausts E2 (2'-0\" wide) and E3 (1'-6\"): 1'-6\" high at a 5'-6\" sill. E1 10\" × 10\" at a 7'-4\" sill, top 8'-2\", "
            "about 4\" under the mid landing outside." if s_.startswith("Exhausts E1, E2") else s_) for s_ in asm]
 asm[:0] = [EXT_NOTE, BATH_NOTE, KITCHEN_NOTE]
+legend_products(G, pp)
 
 # ================================================================== 1st floor (stacked on the extended ground floor)
 F1 = copy.deepcopy(load(os.path.join(ROOT, "regular", "layout_floor1.json")))
@@ -499,6 +712,7 @@ kitchen_fixtures(F1)
 F1["meta"]["option"] = "extended"
 tv1 = tv_shift(F1)
 bath_changes(F1, "1")
+pp1 = products_on_plan(F1)
 F1["meta"]["title"] = f"1ST FLOOR · EXTENDED · {fi(depth)} deep · independent 2BHK"
 F1["meta"]["legend_title"] = f"1st floor · extended ({fi(depth)} deep) · independent 2BHK · stair continues to the roof"
 F1["meta"]["floor"]["below"] = "layout_extended.json"
@@ -507,7 +721,9 @@ for t in F1["annotations"]["texts"]:
         t["t"] = F1["meta"]["title"]
 summary_sub(F1, [("Unit", "the same rooms,", f"the same rooms (extended: kitchen and dining + living {fi(14 * 12)} deep),")])
 F1["legend"]["assumptions"][:0] = [EXT_NOTE, BATH_NOTE, KITCHEN_NOTE,
-                                   f"Dining table ø5'-0\", 6 seats; TV unit {fi(tv1)} clear of the main door, as on the ground floor."]
+                                   f"Dining table ø{fi(pp1['table'])} (6 chairs nest under it); TV unit {fi(pp1['md'] - pp1['tv'])} "
+                                   "clear of the main door, as on the ground floor."]
+legend_products(F1, pp1)
 
 os.makedirs(OUT_DIR, exist_ok=True)
 for name, data in (("layout_extended.json", G), ("layout_extended_floor1.json", F1)):

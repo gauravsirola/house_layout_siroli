@@ -105,9 +105,12 @@ def furnish(L, ground=True):
             models.append(model(best, [c["c"][0] - dia / 2, c["c"][1] - dia / 2, c["c"][0] + dia / 2, c["c"][1] + dia / 2],
                                 "N", h, piece=pid_key, round=True, nested=P[best].get("nested_chairs", 0)))
             replace.append(pid_key); continue
+        if pid_key == "study_chair":                  # free-standing: at its plan spot, its back as the plan says
+            c = next(p for p in f["parts"] if p.get("shape") == "circle"); w, d, h = size(pid)
+            models.append(model(pid, [c["c"][0] - w / 2, c["c"][1] - d / 2, c["c"][0] + w / 2, c["c"][1] + d / 2],
+                                f.get("back3d", "N"), h, piece=pid_key))
+            replace.append(pid_key); continue
         R = footprint(f)
-        if R is None:
-            continue
         if pid_key == "coffee_table" and sofa_front and sofa_u is not None and P[pid].get("set"):
             # nesting round tables in the U: the big one centred, 2'-0" from the back seats; the small one half under it,
             # slid out toward the TV
@@ -118,6 +121,8 @@ def furnish(L, ground=True):
             models.append(model(pid, [sofa_u - r2, cys - r2, sofa_u + r2, cys + r2], "N", small["H"], piece=pid_key, round=True,
                                 nolink=True))
             replace.append(pid_key); continue
+        if R is None:
+            continue
         if pid_key == "coffee_table" and sofa_front and sofa_u is not None:   # in the U, 2'-0" from the back seats
             w, d, h = size(pid)
             models.append(model(pid, [sofa_u - w / 2, sofa_front[0] + 24, sofa_u + w / 2, sofa_front[0] + 24 + d], "N", h, piece=pid_key))
@@ -163,6 +168,10 @@ def furnish(L, ground=True):
             models.append(custom("wardrobe_custom", "Wardrobe, made to measure (sliding shutters)", R,
                                  max(touch, key=touch.get), z[1], colour, fid))
             replace.append(fid)
+    if "bar_unit" in F:                               # bar unit: bottles below, glass shelves and a glass cabinet above
+        R = footprint(F["bar_unit"])
+        models.append(custom("bar", "Bar unit, made to measure", R, "N", 36, "#6b4a2f", "bar_unit"))
+        replace.append("bar_unit")
     for fid in ("k1_sink_counter", "k2_hob_counter"):
         if fid in F:
             p0 = F[fid]["parts"][0]; R = p0["rect"]; touch = touching(L, R)

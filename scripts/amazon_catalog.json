@@ -194,6 +194,32 @@
       },
       "type": "mandir",
       "color": "#8a5a36"
+    },
+    "desk_neo": {
+      "short": "Green Soul Imperium Neo desk",
+      "name": "Green Soul Imperium Neo Smart Height Adjustable Table (top 100 x 60 cm, height 72-117 cm)",
+      "url": "https://www.amazon.in/Green-Soul-Imperium-Neo-Adjustable/dp/B0GFX3V2W1",
+      "cm": {
+        "W": 100,
+        "D": 60,
+        "H": 75
+      },
+      "note": "Drawn at a 75 cm sitting height; it adjusts from 72 to 117 cm.",
+      "type": "desk",
+      "color": "#3b3835"
+    },
+    "chair_c104": {
+      "short": "CELLBELL C104 chair",
+      "name": "CELLBELL Desire C104 Mesh High Back Ergonomic Office Chair, Black",
+      "url": "https://www.amazon.in/CELLBELL-Thor-Ergonomic-Computer-Moulded/dp/B0B6RJLND3",
+      "cm": {
+        "W": 64,
+        "D": 64,
+        "H": 120
+      },
+      "note": "The listing's 127 x 102 x 99 cm is the box; drawn at a typical high-back size (64 cm base, 120 cm high), backrest 44 cm wide as listed.",
+      "type": "office_chair",
+      "color": "#1f1f22"
     }
   },
   "pieces": {
@@ -214,7 +240,9 @@
     "ab_wc": "wc",
     "cb_wc": "wc",
     "ab_basin": "basin",
-    "cb_basin": "basin"
+    "cb_basin": "basin",
+    "study_desk": "desk_neo",
+    "study_chair": "chair_c104"
   },
   "pieces_extended": {
     "pooja": "mandir"

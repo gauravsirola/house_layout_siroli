@@ -866,6 +866,84 @@ function buildProduct(m, g) {
       sector(R - 4.6, R - 3, a - half, a + half, 6, 7.4, wood);         // low stretcher
       for (const s of [-1, 1]) { post(R - 3.8, a + s * half * 0.9, 1.6, 0, 27); post(12.2, a + s * half * 0.75, 1.5, 0, 15.2); }
     }
+  } else if (t === 'bar') {                                             // bar unit: bottles below, glass shelves and a lit cabinet above
+    const wood = M3.wood(m.color), dark = M3.matte('#1e1915'), top = M3.tex('blackmarble', QUARTZ, { color: '#4a4a4d', roughness: 0.12 });
+    const glassT = M3.tex('bottleglass', null, { color: '#cfe3e6', roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.35, side: THREE.DoubleSide });
+    const bottle = (u, v, z, r, h, col, axis = 'z') => {
+      const mat = M3.tex('btl' + col, null, { color: col, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.85 });
+      if (axis === 'v') { lc(u, v, z, r, r, 3, mat, 'v', 14); return; }
+      lc(u, v, z + h * 0.35, r, r, h * 0.7, mat, 'z', 16); lc(u, v, z + h * 0.8, r * 0.35, r, h * 0.2, mat, 'z', 12);
+      lc(u, v, z + h * 0.95, r * 0.32, r * 0.32, h * 0.12, mat, 'z', 10); lc(u, v, z + h + 0.3, r * 0.36, r * 0.36, 0.6, M3.brass, 'z', 10);
+    };
+    const wineGlass = (u, v, z) => {
+      const prof = [[1.3, 0], [1.3, 0.15], [0.12, 0.3], [0.12, 3.6], [1.2, 4.6], [1.55, 6], [1.3, 7.6]].map(([r, h]) => new THREE.Vector2(r * IN, h * IN));
+      const [x, y] = lpt(u, v); add(new THREE.Mesh(new THREE.LatheGeometry(prof, 20), glassT), x, y, z);
+    };
+    lb(0.5, W - 0.5, 0, Dp - 2.5, 0, 3, dark);                          // plinth
+    lr(0, W, 0, Dp - 0.8, 3, H - 1.2, wood, 0.3);                       // carcass
+    lr(0.3, W / 2 - 0.2, Dp - 0.8, Dp, 3.4, H - 1.6, wood, 0.2);        // glass door: bottles behind it
+    lb(2, W / 2 - 1.8, Dp - 0.85, Dp - 0.8, 5, H - 3.4, dark); lb(2, W / 2 - 1.8, Dp - 0.05, Dp + 0.05, 5, H - 3.4, glassT);
+    lb(2, W / 2 - 1.8, 1, Dp - 1, 18.4, 19, wood);
+    [['#7a3b12', 3.8], ['#2f5d3a', 7.6], ['#c9dfe0', 11.4], ['#5a1a22', 15.2]].forEach(([c, u], i) => bottle(u, Dp - 5, 5.2, 1.4, i % 2 ? 11 : 10, c));
+    lb(W / 2 + 0.4, W - 0.4, 0.5, Dp, 3.6, H - 1.6, dark);              // wine rack: bottle ends in a dark grid
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) {
+      const u = W / 2 + 3.4 + i * 5.6, z = 7.5 + j * 6.4;
+      lb(u - 2.7, u + 2.7, Dp - 0.6, Dp, z - 3.1, z - 2.6, wood); if ((i + j) % 4) bottle(u, Dp - 1.6, z, 1.4, 0, ['#2f5d3a', '#5a1a22', '#3b2a1a'][(i + j) % 3], 'v');
+    }
+    lb(W / 2 - 0.2, W / 2 + 0.4, Dp - 0.8, Dp, 3.4, H - 1.6, wood);
+    lc(W / 2 - 2.2, Dp + 0.5, H / 2 + 6, 0.35, 0.35, 6, M3.brass, 'z', 10);
+    lr(-0.4, W + 0.4, 0, Dp + 0.6, H - 1.2, H + 0.4, top, 0.3);         // black marble top
+    lb(0, W, 0, 0.4, H + 0.4, 66, M3.tex('bronzemirror', null, { color: '#b9a58a', roughness: 0.05, metalness: 1 }));   // bronze mirror back
+    lb(0, W, 0.4, 0.8, H + 0.4, H + 1.2, M3.brass);
+    for (const z of [46, 56]) {                                         // floating glass shelves with glassware
+      lb(1, W - 1, 0.4, 9, z, z + 0.5, M3.glass); lb(1, W - 1, 8.6, 9, z - 0.4, z, M3.brass);
+      for (let k = 0; k < 5; k++) wineGlass(4 + k * 7.6, 4.6, z + 0.5);
+    }
+    lr(0, W, 0, 12, 66, 84, wood, 0.3);                                 // upper cabinet with reeded-glass doors, lit below
+    for (const [a_, b_] of [[0.3, W / 2 - 0.2], [W / 2 + 0.2, W - 0.3]]) {
+      lr(a_, b_, 11.8, 12.6, 66.4, 83.6, wood, 0.15); lb(a_ + 1.8, b_ - 1.8, 12.55, 12.65, 68.2, 81.8, M3.tex('reeded', null, { color: '#d8dfd8', roughness: 0.25, transparent: true, opacity: 0.6 }));
+      lb(a_ === 0.3 ? b_ - 1.6 : a_ + 1.2, a_ === 0.3 ? b_ - 1.2 : a_ + 1.6, 12.6, 13.2, 68, 73, M3.brass);
+    }
+    lb(1, W - 1, 9.5, 10.5, 65.7, 66, M3.glow('#fff1cf'));
+    bottle(5, 6, H + 0.4, 1.6, 10, '#7a3b12'); bottle(9, 4.2, H + 0.4, 1.4, 11.5, '#c9dfe0');   // on the counter: bottles, ice bucket, tumblers
+    lc(W - 9, 6.5, H + 0.4 + 3.5, 2.8, 2.3, 7, M3.steel('#c9ced2'), 'z', 24);
+    for (const u of [W - 16.5, W - 13.5]) lc(u, 10, H + 0.4 + 1.7, 1.3, 1.1, 3.4, glassT, 'z', 16, true);
+  } else if (t === 'desk') {                                            // height-adjustable desk: carbon top, two columns, controller
+    const topM = M3.paint(m.color, 0.55), frame = M3.paint('#161616', 0.35);
+    lr(0, W, 0, Dp, H - 1, H, topM, 0.3);
+    for (const u of [3.8, W - 3.8]) {
+      lb(u - 1.6, u + 1.6, 1.5, Dp - 1.5, 0, 1.3, frame);                // feet
+      lb(u - 1.3, u + 1.3, Dp / 2 - 1.1, Dp / 2 + 1.1, 1.3, H - 8, frame); lb(u - 1.05, u + 1.05, Dp / 2 - 0.85, Dp / 2 + 0.85, H - 8, H - 2.4, M3.paint('#2a2a2a', 0.3));
+      lb(u - 1.6, u + 1.6, 2, Dp - 2, H - 2.4, H - 1, frame);
+    }
+    lb(3.8, W - 3.8, Dp / 2 - 1, Dp / 2 + 0.6, H - 2.6, H - 1, frame);
+    lb(W - 9, W - 4, Dp - 1.4, Dp + 0.25, H - 2.4, H - 1, frame); lb(W - 8.3, W - 6.2, Dp + 0.24, Dp + 0.3, H - 2, H - 1.4, M3.glow('#4fd1ff'));
+    lb(W / 2 - 4, W / 2 + 4, 2.5, 8.5, H, H + 0.4, frame); lb(W / 2 - 1, W / 2 + 1, 4.2, 5.6, H + 0.4, H + 6.5, frame);   // monitor
+    lr(W / 2 - 10.7, W / 2 + 10.7, 5.4, 6.3, H + 4.5, H + 17, frame, 0.25); lb(W / 2 - 10.3, W / 2 + 10.3, 6.28, 6.35, H + 5.2, H + 16.6, M3.blackGlass);
+    lr(W / 2 - 8.5, W / 2 + 8.5, Dp - 10, Dp - 4.5, H, H + 0.7, M3.paint('#e2e2e2', 0.4), 0.2);   // keyboard, mouse, mug, plant
+    ls(W / 2 + 12, Dp - 7, H + 0.5, 1.2, 2, 0.6, M3.paint('#e2e2e2', 0.4));
+    lc(5.5, Dp - 6, H + 1.8, 1.5, 1.4, 3.6, M3.paint('#b8663f', 0.5), 'z', 18);
+    lc(W - 6, 5, H + 1.5, 2, 1.6, 3, M3.matte('#efece6'), 'z', 18); ls(W - 6, 5, H + 4, 2.4, 2.4, 2.2, M3.leaf('#5f9a4a'));
+  } else if (t === 'office_chair') {                                    // mesh high-back chair: 5-star base, seat, mesh back, headrest, arms
+    const blk = M3.paint('#1b1b1d', 0.45), chrome = M3.chrome;
+    const mesh = M3.tex('chairmesh', null, { color: '#2a2b2e', roughness: 0.8, transparent: true, opacity: 0.86, side: THREE.DoubleSide });
+    const G = local(W / 2, Dp / 2, 0);
+    for (let k = 0; k < 5; k++) {
+      const a = k * 2 * Math.PI / 5, sp = new THREE.BoxGeometry(12 * IN, 1.3 * IN, 1.7 * IN); sp.translate(6 * IN, 0, 0);
+      part(G, sp, blk, 0, 3, 0, 0, a, 0).rotation.z = 0.08;
+      part(G, new THREE.SphereGeometry(1.1 * IN, 12, 8), blk, Math.cos(a) * 12, 1.1, -Math.sin(a) * 12);
+    }
+    part(G, new THREE.CylinderGeometry(1 * IN, 1.1 * IN, 7 * IN, 16), chrome, 0, 7, 0);
+    part(G, new THREE.CylinderGeometry(1.3 * IN, 1.3 * IN, 6 * IN, 16), blk, 0, 13, 0);
+    part(G, new RoundedBoxGeometry(20 * IN, 3.6 * IN, 19 * IN, 3, 1.2 * IN), M3.fabric('#2c2d30'), 0, 18, 1);
+    part(G, new THREE.BoxGeometry(3 * IN, 8 * IN, 1.5 * IN), blk, 0, 21.5, -9.5);
+    const back = part(G, new RoundedBoxGeometry(17.3 * IN, 22 * IN, 1.2 * IN, 3, 0.6 * IN), mesh, 0, 35, -10.5); back.rotation.x = -0.12;
+    const bf = part(G, new RoundedBoxGeometry(18.3 * IN, 23 * IN, 0.6 * IN, 3, 0.3 * IN), blk, 0, 35, -11.3); bf.rotation.x = -0.12;
+    const hr = part(G, new RoundedBoxGeometry(11 * IN, 5 * IN, 2.4 * IN, 3, 1 * IN), M3.fabric('#2c2d30'), 0, 49.5, -12.8); hr.rotation.x = -0.12;
+    for (const sx of [-1, 1]) {
+      part(G, new THREE.BoxGeometry(1.2 * IN, 8 * IN, 2 * IN), blk, sx * 10.6, 23.5, -1);
+      part(G, new RoundedBoxGeometry(3 * IN, 1.1 * IN, 10 * IN, 2, 0.5 * IN), blk, sx * 10.6, 28, 0);
+    }
   } else if (t === 'round_coffee') {                                    // round sheesham table on three tapered legs, the gap at the front
     const wood = M3.wood(m.color), r = W / 2;
     lc(r, r, H - 0.6, r, r - 0.2, 1.2, wood, 'z', 64);
