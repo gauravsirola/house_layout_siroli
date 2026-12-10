@@ -31,7 +31,7 @@ Each folder has the same set of outputs:
 - the attached bath's WC and basin swapped;
 - a 7'-9" common bath, with the bedroom doors unchanged;
 - on the ground floor, exhaust E1 10" × 10" at a 7'-4" sill (marked in 3D), and store door D6 moved to leave 4'-0" for the washing machine;
-- in the kitchen, the 4-burner hob and 90 cm chimney centred on window W1, the chimney's duct straight out through a board in W1's upper part; wall cabinets over K1 and over K2 up to W1;
+- in the kitchen, the 4-burner hob and 90 cm chimney centred on window W1, the chimney's duct straight out through a board in W1's upper part; wall cabinets over K1 and over K2 up to W1; the sink in K1's corner by P8 and the dishwasher right after it, under the counter top in a 1½" floor recess;
 - a mandir in the hall, 6" off P6;
 - a bar unit beside the fridge (bottles below, glass shelves and a glass cabinet above), and a study desk with an office chair in bedroom 2's south-east corner;
 - the furniture on the plans drawn at the sizes of the products used in 3D, with the distances round it redone;
@@ -59,7 +59,7 @@ If you only want the files without Git, use **Code → Download ZIP** on the Git
   - **Camera:** a 3D angle, or straight from the top, the south or the west.
   - **Look:** *Realistic* has a sky, plastered walls, tiled and wooden floors, window and door frames, a lawn and trees. *Plan drawing* has flat colours with outlines and the plan drawn on the ground floor.
   - **Show:** furniture, room labels (with height marks), wall names, and product links (tags over each product, plus a list at the bottom right).
-  - **Furniture:** the beds, U-shaped 8-seater sofa, round nesting centre tables, study desk and office chair, dining table (a nesting set, its 6 chairs tucked under the top), TV unit, 65" TV (wall-mounted), fridge, washing machine, WCs, basins, and (extended) the hob, chimney, sink and mandir are real amazon.in products, at the sizes their listings give. Wardrobes, kitchen base units, wall cabinets and the bar unit are made to measure, so they are drawn at the plan's size, not as products. The extended plans draw the furniture at these products' sizes; the regular plans still show the planned sizes. Bedroom TV units are simple shapes.
+  - **Furniture:** the beds, coffee table, study desk and office chair, dining table (a nesting set, its 6 chairs tucked under the top), TV unit, 65" TV (wall-mounted), fridge, washing machine, WCs, basins, and (extended) the hob, chimney, sink and mandir are real amazon.in products, at the sizes their listings give. The L sofa cum bed (4 + 2 seats) is drawn at standard sizes, as no listing gave its size. Wardrobes, kitchen base units, wall cabinets and the bar unit are made to measure, so they are drawn at the plan's size, not as products. The extended plans draw the furniture at these products' sizes; the regular plans still show the planned sizes. Bedroom TV units are simple shapes.
   - URL options work too, for example `house3d.html?view=west&cut=221&look=plan&off=tRooms`, or `&cam=215,300,64,372,190,34` for an eye-level view (camera x, y, height, then the point it looks at, in plan inches).
 
 ## Change the layout
