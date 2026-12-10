@@ -2085,9 +2085,9 @@
      ],
      "rect": [
       181.5,
-      61.5,
+      53.5,
       208.5,
-      77
+      69.0
      ]
     }
    ],
@@ -2096,7 +2096,7 @@
      "t": "WC",
      "at": [
       195,
-      69.3
+      61.3
      ],
      "size": 3
     }
@@ -2741,10 +2741,10 @@
       16
      ],
      "rect": [
-      306,
-      211.5,
-      354,
-      232.5
+      300.0,
+      217.5,
+      348.0,
+      238.5
      ]
     }
    ],
@@ -2752,8 +2752,8 @@
     {
      "t": "COFFEE TABLE",
      "at": [
-      330,
-      220.5
+      324.0,
+      226.5
      ],
      "size": 3,
      "weight": "bold"
@@ -2761,8 +2761,8 @@
     {
      "t": "4'-0\" × 1'-9\"",
      "at": [
-      330,
-      225
+      324.0,
+      231.0
      ],
      "size": 2.7
     }
@@ -3354,28 +3354,28 @@
    },
    {
     "o": "v",
-    "a": 232.5,
+    "a": 238.5,
     "b": 307.5,
     "at": 311,
-    "label": "6'-3\" table to TV",
+    "label": "5'-9\" table to TV",
     "style": "clear",
     "size": 2.8
    },
    {
     "o": "v",
     "a": 193.5,
-    "b": 211.5,
+    "b": 217.5,
     "at": 316,
-    "label": "1'-6\"",
+    "label": "2'-0\"",
     "style": "clear",
     "size": 2.8
    },
    {
     "o": "h",
-    "a": 354,
+    "a": 348.0,
     "b": 372,
     "at": 222,
-    "label": "1'-6\"",
+    "label": "2'-0\"",
     "style": "clear",
     "size": 2.8
    },
@@ -3599,6 +3599,15 @@
     "label": "1'-6\"",
     "style": "clear",
     "size": 2.4
+   },
+   {
+    "o": "v",
+    "a": 69.0,
+    "b": 77,
+    "at": 195,
+    "label": "0'-8\"",
+    "style": "clear",
+    "size": 2.2
    }
   ],
   "texts": [
@@ -3841,15 +3850,15 @@
     "anchor": "end"
    },
    {
-    "t": "4'-1½\" table to coffee table",
+    "t": "3'-6½\" table to coffee table",
     "at": [
-     281.73,
-     234.667
+     278.884,
+     238.639
     ],
     "size": 2.7,
     "weight": "bold",
     "color": "#3c7d77",
-    "rot": -10.886
+    "rot": -7.125
    },
    {
     "t": "E1 10\" × 10\" · sill 7'-4\"",
@@ -3893,12 +3902,12 @@
    {
     "pts": [
      [
-      257.46,
-      241.835
+      257.768,
+      243.779
      ],
      [
-      306,
-      232.5
+      300.0,
+      238.5
      ]
     ],
     "style": "clear"
@@ -3952,7 +3961,7 @@
    ],
    [
     "Living",
-    "10'-0\" × 14'-0\" (SE) · L sofa 11'-9\" × 7'-0\", 7-8 seats · TV unit 4'-6\", 1'-6\" clear of the main door"
+    "10'-0\" × 14'-0\" (SE) · L sofa 11'-9\" × 7'-0\", 7-8 seats · coffee table 2'-0\" from the sofa · TV unit 4'-6\", 1'-6\" clear of the main door"
    ],
    [
     "Dining",
@@ -3984,7 +3993,7 @@
    ],
    [
     "Common bath",
-    "4'-6\" × 7'-9\" off the lobby (D4)"
+    "4'-6\" × 7'-9\" off the lobby (D4) · WC 8\" clear of the basin"
    ],
    [
     "Lobby",
@@ -4018,7 +4027,7 @@
   ],
   "assumptions": [
    "Extended option: the house is 2'-0\" deeper (27'-10½\"). The kitchen and the dining + living room take it; bedrooms, baths and lobby are unchanged. Wall A with all on it, the dining table and the stair block sit 2'-0\" further south.",
-   "Attached bath: WC on P4 beside the shower, basin on P8. Common bath 7'-9\" (P3 3\" into the lobby, which is 3'-10½\"); bedroom doors D1, D2 unchanged, 3'-6\" wide.",
+   "Attached bath: WC on P4 beside the shower, basin on P8. Common bath 7'-9\" (P3 3\" into the lobby, which is 3'-10½\"), WC 8\" clear of the basin; bedroom doors D1, D2 unchanged, 3'-6\" wide.",
    "Ceiling 11'-0\" clear (given); 5\" slab assumed, so floor to floor 11'-5\".",
    "Doors 7'-0\" high. Window heads 7'-0\"; sills 3'-0\", kitchen 3'-6\" (above the counter).",
    "Exhausts E2 (2'-0\" wide) and E3 (1'-6\"): 1'-6\" high at a 5'-6\" sill. E1 10\" × 10\" at a 7'-4\" sill, top 8'-2\", about 4\" under the mid landing outside.",

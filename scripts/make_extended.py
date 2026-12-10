@@ -16,9 +16,10 @@ Stretch rules (plan y grows south, inches):
   and the SW shed / back terrace, which run from the house corner to the stair block.
 Changes made only in this option, on both floors unless noted:
 - dining table round ø5'-0", 6 seats (table only in 3D), 5'-0" to the MB-S / B2-S line, 3'-6" to KT-E, 4'-0" to DL-S;
-  TV unit 1'-0" toward Wall D, clear of the main door;
+  TV unit 1'-0" toward Wall D, clear of the main door; coffee table 2'-0" from both sofa arms;
 - attached bath: WC and basin swap places (WC on P4, basin on P8);
 - common bath 7'-9" long (was 7'-6"): P3 moves 3" into the lobby, the bedroom doors stay 3'-6" wide where they are;
+  its WC moves 8" toward Wall C, clear of the basin;
 - ground floor only: exhaust E1 10" × 10" as high as it goes (marked in 3D); store door D6 2'-0" toward NW.
 """
 import copy, json, math, os, re, sys
@@ -203,6 +204,29 @@ def room_area(x1, y1, x2, y2):
     return (x2 - x1) * (y2 - y1) / 144
 
 
+# ------------------------------------------------------------------ coffee table 2'-0" from the sofa (both arms)
+def coffee_gap(L):
+    """Coffee table moved 6" away from each sofa arm, so it is 2'-0" from both (was 1'-6"); the dims round it follow."""
+    F = {f["id"]: f for f in L["furniture"]}
+    ct = F["coffee_table"]["parts"][0]["rect"]
+    sofa = F["l_sofa"]["parts"][0]["pts"]          # seat front of the P7 arm (y), of the Wall B arm (x)
+    front_y = max(y for x, y in sofa if x < 372); front_x = 372.0
+    dy = front_y + 24 - ct[1]; dx = (front_x - 24) - ct[2]
+    F["coffee_table"]["parts"][0]["rect"] = [ct[0] + dx, ct[1] + dy, ct[2] + dx, ct[3] + dy]
+    for t in F["coffee_table"]["labels"]:
+        t["at"] = [t["at"][0] + dx, t["at"][1] + dy]
+    c = F["coffee_table"]["parts"][0]["rect"]
+    tv_top = F["tv_living"]["parts"][0]["rect"][1]
+    for d in L["annotations"]["dims"]:
+        if d["o"] == "v" and d["a"] == front_y and abs(d["b"] - ct[1]) < 0.01:          # sofa to coffee table
+            d["b"] = c[1]; d["label"] = fi(d["b"] - d["a"])
+        elif d["o"] == "h" and abs(d["a"] - ct[2]) < 0.01 and d["b"] == front_x:       # coffee table to the Wall B arm
+            d["a"] = c[2]; d["label"] = fi(d["b"] - d["a"])
+        elif d["label"].endswith("table to TV"):                                      # coffee table to TV
+            d["a"] = c[3]; d["b"] = tv_top; d["label"] = f"{fi(d['b'] - d['a'])} table to TV"
+    return c
+
+
 # ------------------------------------------------------------------ dining table: a 6-seater, round ø5'-0"
 WALL_A_IN = yH(301.5)                              # inner face of Wall A
 KTE_X = 156.0                                      # dining face of P6 (KT-E)
@@ -247,7 +271,8 @@ def six_seater(L):
             t["t"] = f"{fi(dist - tr)} pooja to table"
             t["at"] = [round((px_ + qx) / 2 - 2.5, 3), round((py_ + qy) / 2, 3)]
             t["rot"] = round(math.degrees(math.atan2(qy - py_, qx - px_)), 3)
-    cx_, cy_ = 306, 232.5                          # table to coffee table: to its nearest corner, as a diagonal
+    ct = [f for f in L["furniture"] if f["id"] == "coffee_table"][0]["parts"][0]["rect"]
+    cx_, cy_ = ct[0], ct[3]                        # table to coffee table: to its nearest corner, as a diagonal
     vx, vy = cx_ - tcx, cy_ - tcy; dist = math.hypot(vx, vy)
     qx, qy = tcx + tr * vx / dist, tcy + tr * vy / dist
     A["lines"].append({"pts": [[round(qx, 3), round(qy, 3)], [cx_, cy_]], "style": "clear"})
@@ -279,6 +304,14 @@ def bath_changes(L, pre):
     wc, bs = F["ab_wc"], F["ab_basin"]
     wc["parts"][0]["rect"] = [44, 157.5, 62, 184.5]; wc["labels"][0]["at"] = [53, 171]
     bs["parts"][0]["rect"] = [26, 200, 44, 217.5]; bs["labels"][0]["at"] = [35, 209]
+    # common bath: the WC moves 8" toward Wall C, leaving 8" between it and the basin (WC centre 1'-3" from the basin)
+    cwc, cbs = F["cb_wc"], F["cb_basin"]
+    GAP = 8.0
+    r = cwc["parts"][0]["rect"]; shift = r[3] + GAP - cbs["parts"][0]["rect"][1]
+    cwc["parts"][0]["rect"] = [r[0], r[1] - shift, r[2], r[3] - shift]
+    cwc["labels"][0]["at"][1] -= shift
+    L["annotations"]["dims"].append({"o": "v", "a": cwc["parts"][0]["rect"][3], "b": cbs["parts"][0]["rect"][1], "at": 195,
+                                     "label": fi(GAP), "style": "clear", "size": 2.2})
     D = 3.0
     W = {w["id"]: w for w in L["walls"]}
     r = W["P3"]["rect"]; W["P3"]["rect"] = [r[0], r[1] + D, r[2], r[3] + D]
@@ -322,7 +355,7 @@ EXT_NOTE = (f"Extended option: the house is 2'-0\" deeper ({fi(depth)}). The kit
             "bedrooms, baths and lobby are unchanged. Wall A with all on it, the dining table and the stair block sit "
             "2'-0\" further south.")
 BATH_NOTE = ("Attached bath: WC on P4 beside the shower, basin on P8. Common bath 7'-9\" (P3 3\" into the lobby, which is "
-             "3'-10½\"); bedroom doors D1, D2 unchanged, 3'-6\" wide.")
+             "3'-10½\"), WC 8\" clear of the basin; bedroom doors D1, D2 unchanged, 3'-6\" wide.")
 
 # ================================================================== ground floor
 G = copy.deepcopy(load(os.path.join(ROOT, "regular", "layout.json")))
@@ -333,6 +366,7 @@ OP = {o["id"]: o for o in G["openings"]}
 e1 = OP["E1"]; mid = (e1["span"][0] + e1["span"][1]) / 2
 e1.update(span=[mid - 5, mid + 5], sill=88, height=10,
           position="10\" × 10\" as high as it goes: top 8'-2\", about 4\" under the mid landing outside (soffit 8'-6¼\")")
+coffee_gap(G)
 gap_n = six_seater(G)
 tv_gap = tv_shift(G)
 bath_changes(G, "")
@@ -371,6 +405,7 @@ summary_sub(G, [
     ("Built-up", "house 899 + stair block 166 = 1065 sq ft", f"house {house:.0f} + stair block 166 = {house + 166:.0f} sq ft"),
     ("Living", "10'-0\" × 12'-0\"", "10'-0\" × 14'-0\""),
     ("Living", "TV unit 4'-6\"", f"TV unit 4'-6\", {fi(tv_gap)} clear of the main door"),
+    ("Living", "7-8 seats", "7-8 seats · coffee table 2'-0\" from the sofa"),
     ("Dining", "11'-0\" × 12'-0\"", "11'-0\" × 14'-0\""),
     ("Dining", "round table ø4'-0\", 4 seats", "round table ø5'-0\", 6 seats"),
     ("Dining", "3'-6\" to DL-S (Wall A) and KT-E (P6)", f"{fi(WALL_A_IN - 217.5 - 60)} to DL-S (Wall A), 3'-6\" to KT-E (P6)"),
@@ -382,6 +417,7 @@ summary_sub(G, [
     ("Attached bath", "basin, WC, shower", "WC on P4, basin on P8, shower"),
     ("Attached bath", "exhaust E1 into the space under the stair", "exhaust E1 10\" × 10\" at a 7'-4\" sill, under the mid landing"),
     ("Common bath", "4'-6\" × 7'-6\"", "4'-6\" × 7'-9\""),
+    ("Common bath", "off the lobby (D4)", "off the lobby (D4) · WC 8\" clear of the basin"),
     ("Lobby", "4'-6\" × 4'-1½\"", "4'-6\" × 3'-10½\""),
     ("1st floor", "(see 2bhk_plan_layout_floor1.svg)", "(see 2bhk_extended_floor1.svg)"),
 ])
@@ -394,6 +430,7 @@ asm[:0] = [EXT_NOTE, BATH_NOTE]
 # ================================================================== 1st floor (stacked on the extended ground floor)
 F1 = copy.deepcopy(load(os.path.join(ROOT, "regular", "layout_floor1.json")))
 stretch(F1)
+coffee_gap(F1)
 gap1 = six_seater(F1)
 tv1 = tv_shift(F1)
 bath_changes(F1, "1")
