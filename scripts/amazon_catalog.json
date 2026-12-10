@@ -13,42 +13,55 @@
       "type": "bed",
       "color": "#7a4f2e"
     },
-    "sofa_l": {
-      "short": "Wooden Street Sible L sofa",
-      "name": "Wooden Street Sible L-Shape 6 Seater Right Aligned Fabric Sofa, Fresh Mint (104 L x 32 W x 32 H in; lounger 74 in long; seat 16 in high)",
-      "url": "https://www.amazon.in/Wooden-Street-Sectional-Cushions-Warranty/dp/B0DXLH3TR9",
+    "sofa_u": {
+      "short": "Caradel Dorian U sofa, 8 seater",
+      "name": "Caradel Dorian 8 Seater U-Shaped Sectional Sofa, Premium (122 in along the back, 76 in arms)",
+      "url": "https://www.amazon.in/Caradel-Dorian-Seater-Sectional-Premium/dp/B0HK4VZWQM",
       "in": {
-        "L": 104,
-        "C": 74,
+        "L": 122,
+        "C": 76,
+        "H": 33,
         "D": 32,
-        "H": 32,
-        "seat": 16
+        "seat": 17
       },
-      "type": "sofa_l",
-      "color": "#a9c7b4"
+      "note": "Listing size as given: 76 x 122 x 66 in. Read as 122 in back and 76 in arms; the 66 cannot be a height in inches, so the height (33 in), seat depth (32 in) and seat height (17 in) are assumed. Colour assumed beige.",
+      "type": "sofa_u",
+      "color": "#cbbfae"
     },
-    "coffee_table": {
-      "short": "ABOUT SPACE coffee table",
-      "name": "ABOUT SPACE Wooden Coffee Table, brown (L 100 x B 55 x H 45 cm)",
-      "url": "https://www.amazon.in/ABOUT-SPACE-Wooden-Coffee-Table/dp/B0B58LPNZ8",
+    "coffee_nest": {
+      "short": "Artlivo sheesham nesting tables",
+      "name": "Artlivo Solid Sheesham Wood Round Coffee Table, Set of 2 (27/22 inch dia): 69 x 69 x 46 cm and 56 x 56 x 42 cm",
+      "url": "https://www.amazon.in/Artlivo-Sheesham-Nesting-Balcony-Bedside/dp/B0BC1WKK8G",
       "cm": {
-        "W": 100,
-        "D": 55,
-        "H": 45
+        "Dia": 69,
+        "H": 46
       },
-      "type": "coffee",
-      "color": "#6e4a2e"
+      "set": [
+        {
+          "Dia": 69,
+          "H": 46
+        },
+        {
+          "Dia": 56,
+          "H": 42
+        }
+      ],
+      "note": "Legs drawn as a simple three-leg base (the listing's photos could not be read).",
+      "type": "round_coffee",
+      "color": "#8e5c36"
     },
     "round_table_6": {
-      "short": "Round 6-seater table, ø152 cm",
-      "name": "Round 6 Seater Dining Table, mango wood (152 x 152 x 76 cm)",
-      "url": "https://www.amazon.in/Round-6-Seater-Dining-Table/dp/B0BZ4RD4CV",
-      "cm": {
-        "Dia": 152,
-        "H": 76
+      "short": "SONA Cero sheesham table, 6 seater",
+      "name": "SONA ART & CRAFTS Cero Solid Sheesham Wood Round Dining Table, 6 Seater (set with 6 chairs), Natural Finish (58 x 58 x 32 in)",
+      "url": "https://www.amazon.in/SONA-ART-CRAFTS-Furniture-Yourself/dp/B0F94TQJ8Q",
+      "in": {
+        "Dia": 58,
+        "H": 32
       },
       "type": "round_table",
-      "color": "#a0714a"
+      "color": "#8e5c36",
+      "note": "A nesting set: 6 curved-back chairs with white cushions tuck fully under the top, between 6 square legs (as in the listing photo).",
+      "nested_chairs": 6
     },
     "round_table_4": {
       "short": "THE KASHTH round table, ø120 cm",
@@ -186,8 +199,8 @@
   "pieces": {
     "bed_master": "king_bed",
     "bed_2": "king_bed",
-    "l_sofa": "sofa_l",
-    "coffee_table": "coffee_table",
+    "l_sofa": "sofa_u",
+    "coffee_table": "coffee_nest",
     "dining_table": [
       "round_table_6",
       "round_table_4"

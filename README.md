@@ -57,7 +57,7 @@ If you only want the files without Git, use **Code → Download ZIP** on the Git
   - **Camera:** a 3D angle, or straight from the top, the south or the west.
   - **Look:** *Realistic* has a sky, plastered walls, tiled and wooden floors, window and door frames, a lawn and trees. *Plan drawing* has flat colours with outlines and the plan drawn on the ground floor.
   - **Show:** furniture, room labels (with height marks), wall names, and product links (tags over each product, plus a list at the bottom right).
-  - **Furniture:** the beds, L sofa, coffee table, dining table, TV unit, 65" TV (wall-mounted), fridge, washing machine, WCs, basins, and (extended) the hob, chimney, sink and mandir are real amazon.in products, at the sizes their listings give. Wardrobes, kitchen base units and wall cabinets are made to measure, so they are drawn at the plan's size, not as products. The plans still show the planned sizes; bedroom TV units are simple shapes.
+  - **Furniture:** the beds, U-shaped 8-seater sofa, round nesting centre tables, dining table (a nesting set, its 6 chairs tucked under the top), TV unit, 65" TV (wall-mounted), fridge, washing machine, WCs, basins, and (extended) the hob, chimney, sink and mandir are real amazon.in products, at the sizes their listings give. Wardrobes, kitchen base units and wall cabinets are made to measure, so they are drawn at the plan's size, not as products. The plans still show the planned sizes; bedroom TV units are simple shapes.
   - URL options work too, for example `house3d.html?view=west&cut=221&look=plan&off=tRooms`, or `&cam=215,300,64,372,190,34` for an eye-level view (camera x, y, height, then the point it looks at, in plan inches).
 
 ## Change the layout

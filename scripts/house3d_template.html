@@ -705,6 +705,17 @@ const FROND = (() => {                             // an areca frond: broad leaf
   }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 })();
+const FIG = (() => {                               // a fiddle leaf: broad top, narrow waist, pale veins, on transparent
+  const c = document.createElement('canvas'); c.width = 128; c.height = 192; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 128, 0); g.addColorStop(0, '#3f6e30'); g.addColorStop(0.5, '#5b8f3e'); g.addColorStop(1, '#3f6e30');
+  x.fillStyle = g; x.beginPath(); x.moveTo(64, 190);
+  x.bezierCurveTo(34, 176, 24, 146, 38, 122); x.bezierCurveTo(14, 96, 6, 44, 40, 16); x.bezierCurveTo(56, 4, 72, 4, 88, 16);
+  x.bezierCurveTo(122, 44, 114, 96, 90, 122); x.bezierCurveTo(104, 146, 94, 176, 64, 190); x.fill();
+  x.strokeStyle = 'rgba(205,230,170,0.6)'; x.lineWidth = 2.2; x.beginPath(); x.moveTo(64, 188); x.lineTo(64, 14); x.stroke();
+  x.lineWidth = 1.2;
+  for (let y = 40; y < 175; y += 17) for (const s of [-1, 1]) { x.beginPath(); x.moveTo(64, y + 10); x.quadraticCurveTo(64 + s * 22, y + 2, 64 + s * 40, y - 6); x.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
 const CANE = (() => {                              // woven cane with open holes, for the pendant
   const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
   x.strokeStyle = '#c9a46a'; x.lineWidth = 5;
@@ -738,7 +749,9 @@ function buildProduct(m, g) {
   }
   const lb = (u1, u2, v1, v2, z1, z2, material) => lr(u1, u2, v1, v2, z1, z2, material, 0.01);
   const lc = (u, v, z, rTop, rBot, h, material, axis = 'z', seg = 32, open = false) => {   // cylinder: upright, 'v' out of the wall, 'u' along it
-    const c = new THREE.Mesh(new THREE.CylinderGeometry(rTop * IN, rBot * IN, h * IN, seg, 1, open), material);
+    const geo = new THREE.CylinderGeometry(rTop * IN, rBot * IN, h * IN, seg, 1, open);
+    if (material.map && material.map.userData && material.map.userData.ft) planarUV(geo, material.map.userData.ft, v3(...lpt(u, v), z));
+    const c = new THREE.Mesh(geo, material);
     if (axis === 'v') { if (ns) c.rotation.x = Math.PI / 2; else c.rotation.z = Math.PI / 2; }
     if (axis === 'u') { if (ns) c.rotation.z = Math.PI / 2; else c.rotation.x = Math.PI / 2; }
     const [x, y] = lpt(u, v); return add(c, x, y, z);
@@ -783,27 +796,84 @@ function buildProduct(m, g) {
     for (const [a, b] of [[4, W / 2 - 2], [W / 2 + 2, W - 4]]) lr(a, b, hbD + 2, hbD + 16, matTop, matTop + 5, M3.fabric('#ffffff'), 2.2);
     lr(W / 2 - 17, W / 2 - 1, hbD + 13, hbD + 19, matTop, matTop + 9, M3.fabric('#d4a23c'), 2.6);   // accent cushions
     lr(W / 2 + 1, W / 2 + 17, hbD + 13, hbD + 19, matTop, matTop + 9, M3.fabric('#8fa58e'), 2.6);
-  } else if (t === 'sofa_l') {                                          // one sectional: long side, lounger at one end, arm at the other
-    const cloth = M3.fabric(m.color), D = m.depth || 32, seat = m.seat || 16, wood = M3.wood('#3e2a1a'), arm = 5.5;
-    const longEnd = W - D;                                              // the lounger takes u = W - D .. W, v = 0 .. Dp
+  } else if (t === 'sofa_l') {                                          // one sectional: long side, chaise at one end, arm at the other
+    const cloth = M3.fabric(m.color), D = m.depth || 32, seat = m.seat || 16, wood = M3.wood('#3e2a1a');
+    const bed = !!m.sofabed, arm = bed ? 7 : 5.5, longEnd = W - D;     // the chaise takes u = W - D .. W, v = 0 .. Dp
+    const seam = M3.fabric(m.color === '#9c9a96' ? '#8a8884' : m.color);
     lr(0, W, 0, D, 4, seat - 6, cloth, 1.2);
     lr(longEnd, W, D - 1, Dp, 4, seat - 6, cloth, 1.2);
     for (const [u, v] of [[2.5, 2.5], [2.5, D - 2.5], [longEnd - 2, D - 2.5], [W - 2.5, 2.5], [W - 2.5, Dp - 2.5], [longEnd + 2.5, Dp - 2.5]])
       lc(u, v, 2, 0.9, 0.7, 4, wood, 'z', 12);
     lr(0, W, 0, 7, seat - 6, H, cloth, 2);                              // back along the wall
-    lr(0, arm, 0, D, seat - 6, seat + 8, cloth, 2.2);                   // the one arm
+    lr(0, arm, 0, D, 4, seat + 8, cloth, bed ? 1.6 : 2.2);              // the one arm
+    if (bed) {                                                          // the pull-out bed's front rail under the seats,
+      lr(arm + 0.5, longEnd - 0.5, D - 0.6, D + 0.2, 4.6, seat - 6.4, seam, 0.6);   // and the lift-up lid of the storage chaise
+      lb(longEnd + 0.4, W - 0.4, Dp - 0.25, Dp + 0.02, seat - 7.2, seat - 6.8, M3.matte('#5d5b58'));
+      lr(W / 2 + longEnd / 2 - 3, W / 2 + longEnd / 2 + 3, Dp - 0.1, Dp + 0.5, seat - 9.5, seat - 8.5, M3.matte('#4a4845'), 0.3);
+    }
     const n = 3, cw = (longEnd - arm) / n;
     for (let i = 0; i < n; i++) {
       const a = arm + i * cw + 0.3, b = arm + (i + 1) * cw - 0.3;
-      lr(a, b, 6.5, D - 0.3, seat - 6, seat + 1, cloth, 2.4);           // seat cushions
-      lr(a, b, 6.5, 12.5, seat + 1, H - 0.5, cloth, 2.8);               // back cushions
+      lr(a, b, 6.5, D - 0.3, seat - 6, seat + 1, cloth, 2.4);
+      lr(a, b, 6.5, 12.5, seat + 1, H - 0.5, cloth, 2.8);
     }
-    lr(longEnd + 0.3, W - 0.3, 6.5, Dp - 0.3, seat - 6, seat + 1, cloth, 2.6);   // the lounger's long cushion
+    lr(longEnd + 0.3, W - 0.3, 6.5, Dp - 0.3, seat - 6, seat + 1, cloth, 2.6);
     lr(longEnd + 0.3, W - 0.3, 6.5, 12.5, seat + 1, H - 0.5, cloth, 2.8);
     const cush = (u1, u2, v1, v2, col) => lr(u1, u2, v1, v2, seat + 1, seat + 15, M3.fabric(col), 3);
     cush(arm + 1, arm + 16, 11, 15, '#b8663f'); cush(arm + 17, arm + 31, 11.5, 15.5, '#efe6d6');
-    cush(longEnd - 15, longEnd - 1, 11.5, 15.5, '#d4a23c'); cush(longEnd + 2, longEnd + 17, 11.5, 15.5, '#b8663f');
-    lr(longEnd + 1, W - 1, Dp - 22, Dp - 10, seat + 1, seat + 2.6, M3.fabric('#efe6d6'), 0.8);   // folded throw on the lounger
+    cush(longEnd - 15, longEnd - 1, 11.5, 15.5, '#d4a23c'); cush(longEnd + 2, longEnd + 17, 11.5, 15.5, '#8fa58e');
+    lr(longEnd + 1, W - 1, Dp - 16, Dp - 5, seat + 1, seat + 2.6, M3.fabric('#efe6d6'), 0.8);   // folded throw on the chaise
+  } else if (t === 'sofa_u') {                                          // U sectional: back run on the wall, an arm forward at each end
+    const cloth = M3.fabric(m.color), D = m.depth || 32, seat = m.seat || 17, plinth = M3.matte('#2b2724'), bk = 7;
+    lr(0, W, 0, D, 3, seat - 6, cloth, 1.2);                            // bases: back run, then the two arms
+    lr(0, D, D - 1, Dp, 3, seat - 6, cloth, 1.2); lr(W - D, W, D - 1, Dp, 3, seat - 6, cloth, 1.2);
+    lb(1.5, W - 1.5, 1.5, D - 1.5, 0, 3, plinth); lb(1.5, D - 1.5, D, Dp - 1.5, 0, 3, plinth); lb(W - D + 1.5, W - 1.5, D, Dp - 1.5, 0, 3, plinth);
+    lr(0, W, 0, bk, seat - 6, H, cloth, 2.2);                           // backs: along the wall and on the outer side of each arm
+    lr(0, bk, 0, Dp - 6, seat - 6, H, cloth, 2.2); lr(W - bk, W, 0, Dp - 6, seat - 6, H, cloth, 2.2);
+    lr(0, D, Dp - 6, Dp, 3, seat + 7, cloth, 2.4); lr(W - D, W, Dp - 6, Dp, 3, seat + 7, cloth, 2.4);   // arms at the open ends
+    const sc = (u1, u2, v1, v2) => lr(u1 + 0.25, u2 - 0.25, v1 + 0.25, v2 - 0.25, seat - 6, seat + 1, cloth, 2.4);
+    const bc = (u1, u2, v1, v2) => lr(u1 + 0.25, u2 - 0.25, v1 + 0.25, v2 - 0.25, seat + 1, H - 0.5, cloth, 2.8);
+    sc(bk, D, bk, D); sc(W - D, W - bk, bk, D);                         // corner seats
+    const mid = (W - 2 * D) / 2; for (const u0 of [D, D + mid]) { sc(u0, u0 + mid, bk, D); bc(u0, u0 + mid, bk, bk + 6); }
+    bc(bk, D, bk, bk + 6); bc(W - D, W - bk, bk, bk + 6);
+    const al = (Dp - 6 - D) / 2;                                        // two seats on each arm
+    for (const v0 of [D, D + al]) { sc(bk, D, v0, v0 + al); sc(W - D, W - bk, v0, v0 + al); bc(bk, bk + 6, v0, v0 + al); bc(W - bk - 6, W - bk, v0, v0 + al); }
+    const cush = (u1, u2, v1, v2, col) => lr(u1, u2, v1, v2, seat + 1, seat + 14, M3.fabric(col), 3);
+    cush(bk + 3, bk + 17, 11.5, 15.5, '#b8663f'); cush(W - bk - 17, W - bk - 3, 11.5, 15.5, '#b8663f');
+    cush(W / 2 - 15, W / 2 - 1, 11.5, 15.5, '#d4a23c'); cush(W / 2 + 1, W / 2 + 15, 11.5, 15.5, '#8fa58e');
+    cush(11.5, 15.5, Dp - 24, Dp - 10, '#efe6d6'); cush(W - 15.5, W - 11.5, Dp - 24, Dp - 10, '#efe6d6');
+  } else if (t === 'round_table' && m.nested) {                         // nesting set: chairs tucked under the top, between square legs
+    const wood = M3.wood(m.color), cushion = M3.fabric('#f1ede6'), R = W / 2, n = m.nested;
+    const [cx, cy] = lpt(R, R), step = 2 * Math.PI / n;
+    const sector = (r1, r2, a0, a1, z1, z2, material, bevel = 0) => {   // a ring sector, extruded upward (inches)
+      const sh = new THREE.Shape(); sh.absarc(0, 0, r2 * IN, a0, a1, false); sh.absarc(0, 0, r1 * IN, a1, a0, true);
+      const geo = new THREE.ExtrudeGeometry(sh, { depth: (z2 - z1 - 2 * bevel) * IN, curveSegments: 20, bevelEnabled: bevel > 0,
+        bevelThickness: bevel * IN, bevelSize: bevel * IN, bevelSegments: 3 });
+      geo.rotateX(-Math.PI / 2); geo.translate(0, bevel * IN, 0);
+      const pos = v3(cx, cy, z1); if (material.map && material.map.userData.ft) planarUV(geo, material.map.userData.ft, pos);
+      return add(new THREE.Mesh(geo, material), cx, cy, z1);
+    };
+    const at = (r, a) => [cx + r * Math.cos(a), cy - r * Math.sin(a)];  // shape angles turn the other way in plan
+    const post = (r, a, s, z1, z2) => { const [x, y] = at(r, a); lr(x - s / 2 - x1, x + s / 2 - x1, y - s / 2 - y1, y + s / 2 - y1, z1, z2, wood, 0.15); };
+    lc(R, R, H - 1, R, R, 2, wood, 'z', 72);                            // the top, 2" thick
+    lc(R, R, H - 2.5, R - 1.5, R - 1.5, 1, M3.wood('#7d5534'), 'z', 72);   // shadow line under it
+    for (let k = 0; k < n; k++) post(R - 2.6, k * step, 3, 0, H - 2);  // square legs between the chairs
+    for (let k = 0; k < n; k++) {
+      const a = k * step + step / 2, half = step * 0.34;
+      sector(11, R - 3.2, a - half, a + half, 15, 16.6, wood);          // seat frame
+      sector(11.4, R - 3.8, a - half * 0.95, a + half * 0.95, 16.6, 19.4, cushion, 0.6);   // white cushion
+      sector(R - 4.6, R - 3, a - half, a + half, 22.5, 27, wood);       // curved back rail
+      sector(R - 4.6, R - 3, a - half, a + half, 6, 7.4, wood);         // low stretcher
+      for (const s of [-1, 1]) { post(R - 3.8, a + s * half * 0.9, 1.6, 0, 27); post(12.2, a + s * half * 0.75, 1.5, 0, 15.2); }
+    }
+  } else if (t === 'round_coffee') {                                    // round sheesham table on three tapered legs, the gap at the front
+    const wood = M3.wood(m.color), r = W / 2;
+    lc(r, r, H - 0.6, r, r - 0.2, 1.2, wood, 'z', 64);
+    lc(r, r, H - 1.7, r - 1.4, r - 1.4, 1, M3.wood('#6e4528'), 'z', 64);
+    for (const a of [Math.PI / 6, 5 * Math.PI / 6, 3 * Math.PI / 2]) {
+      const u = r + Math.cos(a) * (r - 2.2), v = r + Math.sin(a) * (r - 2.2);
+      lc(u, v, (H - 1.2) / 2, 0.8, 0.45, H - 1.2, wood, 'z', 14);
+    }
   } else if (t === 'coffee') {
     const wood = M3.wood(m.color);
     lr(0, W, 0, Dp, H - 1.2, H, wood, 0.5);
@@ -1011,15 +1081,28 @@ function buildProduct(m, g) {
         const bl = part(G, new THREE.ConeGeometry(1.3 * IN, h * IN, 4), M3.leaf(i % 3 ? '#2f5a35' : '#4a6e3a'), Math.cos(a) * d, h / 2, Math.sin(a) * d, (r1() - 0.5) * 0.25, a, (r1() - 0.5) * 0.25);
         bl.scale.z = 0.25;
       }
-    } else {                                                            // rubber plant / fiddle-leaf fig: trunk and broad leaves
-      const big = m.kind === 'fiddle', leafGeo = new THREE.SphereGeometry(1, 12, 8);
-      part(G, new THREE.CylinderGeometry(0.35 * IN, 0.5 * IN, top * 0.85 * IN, 8), M3.matte('#5b4632'), 0, top * 0.42, 0);
-      for (let i = 0; i < 26; i++) {
-        const y = top * (0.3 + 0.68 * i / 26), a = i * 2.2, d = 2 + r1() * 5;
-        const lf = part(G, leafGeo, M3.leaf(big ? (i % 2 ? '#4e8a3e' : '#5f9a4a') : (i % 2 ? '#3d6e3f' : '#4a7d46')),
-          Math.cos(a) * d, y, Math.sin(a) * d, -0.6 + r1() * 0.3, -a + Math.PI / 2, 0.2);
-        lf.scale.set((big ? 3.6 : 2.4) * IN, 0.15 * IN, (big ? 5 : 4.2) * IN);
-      }
+    } else {                                                            // fiddle-leaf fig (3 stems) or rubber plant (1): leaves up the stems
+      const big = m.kind === 'fiddle', lw = big ? 7 : 4.2, lh = big ? 10 : 8;
+      const leafM = M3.tex('fig' + m.kind, FIG, { alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.45,
+        color: big ? '#ffffff' : '#9fb59a', emissive: '#1f3517', emissiveIntensity: 0.9 });
+      const geo = new THREE.PlaneGeometry(lw * IN, lh * IN, 4, 4); geo.translate(0, lh * IN / 2, 0);
+      const p = geo.attributes.position;                                // cupped across, curled a little along
+      for (let k = 0; k < p.count; k++) { const xn = p.getX(k) / (lw * IN / 2), yy = p.getY(k) / (lh * IN); p.setZ(k, (-0.18 * lw * xn * xn + 0.15 * lh * yy * yy) * IN); }
+      geo.computeVertexNormals();
+      const stems = big ? [[0, 0, 1], [2.2, 0.15, 0.86], [-2, -0.2, 0.74]] : [[0, 0, 1], [1.6, -0.2, 0.75]];
+      stems.forEach(([dx, lean, f], si) => {
+        const sh = top * f, S = new THREE.Group(); S.position.set(dx * IN, 0, 0); S.rotation.z = lean; G.add(S);
+        part(S, new THREE.CylinderGeometry(0.32 * IN, 0.5 * IN, sh * IN, 8), M3.matte('#6b5438'), 0, sh / 2, 0);
+        const n = Math.round(sh / (big ? 4 : 3.2));
+        for (let i = 0; i < n; i++) {
+          const y = sh * (0.32 + 0.68 * (i + 1) / n), az = i * 2.4 + si * 1.3, tilt = 0.55 + 0.6 * (1 - (i + 1) / n);
+          const A = new THREE.Group(); A.position.y = y * IN; A.rotation.y = az; S.add(A);
+          const B = new THREE.Group(); B.rotation.x = tilt; A.add(B);
+          part(B, new THREE.CylinderGeometry(0.1 * IN, 0.12 * IN, 1.6 * IN, 5), M3.leaf('#5b7a3a'), 0, 0.8, 0);
+          const sc = 0.75 + 0.35 * r1(); const lf = part(B, geo, leafM, 0, 1.4, 0); lf.scale.setScalar(sc);
+        }
+        part(S, geo, leafM, 0, sh - 0.5, 0).scale.setScalar(0.7);       // the new leaf at the top
+      });
     }
   } else if (t === 'd_rug') {
     const sc = 512 / Math.max(W, Dp);
@@ -1146,7 +1229,7 @@ for (const F of floors) {
   const repl = new Set(PM.replace), hide = new Set((PM.hide || []).map(([id, i]) => id + '#' + i));   // parts drawn by a model instead
   for (const m of PM.models) {
     buildProduct(m, g.furn);
-    if (!m.url) continue;                            // made-to-measure and styling items have no product to link
+    if (!m.url || m.nolink) continue;                // made-to-measure and styling items have no product to link
     const [x1, y1, x2, y2] = m.rect;                 // a clickable tag over the product, linking to its listing
     const a = document.createElement('a'); a.className = 'plbl'; a.href = m.url; a.target = '_blank'; a.rel = 'noopener';
     a.textContent = m.short; a.title = m.name;

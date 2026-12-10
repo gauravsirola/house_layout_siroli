@@ -3,8 +3,8 @@
 For each furniture piece of a layout that has a product, work out the product's own footprint:
 - its back goes against the wall the plan piece stands against (the side of the plan footprint touching a wall);
 - along that wall it keeps to a corner if the plan piece sits in one, else it is centred on the plan piece;
-- the L sofa (one sectional) sits in the corner of the plan sofa, its lounger along the other wall; the coffee table
-  keeps the plan's gaps to the sofa fronts;
+- the sofa (an L or U sectional) sits in the corner of the plan sofa, its back on the plan's long arm; the coffee table
+  keeps the plan's gaps to the sofa fronts (in a U: centred, 2'-0" from the back seats);
 - a round table keeps the plan table's centre (the product nearest the plan's diameter is used);
 - the TV is wall-mounted over its unit.
 Wardrobes and kitchen units are made to measure, so they are drawn at the plan's size (not products).
@@ -76,16 +76,17 @@ def custom(kind, name, rect, back, h, color, piece, **extra):
 def furnish(L, ground=True):
     F = {f["id"]: f for f in L["furniture"]}
     models, replace, hide = [], [], []
-    sofa_front = None
+    sofa_front, sofa_u = None, None
     # L sofa: one sectional in the corner of the plan sofa, the long side on the plan's long arm, the lounger on the short
     if "l_sofa" in F and "l_sofa" in CAT["pieces"]:
         pts = next(p["pts"] for p in F["l_sofa"]["parts"] if p.get("shape") == "poly")
         cx, cy = max(x for x, _ in pts), min(y for _, y in pts)
         pid = CAT["pieces"]["l_sofa"]
-        d = P[pid]["in"]
+        d = P[pid].get("in") or {k: v / 2.54 for k, v in {**P[pid]["cm"], **P[pid].get("assumed_cm", {})}.items()}
         models.append(model(pid, [cx - d["L"], cy, cx, cy + d["C"]], "N", d["H"], piece="l_sofa", chaise="E",
-                            depth=d["D"], seat=d["seat"]))
+                            depth=round(d["D"], 2), seat=round(d["seat"], 2), sofabed=P[pid].get("sofabed", False)))
         sofa_front = (cy + d["D"], cx - d["D"])        # front line of the long side (y), of the lounger (x)
+        sofa_u = (cx - d["L"] / 2) if P[pid]["type"] == "sofa_u" else None   # a U: the coffee table goes in its middle
         minx, maxy = min(x for x, _ in pts), max(y for _, y in pts)
         plan_front_y = max(y for x, y in pts if x == minx)            # seat front of the plan's north arm
         plan_front_x = min(x for x, y in pts if y == maxy)            # seat front of the plan's east arm
@@ -102,11 +103,25 @@ def furnish(L, ground=True):
             best = min(pid, key=lambda q: abs(size(q)[0] - 2 * c["r"]))
             dia, _, h = size(best)
             models.append(model(best, [c["c"][0] - dia / 2, c["c"][1] - dia / 2, c["c"][0] + dia / 2, c["c"][1] + dia / 2],
-                                "N", h, piece=pid_key, round=True))
+                                "N", h, piece=pid_key, round=True, nested=P[best].get("nested_chairs", 0)))
             replace.append(pid_key); continue
         R = footprint(f)
         if R is None:
             continue
+        if pid_key == "coffee_table" and sofa_front and sofa_u is not None and P[pid].get("set"):
+            # nesting round tables in the U: the big one centred, 2'-0" from the back seats; the small one half under it,
+            # slid out toward the TV
+            big, small = [{k: v / 2.54 for k, v in q.items()} for q in P[pid]["set"]]
+            r1, r2 = big["Dia"] / 2, small["Dia"] / 2
+            cyb = sofa_front[0] + 24 + r1; cys = cyb + 14
+            models.append(model(pid, [sofa_u - r1, cyb - r1, sofa_u + r1, cyb + r1], "N", big["H"], piece=pid_key, round=True))
+            models.append(model(pid, [sofa_u - r2, cys - r2, sofa_u + r2, cys + r2], "N", small["H"], piece=pid_key, round=True,
+                                nolink=True))
+            replace.append(pid_key); continue
+        if pid_key == "coffee_table" and sofa_front and sofa_u is not None:   # in the U, 2'-0" from the back seats
+            w, d, h = size(pid)
+            models.append(model(pid, [sofa_u - w / 2, sofa_front[0] + 24, sofa_u + w / 2, sofa_front[0] + 24 + d], "N", h, piece=pid_key))
+            replace.append(pid_key); continue
         if pid_key == "coffee_table" and sofa_front:  # same gaps to the sofa fronts as on the plan
             w, d, h = size(pid)
             gap_y = R[1] - plan_front_y; gap_x = plan_front_x - R[2]
@@ -260,11 +275,13 @@ def decorate(L, models, ground=True):
         for i, (fw, seed) in enumerate(((20, 3), (20, 5), (20, 8))):   # a triptych, 2/3 of the sofa's length
             u = c + (i - 1) * 23
             add("art", [u - fw / 2, y1, u + fw / 2, y1 + 1.5], "N", 28, 44, art="arches", seed=seed, frame="#3a2a1d")
-        add("plant", [x2 - 21, y2 + 4, x2 - 5, y2 + 20], h=68, kind="palm", pot="#b8693f")
-        add("floor_lamp", [x1 - 15, y1 + 4, x1 - 3, y1 + 16], h=62)
+        # a tall fiddle-leaf fig at the arm end (it also screens the living area from the dining), the reading lamp
+        # at the chaise end by the window
+        add("plant", [x1 - 18, y1 + 3, x1 - 3, y1 + 18], h=72, kind="fiddle", pot="#c8a878")
+        add("floor_lamp", [x2 - 15, y2 + 3, x2 - 3, y2 + 15], h=62)
         if "coffee_table" in M:
             ct = M["coffee_table"][0]; r = ct["rect"]
-            rx2 = min((r[0] + r[2]) / 2 + 42, x2 - D - 1)
+            rx2 = (r[0] + r[2]) / 2 + 42 if s["type"] == "sofa_u" else min((r[0] + r[2]) / 2 + 42, x2 - D - 1)
             add("rug", [rx2 - 84, y1 + D - 8, rx2, y1 + D + 52], h=0.45, pattern="dhurrie")
             add("tray", [r[0] + 6, r[1] + 4, r[0] + 22, r[1] + 14], h=1.2, z0=ct["h"])
         box = room_box(L, c, y2 + 20)
