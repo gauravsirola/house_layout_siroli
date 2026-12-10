@@ -1538,25 +1538,25 @@
    "type": "door",
    "wall": "S2",
    "span": [
-    304.5,
-    352.5
+    280.5,
+    328.5
    ],
    "height": 84,
    "sill": 0,
    "room": "Store + washing (under stair)",
-   "position": "west face at the south-west corner, opens out; wide for the washing machine",
+   "position": "west face, 4'-0\" from the south-west corner (washing-machine space), opens out",
    "swing": {
     "hinge": [
      -93.0,
-     352.5
+     328.5
     ],
     "leaf": [
      -141.0,
-     352.5
+     328.5
     ],
     "closed": [
      -93.0,
-     304.5
+     280.5
     ],
     "sweep": 0
    }
@@ -1670,13 +1670,13 @@
    "type": "exhaust",
    "wall": "Wall D",
    "span": [
-    163.5,
-    187.5
+    170.5,
+    180.5
    ],
-   "sill": 60,
-   "height": 18,
+   "sill": 88,
+   "height": 10,
    "room": "Attached bath exhaust",
-   "position": "into the open space under the mid landing (soffit about 8'-6\" here)",
+   "position": "10\" × 10\" as high as it goes: top 8'-2\", about 4\" under the mid landing outside (soffit 8'-6¼\")",
    "symbol": "window"
   },
   {
@@ -2435,10 +2435,10 @@
       30
      ],
      "c": [
-      222,
-      259.5
+      228.0,
+      253.5
      ],
-     "r": 24
+     "r": 30.0
     },
     {
      "shape": "rect",
@@ -2448,10 +2448,10 @@
       18
      ],
      "rect": [
-      214,
-      217.5,
-      230,
-      233.5
+      254.641,
+      265.5,
+      270.641,
+      281.5
      ],
      "only3d": true
     },
@@ -2463,24 +2463,9 @@
       18
      ],
      "rect": [
-      248,
-      251.5,
-      264,
-      267.5
-     ],
-     "only3d": true
-    },
-    {
-     "shape": "rect",
-     "fill": "#b9a888",
-     "z": [
-      0,
-      18
-     ],
-     "rect": [
-      214,
+      220.0,
       285.5,
-      230,
+      236.0,
       301.5
      ],
      "only3d": true
@@ -2493,29 +2478,74 @@
       18
      ],
      "rect": [
-      180,
-      251.5,
-      196,
-      267.5
+      185.359,
+      265.5,
+      201.359,
+      281.5
+     ],
+     "only3d": true
+    },
+    {
+     "shape": "rect",
+     "fill": "#b9a888",
+     "z": [
+      0,
+      18
+     ],
+     "rect": [
+      185.359,
+      225.5,
+      201.359,
+      241.5
+     ],
+     "only3d": true
+    },
+    {
+     "shape": "rect",
+     "fill": "#b9a888",
+     "z": [
+      0,
+      18
+     ],
+     "rect": [
+      220.0,
+      205.5,
+      236.0,
+      221.5
+     ],
+     "only3d": true
+    },
+    {
+     "shape": "rect",
+     "fill": "#b9a888",
+     "z": [
+      0,
+      18
+     ],
+     "rect": [
+      254.641,
+      225.5,
+      270.641,
+      241.5
      ],
      "only3d": true
     }
    ],
    "labels": [
     {
-     "t": "TABLE ø4'-0\"",
+     "t": "TABLE ø5'-0\"",
      "at": [
-      222,
-      257.5
+      228.0,
+      251.5
      ],
      "size": 3,
      "weight": "bold"
     },
     {
-     "t": "round, 4 seats",
+     "t": "round, 6 seats",
      "at": [
-      222,
-      262.0
+      228.0,
+      256.0
      ],
      "size": 2.7
     }
@@ -2793,9 +2823,9 @@
       20
      ],
      "rect": [
-      294,
+      282.0,
       307.5,
-      348,
+      336.0,
       325.5
      ]
     },
@@ -2807,9 +2837,9 @@
       60
      ],
      "rect": [
-      299,
+      287.0,
       323.0,
-      343,
+      331.0,
       324.5
      ],
      "only3d": true
@@ -2819,7 +2849,7 @@
     {
      "t": "TV UNIT 4'-6\" × 1'-6\"",
      "at": [
-      321,
+      309.0,
       316.5
      ],
      "size": 2.8
@@ -3003,23 +3033,38 @@
      137
     ]
    }
-  ]
+  ],
+  "region": [
+   [
+    -93.0,
+    148.5,
+    0,
+    381.0
+   ],
+   [
+    0,
+    334.5,
+    48.0,
+    381.0
+   ]
+  ],
+  "region_note": "the stair block outside the house, along Wall D and past Wall A; the external WC and the store sit under its upper flights"
  },
  "annotations": {
   "dims": [
    {
     "o": "v",
     "a": 205.5,
-    "b": 304.5,
+    "b": 280.5,
     "at": -80,
-    "label": "8'-3\" S5 to D6",
+    "label": "6'-3\" S5 to D6",
     "style": "room",
     "size": 2.5
    },
    {
     "o": "v",
-    "a": 304.5,
-    "b": 352.5,
+    "a": 280.5,
+    "b": 328.5,
     "at": -80,
     "label": "D6 4'-0\"",
     "style": "room",
@@ -3027,10 +3072,10 @@
    },
    {
     "o": "v",
-    "a": 352.5,
+    "a": 328.5,
     "b": 376.5,
     "at": -80,
-    "label": "2'-0\"",
+    "label": "4'-0\" for WM",
     "style": "room",
     "size": 2.3
    },
@@ -3289,9 +3334,9 @@
    {
     "o": "v",
     "a": 157.5,
-    "b": 235.5,
-    "at": 222,
-    "label": "6'-6\" to MB-S / B2-S line",
+    "b": 223.5,
+    "at": 228.0,
+    "label": "5'-6\" to MB-S / B2-S line",
     "style": "clear",
     "size": 3
    },
@@ -3299,16 +3344,16 @@
     "o": "v",
     "a": 283.5,
     "b": 325.5,
-    "at": 222,
+    "at": 228.0,
     "label": "3'-6\" to DL-S",
     "style": "clear",
     "size": 3
    },
    {
     "o": "h",
-    "a": 156,
-    "b": 198,
-    "at": 259.5,
+    "a": 156.0,
+    "b": 198.0,
+    "at": 253.5,
     "label": "3'-6\" to KT-E",
     "style": "clear",
     "size": 3
@@ -3587,24 +3632,33 @@
     "label": "3'-3\"",
     "style": "clear",
     "size": 2.6
+   },
+   {
+    "o": "h",
+    "a": 336.0,
+    "b": 354,
+    "at": 316.5,
+    "label": "1'-6\"",
+    "style": "clear",
+    "size": 2.4
    }
   ],
   "texts": [
    {
-    "t": "3'-2\" pooja to table",
+    "t": "3'-4\" pooja to table",
     "at": [
-     198.672,
-     296.99
+     199.783,
+     296.362
     ],
     "size": 2.7,
     "weight": "bold",
     "color": "#3c7d77",
-    "rot": -60.945
+    "rot": -59.036
    },
    {
-    "t": "chairs ø8'-0\"",
+    "t": "chairs ø9'-0\"",
     "at": [
-     240,
+     246.0,
      304.5
     ],
     "size": 2.7
@@ -3781,7 +3835,7 @@
     "t": "D6",
     "at": [
      -91.0,
-     328.5
+     304.5
     ],
     "size": 2.6,
     "color": "#a9533f",
@@ -3865,15 +3919,26 @@
     "anchor": "end"
    },
    {
-    "t": "5'-4\" table to coffee table",
+    "t": "E1 10\" × 10\" · sill 7'-4\"",
     "at": [
-     275.424,
-     239.828
+     -3.5,
+     175.5
+    ],
+    "size": 2.0,
+    "weight": "bold",
+    "color": "#1f5a85",
+    "rot": -90
+   },
+   {
+    "t": "4'-3\" table to coffee table",
+    "at": [
+     281.484,
+     236.6
     ],
     "size": 2.7,
     "weight": "bold",
     "color": "#3c7d77",
-    "rot": -17.819
+    "rot": -15.068
    }
   ],
   "lines": [
@@ -3884,8 +3949,8 @@
       313.5
      ],
      [
-      210.3446,
-      280.4798
+      212.565,
+      279.225
      ]
     ],
     "style": "clear"
@@ -3906,8 +3971,8 @@
    {
     "pts": [
      [
-      244.849,
-      252.156
+      256.968,
+      245.701
      ],
      [
       306,
@@ -3932,10 +3997,10 @@
   "circles": [
    {
     "c": [
-     222,
-     259.5
+     228.0,
+     253.5
     ],
-    "r": 48,
+    "r": 54.0,
     "stroke": "#888",
     "sw": 0.25,
     "dash": "1.5,1"
@@ -3965,11 +4030,11 @@
    ],
    [
     "Living",
-    "10'-0\" × 14'-0\" (SE) · L sofa 11'-9\" × 7'-0\", 7-8 seats · TV unit 4'-6\""
+    "10'-0\" × 14'-0\" (SE) · L sofa 11'-9\" × 7'-0\", 7-8 seats · TV unit 4'-6\", 1'-6\" clear of the main door"
    ],
    [
     "Dining",
-    "11'-0\" × 14'-0\" (SW) · round table ø4'-0\", 4 seats · 3'-6\" to DL-S (Wall A) and KT-E (P6) · 6'-6\" to the MB-S / B2-S line at O1"
+    "11'-0\" × 14'-0\" (SW) · round table ø5'-0\", 6 seats · 3'-6\" to DL-S (Wall A) and KT-E (P6) · 5'-6\" to the MB-S / B2-S line at O1"
    ],
    [
     "Pooja",
@@ -3989,7 +4054,7 @@
    ],
    [
     "Attached bath",
-    "7'-6\" × 5'-0\" along P4, off the master (D3) · basin, WC, shower · exhaust E1 into the space under the stair"
+    "7'-6\" × 5'-0\" along P4, off the master (D3) · basin, WC, shower · exhaust E1 10\" × 10\" at a 7'-4\" sill, under the mid landing"
    ],
    [
     "External WC",
@@ -4013,7 +4078,7 @@
    ],
    [
     "Store",
-    "3'-6\" × 14'-3\" clear, 50 sq ft · under flight C (2'-9\"), the top landing (3'-6\") and the terrace walkway (8'-0\", 11'-0\" ceiling) · washing machine · door D6"
+    "3'-6\" × 14'-3\" clear, 50 sq ft · under flight C (2'-9\"), the top landing (3'-6\") and the terrace walkway (8'-0\", 11'-0\" ceiling) · washing machine with 4'-0\" of wall by S3 · door D6"
    ],
    [
     "Terrace",
@@ -4033,8 +4098,8 @@
    "Extended option: the house is 2'-0\" deeper (27'-10½\"). The kitchen and the dining + living room take it; bedrooms, baths and lobby are unchanged. Wall A with all on it, the dining table and the stair block sit 2'-0\" further south.",
    "Ceiling 11'-0\" clear (given); 5\" slab assumed, so floor to floor 11'-5\".",
    "Doors 7'-0\" high. Window heads 7'-0\"; sills 3'-0\", kitchen 3'-6\" (above the counter).",
-   "Exhausts E1, E2 (2'-0\" wide) and E3 (1'-6\"): 1'-6\" high at a 5'-6\" sill.",
-   "Table ø4'-0\" (the image showed ø5'-0\"), 4 seats; chair zone ø8'-0\" with chairs pulled out 2'-0\".",
+   "Exhausts E2 (2'-0\" wide) and E3 (1'-6\"): 1'-6\" high at a 5'-6\" sill. E1 10\" × 10\" at a 7'-4\" sill, top 8'-2\", about 4\" under the mid landing outside.",
+   "Table ø5'-0\", 6 seats; chair zone ø9'-0\" with chairs pulled out 2'-0\".",
    "King beds 6'-0\" × 6'-9\" incl. a 6\" headboard (the image showed 6'-6\" × 5'-0\").",
    "Terrace access: walkway + canopy slabs 5\" at +11'-0\" on S2, S3, S4 and Wall A, with one 9\" × 9\" column C1 at the entry corner; 8'-6\" headroom over L1.",
    "Sheds: the 5\" roof slab carried out as a cantilever, top level with the terrace, with the terrace parapet on its edge; slab and edge beam to be sized by the structural engineer.",
@@ -4770,5 +4835,23 @@
    }
   ],
   "parapet_note": "It steps in to Wall D over the stair well. Once the 1st floor is built these are left out: its balcony and back-terrace walls stand on the same shed edges instead."
- }
+ },
+ "marks3d": [
+  {
+   "at": [
+    -2,
+    175.5
+   ],
+   "z": [
+    0,
+    88,
+    98
+   ],
+   "tick": [
+    -8,
+    0
+   ],
+   "label": "E1 exhaust: bottom 7'-4\", top 8'-2\" above ground"
+  }
+ ]
 }

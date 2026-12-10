@@ -48,10 +48,51 @@ def short(wid):
 y = 44
 t(X0, y, L["meta"]["legend_title"], 22, "bold")
 y += 8
+def wrap(text, width):
+    """split text into lines of at most `width` characters, at spaces"""
+    lines, cur = [], ""
+    for word in text.split(" "):
+        if cur and len(cur) + 1 + len(word) > width:
+            lines.append(cur); cur = word
+        else:
+            cur = f"{cur} {word}" if cur else word
+    return lines + ([cur] if cur else [])
+
 for k, v in L["legend"]["summary"]:
     y += 22
     t(X0, y, k, 13, "bold")
-    t(X0 + 128, y, v, 12.5)
+    for i, line in enumerate(wrap(v, 122)):
+        if i:
+            y += 17
+        t(X0 + 128, y, line, 12.5)
+
+# ------------------------------------------------------------------ staircase region: total area, shown on its own
+REG = L.get("stair", {}).get("region")
+if REG:
+    area = sum((x2 - x1) * (y2 - y1) for x1, y1, x2, y2 in REG)
+    bw = max(r[2] for r in REG) - min(r[0] for r in REG)
+    bh = max(r[3] for r in REG) - min(r[1] for r in REG)
+    def overlap(r):
+        return sum(max(0, min(r[2], q[2]) - max(r[0], q[0])) * max(0, min(r[3], q[3]) - max(r[1], q[1])) for q in REG)
+    parts, used_ = [], 0.0
+    for rm in L["rooms"]:
+        own = sum((r[2] - r[0]) * (r[3] - r[1]) for r in rm["rects"])
+        ov = sum(overlap(r) for r in rm["rects"])
+        if own and ov >= 0.95 * own:              # rooms that lie in the stair region
+            used_ += ov; parts.append(f"{rm['name']} {ov / 144:.1f}")
+    note = wrap(L["stair"].get("region_note", ""), 140)
+    lines = 1 + len(note) + (1 if parts else 0)
+    y += 30
+    o.append(f'<rect x="{X0 - 6}" y="{y - 20}" width="{W - 2 * X0 + 12}" height="{14 + 18 * lines}" fill="#f6e7df" '
+             f'stroke="#a9533f" stroke-width="1"/>')
+    t(X0 + 4, y, f"Staircase region: {area / 144:.0f} sq ft", 16, "bold", "#a9533f")
+    t(X0 + 250, y, f"{fi(bw)} (E-W) × {fi(bh)} (N-S) overall, {'L-shaped' if len(REG) > 1 else 'rectangular'}", 12.5, "bold")
+    for line in note:
+        y += 18; t(X0 + 4, y, line, 11.5)
+    if parts:
+        y += 18
+        t(X0 + 4, y, "made up of: " + " · ".join(parts) + f" · walls {(area - used_) / 144:.1f} sq ft", 11.5, fill=G)
+    y += 6
 
 # ------------------------------------------------------------------ walls (structural)
 h2("Walls (thickness × length)")

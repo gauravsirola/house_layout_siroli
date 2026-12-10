@@ -177,6 +177,8 @@ L["furniture"] = [copy.deepcopy(f) for f in G["furniture"] if f["id"] not in ("w
 # ------------------------------------------------------------------ stair: second run to the roof (risers counted from this floor)
 L["stair"] = {
     "width": G["stair"]["width"],
+    "region": copy.deepcopy(G["stair"]["region"]),
+    "region_note": "stair tower, 1F landing, walkway and entry landing over the ground-floor stair block; the mumty covers the tower",
     "flights": [
         {"id": "C", "rect": [-88.5, 166.5, -46.5, 214.5], "up": "S", "treads": 4, "start": -5, "plan_only": True,
          "note": "ground-floor flight C arriving at this level (built by layout.json)"},

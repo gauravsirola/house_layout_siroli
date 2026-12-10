@@ -16,7 +16,7 @@ Each floor has one data file: [`layout.json`](layout.json) for the ground floor 
 | [`2bhk_plan_layout_floor1.svg`](2bhk_plan_layout_floor1.svg), [`2bhk_plan_legend_floor1.svg`](2bhk_plan_legend_floor1.svg) | The same for the 1st floor |
 | [`house3d.html`](house3d.html) | Interactive 3D model of both floors, built on top of the ground plan, from ground to the roof |
 | [`layout.json`](layout.json), [`layout_floor1.json`](layout_floor1.json) | The source data for the ground and 1st floors |
-| [`extended/`](extended/) | Option: the house 2'-0" deeper (27'-10½"), with the extra depth in the kitchen and the dining + living room. It holds its own plan (`2bhk_extended.svg`), legend, 3D model and data. |
+| [`extended/`](extended/) | Option: the house 2'-0" deeper (27'-10½"), with the extra depth in the kitchen and the dining + living room. Compared with the main layout it also has: a round ø5'-0" 6-seater table, the TV unit 1'-0" further from the main door, exhaust E1 10" × 10" at a 7'-4" sill (marked in 3D), and store door D6 moved to leave 4'-0" for the washing machine. It holds its own plan (`2bhk_extended.svg`), legend, 3D model and data. |
 | [`scripts/`](scripts/) | The Python scripts that build the outputs |
 
 ## Get a copy of the repo

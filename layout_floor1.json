@@ -2907,6 +2907,21 @@
  ],
  "stair": {
   "width": 42.0,
+  "region": [
+   [
+    -93.0,
+    124.5,
+    0,
+    357.0
+   ],
+   [
+    0,
+    310.5,
+    48.0,
+    357.0
+   ]
+  ],
+  "region_note": "stair tower, 1F landing, walkway and entry landing over the ground-floor stair block; the mumty covers the tower",
   "flights": [
    {
     "id": "C",

@@ -23,6 +23,8 @@
          border-radius: 4px; white-space: nowrap; pointer-events: none; }
   .slbl { font-size: 10.5px; font-weight: bold; color: #4a6378; background: rgba(255,255,255,0.85); padding: 1px 4px;
           border-radius: 3px; white-space: nowrap; pointer-events: none; }
+  .hlbl { font-size: 11px; font-weight: bold; color: #a9533f; background: rgba(255,255,255,0.9); padding: 1px 5px;
+          border: 1px solid #a9533f; border-radius: 3px; white-space: nowrap; pointer-events: none; }
   .wlbl { font-size: 10.5px; font-weight: bold; color: #6b4fa0; background: rgba(255,255,255,0.85); padding: 1px 4px;
           border-radius: 3px; white-space: nowrap; pointer-events: none; }
 </style>
@@ -44,6 +46,7 @@
   <label><input type="checkbox" id="tRoof" checked> Roof (slab, sheds, parapet)</label>
   <label><input type="checkbox" id="tRooms" checked> Room names</label>
   <label><input type="checkbox" id="tWalls" checked> Room wall names</label>
+  <label id="lMarks" style="display:none"><input type="checkbox" id="tMarks" checked> Heights (e.g. exhaust)</label>
   <div style="margin-top:8px">Cut height <span id="cutval"></span></div>
   <input type="range" id="cut" min="12" max="137" step="1" value="132">
   <div class="row" id="floorBtns"></div>
@@ -128,7 +131,7 @@ scene.add(sun);
 // stacked one floor_to_floor apart. Every floor builds into its own group, so its heights stay floor-relative.
 const FF = L.levels.floor_to_floor;
 const floors = [{ D: L, name: 'Ground floor' }, ...UPPER].map((f, i) => ({ ...f, i, z0: i * FF }));
-const GROUP_KEYS = ['floors', 'walls', 'rails', 'furn', 'stair', 'roof', 'top', 'roofLbl', 'rooms', 'rwalls'];
+const GROUP_KEYS = ['floors', 'walls', 'rails', 'furn', 'stair', 'roof', 'top', 'roofLbl', 'rooms', 'rwalls', 'marks'];
 for (const F of floors) {
   F.root = new THREE.Group(); F.root.position.y = F.z0 * IN; scene.add(F.root);
   F.g = {};
@@ -403,6 +406,18 @@ for (const F of floors) {
     const div = document.createElement('div'); div.className = 'lbl'; div.textContent = rm.name;
     const o = new CSS2DObject(div); o.position.copy(v3(x, y, 40)); g.rooms.add(o);
   }
+  // height marks: a vertical dimension at a plan point, ticks at each height in m.z, label beside the first span.
+  // Drawn over everything (no depth test) so it reads from outside the building too.
+  for (const m of D.marks3d || []) {
+    const [x, y] = m.at, [tx, ty] = m.tick || [-6, 0], zs = m.z;
+    const pts = [v3(x, y, zs[0]), v3(x, y, zs[zs.length - 1])];
+    for (const z of zs) pts.push(v3(x, y, z), v3(x + tx, y + ty, z));
+    const line = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),
+      new THREE.LineBasicMaterial({ color: 0xa9533f, depthTest: false, transparent: true }));
+    line.renderOrder = 10; g.marks.add(line);
+    const div = document.createElement('div'); div.className = 'hlbl'; div.textContent = m.label;
+    const o = new CSS2DObject(div); o.position.copy(v3(x + tx * 2, y + ty * 2, (zs[0] + zs[1]) / 2)); g.marks.add(o);
+  }
   for (const rw of D.room_walls || []) {
     const [x1, y1, x2, y2] = rw.face, [dx, dy] = INWARD[rw.side];
     const w = F.wallsById[rw.wall];
@@ -456,11 +471,13 @@ function applyCut() {
     setVis(F.g.rails, $('tStair').checked);
     setVis(F.g.rooms, $('tRooms').checked && F === here);
     setVis(F.g.rwalls, $('tWalls').checked && F === here);
+    setVis(F.g.marks, $('tMarks').checked);
   }
   groundGroups.plan.visible = $('tPlan').checked;
 }
 cut.addEventListener('input', applyCut);
-for (const id of ['tPlan', 'tFurn', 'tStair', 'tRoof', 'tRooms', 'tWalls']) $(id).addEventListener('change', applyCut);
+for (const id of ['tPlan', 'tFurn', 'tStair', 'tRoof', 'tRooms', 'tWalls', 'tMarks']) $(id).addEventListener('change', applyCut);
+if (floors.some(F => (F.D.marks3d || []).length)) $('lMarks').style.display = '';
 $('tUpper').addEventListener('change', () => { setCutMax(); applyCut(); });
 // quick cuts: 7'-0" above each floor (to look in), and the whole house
 for (const F of floors) {

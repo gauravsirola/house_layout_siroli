@@ -3010,7 +3010,22 @@
      137
     ]
    }
-  ]
+  ],
+  "region": [
+   [
+    -93.0,
+    124.5,
+    0,
+    357.0
+   ],
+   [
+    0,
+    310.5,
+    48.0,
+    357.0
+   ]
+  ],
+  "region_note": "the stair block outside the house, along Wall D and past Wall A; the external WC and the store sit under its upper flights"
  },
  "annotations": {
   "dims": [
@@ -4013,7 +4028,7 @@
    ],
    [
     "1st floor",
-    "independent 2BHK on these walls (2bhk_plan_layout_floor1.svg): the sheds become its balconies (SE, NE) and a back terrace (NW, SW), walled on the shed edges; the stair continues to the roof"
+    "independent 2BHK on these walls (see 2bhk_plan_layout_floor1.svg); the sheds become its balconies and back terrace"
    ]
   ],
   "wall_notes": [
