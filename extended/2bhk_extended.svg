@@ -92,8 +92,8 @@
 <rect x="-88.5" y="148.5" width="88.5" height="42.0" fill="none" stroke="#777" stroke-width="0.3" stroke-dasharray="2,1.2"/>
 <rect x="-88.5" y="238.5" width="42.0" height="42.0" fill="none" stroke="#777" stroke-width="0.3" stroke-dasharray="2,1.2"/>
 <rect x="0" y="325.5" width="97.5" height="9.0" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
-<rect x="145.5" y="325.5" width="67.5" height="9.0" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
-<rect x="273" y="325.5" width="81" height="9.0" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
+<rect x="145.5" y="325.5" width="49.5" height="9.0" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
+<rect x="255" y="325.5" width="99" height="9.0" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
 <rect x="402" y="325.5" width="15" height="9.0" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
 <rect x="408" y="0" width="9" height="51" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
 <rect x="408" y="111" width="9" height="100.5" fill="#1d1d1d" stroke="none" stroke-width="0.4" />
@@ -132,10 +132,10 @@
 <line x1="97.5" y1="328.5" x2="145.5" y2="328.5" stroke="#666" stroke-width="0.25" />
 <line x1="97.5" y1="331.5" x2="145.5" y2="331.5" stroke="#666" stroke-width="0.25" />
 <text x="121.5" y="330.0" font-size="2.46" font-weight="bold" fill="#1f5a85" text-anchor="middle" dominant-baseline="middle">W1 · 4'-0" × 3'-6"</text>
-<rect x="213" y="325.5" width="60" height="9.0" fill="#fbfbfb" stroke="#555" stroke-width="0.3" />
-<line x1="213" y1="328.5" x2="273" y2="328.5" stroke="#666" stroke-width="0.25" />
-<line x1="213" y1="331.5" x2="273" y2="331.5" stroke="#666" stroke-width="0.25" />
-<text x="243.0" y="330.0" font-size="2.46" font-weight="bold" fill="#1f5a85" text-anchor="middle" dominant-baseline="middle">W2 · 5'-0" × 4'-0"</text>
+<rect x="195" y="325.5" width="60" height="9.0" fill="#fbfbfb" stroke="#555" stroke-width="0.3" />
+<line x1="195" y1="328.5" x2="255" y2="328.5" stroke="#666" stroke-width="0.25" />
+<line x1="195" y1="331.5" x2="255" y2="331.5" stroke="#666" stroke-width="0.25" />
+<text x="225.0" y="330.0" font-size="2.46" font-weight="bold" fill="#1f5a85" text-anchor="middle" dominant-baseline="middle">W2 · 5'-0" × 4'-0"</text>
 <rect x="408" y="211.5" width="9" height="60.0" fill="#fbfbfb" stroke="#555" stroke-width="0.3" />
 <line x1="411.0" y1="211.5" x2="411.0" y2="271.5" stroke="#666" stroke-width="0.25" />
 <line x1="414.0" y1="211.5" x2="414.0" y2="271.5" stroke="#666" stroke-width="0.25" />
@@ -318,8 +318,8 @@
 <text x="4.5" y="286.0" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 4.5 286.0)">KT-W · 9" × 8'-7½"</text>
 <text x="412.5" y="184.5" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 412.5 184.5)">DL-E-1 · 9" × 4'-6"</text>
 <text x="412.5" y="298.5" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 412.5 298.5)">DL-E-2 · 9" × 4'-6"</text>
-<text x="184.5" y="330.0" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">DL-S-1 · 9" × 4'-9"</text>
-<text x="313.5" y="330.0" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">DL-S-2 · 9" × 6'-9"</text>
+<text x="175.5" y="330.0" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">DL-S-1 · 9" × 3'-3"</text>
+<text x="304.5" y="330.0" font-size="3.0" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">DL-S-2 · 9" × 8'-3"</text>
 <text x="403.5" y="322.3" font-size="2.0" font-weight="bold" fill="#6b4fa0" text-anchor="middle" dominant-baseline="middle">DL-S-3 · 0'-3"</text>
 <text x="-84.0" y="149.963" font-size="1.5" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">EW-N-1</text>
 <text x="-84.0" y="151.537" font-size="1.5" font-weight="bold" fill="#fff" text-anchor="middle" dominant-baseline="middle">0'-9"</text>

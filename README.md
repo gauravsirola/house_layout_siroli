@@ -55,7 +55,7 @@ If you only want the files without Git, use **Code → Download ZIP** on the Git
 - **Plan and legend:** open the `.svg` files in any web browser. They are vector files, so you can zoom in as far as you like.
 - **3D model:** open `regular/house3d.html` or `extended/2bhk_extended_3d.html` in a web browser. It needs an internet connection the first time it loads, to fetch the three.js 3D library.
   - Drag to orbit, right-drag to pan, scroll to zoom. It opens on the ground floor.
-  - **Floor:** *Ground* or *1st floor* shows that floor with its walls cut 7'-0" above it and nothing above it. *Whole house* shows everything, with the roof. The **Cut walls at** slider sets the cut height by hand.
+  - **Floor:** *Ground* or *1st floor* shows that floor with its walls cut 8'-6" above it (so the 8'-0" main door and the high exhausts show) and nothing above it. *Whole house* shows everything, with the roof. The **Cut walls at** slider sets the cut height by hand.
   - **Camera:** a 3D angle, or straight from the top, the south or the west.
   - **Look:** *Realistic* has a sky, plastered walls, tiled and wooden floors, window and door frames, a lawn and trees. *Plan drawing* has flat colours with outlines and the plan drawn on the ground floor.
   - **Show:** furniture, room labels (with height marks), wall names, and product links (tags over each product, plus a list at the bottom right).

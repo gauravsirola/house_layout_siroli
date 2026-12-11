@@ -716,6 +716,9 @@ A["texts"].append({"t": f"E1 10\" × 10\" · sill {fi(e1['sill'])}", "at": [-3.5
 
 pp = products_on_plan(G)
 OP["MD"]["height"] = 96                            # main door 8'-0" high (the other doors stay 7'-0")
+w2 = OP["W2"]; w2["span"] = [v - 18 for v in w2["span"]]          # W2 1'-6" toward the mandir
+mand = [f for f in G["furniture"] if f["id"] == "pooja"][0]["parts"][0]["rect"]
+w2["position"] = f"{fi(w2['span'][0] - KTE_X)} from P6 (KT-E), {fi(w2['span'][0] - mand[2])} from the mandir"
 G["meta"]["title"] = f"2BHK EXTENDED · {fi(depth)} deep (kitchen + living +2'-0\")"
 G["meta"]["legend_title"] = f"2BHK extended · {fi(depth)} deep · dog-leg stair on Wall D"
 G["meta"]["upper_floors"] = [{"file": "layout_extended_floor1.json", "suffix": "_floor1", "name": "1st floor"}]

@@ -66,7 +66,7 @@
 <text x="228" y="791" font-size="13" font-weight="normal" fill="#222">21'-9"</text>
 <text x="338" y="791" font-size="13" font-weight="normal" fill="#222">S side (main entry), outer face</text>
 <text x="338" y="806" font-size="11.5" font-weight="normal" fill="#555">W1 4'-0", W2 5'-0", MD 4'-0"</text>
-<text x="338" y="820" font-size="11.5" font-weight="normal" fill="#555">pieces: A-1 8'-1½", A-2 5'-7½", A-3 6'-9", A-4 1'-3"</text>
+<text x="338" y="820" font-size="11.5" font-weight="normal" fill="#555">pieces: A-1 8'-1½", A-2 4'-1½", A-3 8'-3", A-4 1'-3"</text>
 <text x="28" y="839" font-size="13" font-weight="bold" fill="#222">Wall B</text>
 <text x="90" y="839" font-size="13" font-weight="normal" fill="#222">9" × 27'-10½"</text>
 <text x="228" y="839" font-size="13" font-weight="normal" fill="#222">17'-10½"</text>
@@ -290,7 +290,7 @@
 <text x="156" y="2267" font-size="12.5" font-weight="normal" fill="#222">9" × 20'-9"</text>
 <text x="276" y="2267" font-size="12.5" font-weight="normal" fill="#222">Dining + living  |  outside</text>
 <text x="628" y="2267" font-size="12.5" font-weight="normal" fill="#222">W2 5'-0" × 4'-0", MD 4'-0" × 8'-0"</text>
-<text x="90" y="2284" font-size="11.5" font-weight="normal" fill="#555">pieces: DL-S-1 4'-9"  ·  [W2 5'-0"]  ·  DL-S-2 6'-9"  ·  [MD 4'-0"]  ·  DL-S-3 0'-3"</text>
+<text x="90" y="2284" font-size="11.5" font-weight="normal" fill="#555">pieces: DL-S-1 3'-3"  ·  [W2 5'-0"]  ·  DL-S-2 8'-3"  ·  [MD 4'-0"]  ·  DL-S-3 0'-3"</text>
 <rect x="22" y="2290" width="956" height="38" fill="#f3f1ec"/>
 <text x="28" y="2305" font-size="12.5" font-weight="bold" fill="#6b4fa0">EW-N</text>
 <text x="90" y="2305" font-size="12.5" font-weight="normal" fill="#222">S1</text>
@@ -564,7 +564,7 @@
 <text x="140" y="3652" font-size="12.5" font-weight="normal" fill="#222">Dining window</text>
 <text x="400" y="3652" font-size="12.5" font-weight="normal" fill="#222">5'-0" × 4'-0"</text>
 <text x="518" y="3652" font-size="12.5" font-weight="normal" fill="#222">3'-0"</text>
-<text x="576" y="3652" font-size="12.5" font-weight="normal" fill="#222">centred between pooja and TV unit, 1'-9" each side</text>
+<text x="576" y="3652" font-size="12.5" font-weight="normal" fill="#222">3'-3" from P6 (KT-E), 0'-5½" from the mandir</text>
 <rect x="22" y="3658" width="956" height="21" fill="#f3f1ec"/>
 <text x="28" y="3673" font-size="12.5" font-weight="bold" fill="#222">W3</text>
 <text x="74" y="3673" font-size="12.5" font-weight="normal" fill="#222">B</text>

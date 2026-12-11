@@ -1663,13 +1663,13 @@
    "type": "window",
    "wall": "Wall A",
    "span": [
-    213,
-    273
+    195,
+    255
    ],
    "sill": 36,
    "height": 48,
    "room": "Dining window",
-   "position": "centred between pooja and TV unit, 1'-9\" each side",
+   "position": "3'-3\" from P6 (KT-E), 0'-5½\" from the mandir",
    "symbol": "window"
   },
   {

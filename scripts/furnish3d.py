@@ -318,7 +318,10 @@ def decorate(L, models, ground=True):
             face = r[3] if back == "S" else r[1]
             west = wall_face(L, r[0] + 1, (r[1] + r[3]) / 2, "W")[0]
             a = max(r[0] - 5, west if west is not None else r[0] - 5)
-            add("panel", on_wall(back, face, a, r[2] + 5, 0.6), back, 96, 0, kind="lime", color="#d6ad6a")
+            wl = wall_face(L, (r[0] + r[2]) / 2, face - (1 if back == "S" else -1), "S" if back == "S" else "N")[1]
+            b = min([r[2] + 5] + [o["span"][0] - 4 for o in L["openings"]          # stop short of the next window on that wall
+                                  if wl and o.get("wall") == wl["id"] and o.get("span") and o["span"][0] >= r[2]])
+            add("panel", on_wall(back, face, a, b, 0.6), back, 96, 0, kind="lime", color="#d6ad6a")
             add("garland", on_wall(back, face, r[0] + 1, r[2] - 1, 2.5), back, 10, mr["h"] + 4)
     # ---- dining: cane pendant, centrepiece, a landscape on the wall beside the table
     if "dining_table" in M:

@@ -510,8 +510,14 @@ function buildWalls(F, cut, isTop) {
       if (op.type === 'window' || op.type === 'exhaust') {        // glass pane in the middle of the wall
         const zt = Math.min(head, H);
         if (zt > op.sill) {
-          if (w.axis === 'x') { const m = (y1 + y2) / 2; box(s, m - 0.3, e, m + 0.3, op.sill, zt, glass, g.walls); }
-          else { const m = (x1 + x2) / 2; box(m - 0.3, s, m + 0.3, e, op.sill, zt, glass, g.walls); }
+          const X = w.axis === 'x', m = X ? (y1 + y2) / 2 : (x1 + x2) / 2;
+          const bx = (a1, a2, t1, t2, z1, z2, mt) => X ? box(a1, m + t1, a2, m + t2, z1, z2, mt, g.walls) : box(m + t1, a1, m + t2, a2, z1, z2, mt, g.walls);
+          if (op.type === 'exhaust') {                             // exhaust fan: dark grille, louvres, a round hub
+            bx(s, e, -0.3, 0.3, op.sill, zt, mat('#43474c'));
+            for (let z = op.sill + 0.8; z < zt - 0.6; z += 1.7) bx(s + 0.5, e - 0.5, -1, 1, z, z + 0.5, mat('#d3d6d9'));
+            const hub = new THREE.Mesh(new THREE.CylinderGeometry(Math.min(e - s, zt - op.sill) * 0.18 * IN, Math.min(e - s, zt - op.sill) * 0.18 * IN, 2.6 * IN, 20), mat('#2f3236'));
+            hub.rotation[X ? 'x' : 'z'] = Math.PI / 2; hub.position.copy(X ? v3((s + e) / 2, m, (op.sill + zt) / 2) : v3(m, (s + e) / 2, (op.sill + zt) / 2)); g.walls.add(hub);
+          } else bx(s, e, -0.3, 0.3, op.sill, zt, glass);
           if (REAL) frameOpening(w, s, e, op.sill, zt, head <= H, op.type === 'window' && e - s > 36);
         }
       } else if (op.type === 'door' && REAL) doorFrame(w, s, e, Math.min(head, H));
@@ -1526,10 +1532,12 @@ function setLook(v) {                              // Realistic, or Plan drawing
 }
 for (const b of $('look').children) b.onclick = () => setLook(b.dataset.v);
 applyStyle();
-// Floor switch: look into a floor (walls cut 7'-0" above it, floors above hidden), or the whole house with its roof
+// Floor switch: look into a floor (walls cut 8'-6" above it, so the 8'-0" main door and the high exhausts show; floors
+// above hidden), or the whole house with its roof
+const FLOOR_CUT = 102;
 for (const F of floors) {
   const b = document.createElement('button'); b.textContent = F.i === 0 ? 'Ground' : F.name; b.dataset.f = F.i;
-  b.onclick = () => { cut.value = F.z0 + 84; applyCut(); };
+  b.onclick = () => { cut.value = F.z0 + FLOOR_CUT; applyCut(); };
   $('floorSeg').appendChild(b);
 }
 {
@@ -1538,7 +1546,7 @@ for (const F of floors) {
   $('floorSeg').appendChild(b);
 }
 setCutMax();
-cut.value = 84;                                    // open on the ground floor, walls cut at 7'-0"
+cut.value = FLOOR_CUT;                             // open on the ground floor, walls cut at 8'-6"
 applyCut();
 
 function view(kind) {
